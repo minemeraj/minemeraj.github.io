@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "Shahriar Robbani",
-    "base_url": "https://shahriarrabbani.de",
+    "base_url": "https://shahriarrobbani.com",
     "language": "en",
     "locale": "en_US",
     "theme_name": "astroplate",
@@ -33,7 +33,7 @@
 
   "params": {
     "contact_form_action": "/api/contact",
-    "contact_form_subject": "New enquiry via shahriarrabbani.de",
+    "contact_form_subject": "New enquiry via shahriarrobbani.com",
     "copyright": "© 2026 Shahriar Robbani. All rights reserved."
   },
 

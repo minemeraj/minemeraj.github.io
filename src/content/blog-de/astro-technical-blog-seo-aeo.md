@@ -77,7 +77,7 @@ const rawBase = env.SITE_BASE_PATH ?? config.site.base_path ?? "/";
 
 Verwende diese Werte dann überall: in `astro.config.mjs` (`site`, `base`), in Canonical-Tags des Layouts, Open-Graph-URLs, Sitemap, RSS, `robots.txt`, `llms.txt` und im Markdown pro Seite. Ein Vorschau-Deployment kann mit seiner eigenen `SITE_URL` bauen, ohne dass Code geändert werden muss.
 
-Derselbe Build kann mit `SITE_URL=https://minemeraj.github.io` ausgeliefert werden, solange eine eigene Domain aussteht, und später mit `SITE_URL=https://shahriarrabbani.de` neu gebaut werden, sobald das DNS live ist. Eine Regel: Kanonische URLs müssen immer zum Host passen, der die Seite tatsächlich ausliefert.
+Derselbe Build kann mit `SITE_URL=https://minemeraj.github.io` ausgeliefert werden, solange eine eigene Domain aussteht, und später mit `SITE_URL=https://shahriarrobbani.com` neu gebaut werden, sobald das DNS live ist. Eine Regel: Kanonische URLs müssen immer zum Host passen, der die Seite tatsächlich ausliefert.
 
 ### 2. Saubere Metadaten in einem Layout ausgeben
 
@@ -158,7 +158,7 @@ Die Agent-Skills-Discovery-Konvention veröffentlicht einen Index unter `/.well-
       "name": "software-supply-chain-security",
       "type": "skill-md",
       "description": "Plan and review SBOM generation and Dependency-Track workflows.",
-      "url": "https://shahriarrabbani.de/.well-known/agent-skills/software-supply-chain-security/SKILL.md",
+      "url": "https://shahriarrobbani.com/.well-known/agent-skills/software-supply-chain-security/SKILL.md",
       "digest": "sha256:..."
     }
   ]
@@ -187,8 +187,8 @@ Bei Cloudflare Workers mit statischen Assets kann ein kleiner Worker vor den Ass
 Achte darauf, kein Markdown auszuliefern, wenn der Client ausdrücklich HTML bevorzugt. Verhandle nur, wenn Markdown angefordert wird und HTML nicht die Präferenz gewinnt. Prüfe im Test beides:
 
 ```bash
-curl -sI -H "Accept: text/markdown" https://shahriarrabbani.de/blog/what-is-an-sbom
-curl -sI -H "Accept: text/html" https://shahriarrabbani.de/blog/what-is-an-sbom
+curl -sI -H "Accept: text/markdown" https://shahriarrobbani.com/blog/what-is-an-sbom
+curl -sI -H "Accept: text/html" https://shahriarrobbani.com/blog/what-is-an-sbom
 ```
 
 ### 8. Einen echten Such-Endpunkt hinzufügen, wenn du einen behauptest

@@ -15,6 +15,7 @@ const SEARCH_INDEX_PATH = "/search-index.json";
 const SEARCH_LOG_LIMIT = 4000;
 const MAX_RESULTS = 8;
 const SITE_TITLE = config.site.title;
+const CANONICAL_HOST = new URL(config.site.base_url).hostname;
 
 const STOP_WORDS = new Set([
   "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does",
@@ -449,7 +450,7 @@ async function handleContact(request, url, env) {
   }
 
   const subject =
-    `${env.CONTACT_SUBJECT || "New enquiry via shahriarrabbani.de"} [${topic}]`;
+    `${env.CONTACT_SUBJECT || "New enquiry via shahriarrobbani.com"} [${topic}]`;
   const text = [
     `Name: ${name}`,
     `Email: ${email}`,
@@ -530,6 +531,13 @@ async function handleContact(request, url, env) {
 async function handleRequest(request, env) {
   const url = new URL(request.url);
   const { pathname } = url;
+
+  if (url.hostname === `www.${CANONICAL_HOST}`) {
+    return Response.redirect(
+      `https://${CANONICAL_HOST}${url.pathname}${url.search}`,
+      301,
+    );
+  }
 
   if (pathname === CONTACT_PATH || pathname === `/de${CONTACT_PATH}`) {
     return handleContact(request, url, env);

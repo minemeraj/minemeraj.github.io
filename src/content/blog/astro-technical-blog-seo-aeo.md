@@ -48,7 +48,7 @@ const rawBase = env.SITE_BASE_PATH ?? config.site.base_path ?? "/";
 
 Then use those values everywhere: `astro.config.mjs` (`site`, `base`), layout canonical tags, Open Graph URLs, sitemap, RSS, `robots.txt`, `llms.txt`, and per-page Markdown. A preview deployment can build with its own `SITE_URL` without changing code.
 
-The same build can be deployed with `SITE_URL=https://minemeraj.github.io` while a custom domain is pending, then rebuilt with `SITE_URL=https://shahriarrabbani.de` once DNS is live. One rule: canonical URLs must always match the host actually serving the page.
+The same build can be deployed with `SITE_URL=https://minemeraj.github.io` while a custom domain is pending, then rebuilt with `SITE_URL=https://shahriarrobbani.com` once DNS is live. One rule: canonical URLs must always match the host actually serving the page.
 
 ### 2. Emit clean metadata in one layout
 
@@ -129,7 +129,7 @@ The Agent Skills discovery convention publishes an index at `/.well-known/agent-
       "name": "software-supply-chain-security",
       "type": "skill-md",
       "description": "Plan and review SBOM generation and Dependency-Track workflows.",
-      "url": "https://shahriarrabbani.de/.well-known/agent-skills/software-supply-chain-security/SKILL.md",
+      "url": "https://shahriarrobbani.com/.well-known/agent-skills/software-supply-chain-security/SKILL.md",
       "digest": "sha256:..."
     }
   ]
@@ -158,8 +158,8 @@ On Cloudflare Workers with static assets, a small Worker in front of the assets 
 Be careful not to serve Markdown when the client explicitly prefers HTML. Only negotiate when Markdown is requested without HTML winning the preference. In testing, check both:
 
 ```bash
-curl -sI -H "Accept: text/markdown" https://shahriarrabbani.de/blog/what-is-an-sbom
-curl -sI -H "Accept: text/html" https://shahriarrabbani.de/blog/what-is-an-sbom
+curl -sI -H "Accept: text/markdown" https://shahriarrobbani.com/blog/what-is-an-sbom
+curl -sI -H "Accept: text/html" https://shahriarrobbani.com/blog/what-is-an-sbom
 ```
 
 ### 8. Add a real search endpoint if you claim one

@@ -9,7 +9,7 @@ Shahriar Robbani ("I", "me") operates this website. This page explains what info
 
 ## Information you provide
 
-If you use the contact form, you choose to send your name, email address, and message. The form is processed by a third-party form provider so the message can reach me. I use that information only to respond to your enquiry and, if we work together, to deliver the services you request.
+If you use the contact form, you choose to send your name, email address, and message. The form is handled by a Cloudflare Worker on this site and delivered to me through Cloudflare Email Service. I use that information only to respond to your enquiry and, if we work together, to deliver the services you request.
 
 I do not sell your personal information.
 
@@ -21,7 +21,7 @@ If analytics or tag management tools are enabled in the future, this policy will
 
 ## Service providers
 
-The site is hosted on Cloudflare, and contact form submissions are processed by a Cloudflare Worker and delivered through the configured email provider. Those providers may process technical data such as your IP address and browser information as needed to run their services.
+The site is hosted on Cloudflare. Contact form submissions are processed by a Cloudflare Worker and delivered through Cloudflare Email Service. Cloudflare may process technical data such as your IP address and browser information as needed to run these services.
 
 ## Retention
 
@@ -35,4 +35,4 @@ You can ask me to correct or delete the personal information you sent through th
 
 I may update this policy when the site or its tools change. The date below shows the latest revision.
 
-_Last updated: 24 December 2026._
+_Last updated: 25 December 2026._

@@ -83,7 +83,7 @@ CRA pages render 12 syntax-highlighted code blocks in both languages.
 ## Verification Performed
 
 - `pnpm check`: 0 errors, 0 warnings, 0 hints.
-- Production build with `SITE_URL=https://shahriarrabbani.de SITE_BASE_PATH=/`:
+- Production build with `SITE_URL=https://shahriarrobbani.com SITE_BASE_PATH=/`:
   passed.
 - 26 article pages generated (13 EN + 13 DE); sitemap 58 URLs (29 DE); no
   missing internal links; no stale brand/placeholder leaks in `dist/`.

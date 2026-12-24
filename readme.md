@@ -2,7 +2,7 @@
 
 Personal website of Shahriar Robbani: software engineering, architecture, AI engineering, software supply-chain security, technical articles, and focused consulting.
 
-- Canonical domain: https://shahriarrabbani.de
+- Canonical domain: https://shahriarrobbani.com
 - Repository: https://github.com/minemeraj/minemeraj.github.io
 - GitHub profile: https://github.com/shahriarspace
 
@@ -30,8 +30,8 @@ The brand on this site is **Shahriar Robbani**. `theweekendprojects.com` is a se
 
 - Framework: Astro `7.1.4`
 - Runtime: Node `22.23.5`, pnpm `11.17.0`
-- Hosting target: Cloudflare Worker with static assets from `dist/`
-- Canonical origin: `https://shahriarrabbani.de`
+- Hosting: Cloudflare Worker with static assets from `dist/` at `https://shahriarrobbani.com`
+- Canonical origin: `https://shahriarrobbani.com`; `www.shahriarrobbani.com` redirects to the apex
 - Legacy static hosting: GitHub Pages workflow remains in `.github/workflows/`
 
 ```bash
@@ -47,7 +47,7 @@ pnpm run deploy:cf-workers
 Build for the production domain or Worker runtime:
 
 ```powershell
-$env:SITE_URL = 'https://shahriarrabbani.de'
+$env:SITE_URL = 'https://shahriarrobbani.com'
 $env:SITE_BASE_PATH = '/'
 pnpm build
 ```
@@ -55,7 +55,7 @@ pnpm build
 Worker build with runtime discovery links:
 
 ```powershell
-$env:SITE_URL = 'https://shahriarrabbani.de'
+$env:SITE_URL = 'https://shahriarrobbani.com'
 $env:SITE_BASE_PATH = '/'
 $env:AGENT_RUNTIME = 'worker'
 $env:PUBLIC_AGENT_RUNTIME = 'worker'
@@ -82,20 +82,28 @@ Canonical origin is overridden per build by `SITE_URL`; `SITE_BASE_PATH` default
 
 The contact form posts to `/api/contact` (German: `/de/api/contact`). The Worker validates fields, rejects bad origins, uses a honeypot field, and sends through one of two configured providers:
 
-1. **Cloudflare `send_email` binding** named `CONTACT_EMAIL`
+1. **Cloudflare Email Sending** through the `send_email` binding named `CONTACT_EMAIL` (current production path)
 2. **Resend API** with `RESEND_API_KEY`
 
-Required Worker vars in both cases:
+Production configuration:
 
-- `CONTACT_FROM` — verified sender address
-- `CONTACT_TO` — recipient inbox
+- `CONTACT_FROM` is set in `wrangler.jsonc` to `contact@shahriarrobbani.com`
+- The `CONTACT_EMAIL` binding allows only that sender address
+- `CONTACT_TO` is a Worker secret holding the destination inbox; it is not stored in the repository
+- Cloudflare Email Sending is enabled for `shahriarrobbani.com`
+
+Set secrets with Wrangler, for example:
+
+```bash
+wrangler secret put CONTACT_TO
+```
 
 Optional:
 
-- `CONTACT_SUBJECT` — subject prefix
-- `RESEND_API_BASE_URL` — override API base URL for local mock testing only
+- `CONTACT_SUBJECT` - subject prefix
+- `RESEND_API_BASE_URL` - override API base URL for local mock testing only
 
-Set secrets with Wrangler. Do not commit secrets or email addresses that should stay private. Until delivery is configured, the endpoint returns `503` and the form shows an error instead of a fake success.
+If no delivery path is configured, the endpoint returns `503` and the form shows an error instead of a fake success.
 
 ## Localization
 
@@ -169,7 +177,7 @@ Run after changes:
 
 ```bash
 pnpm check
-SITE_URL=https://shahriarrabbani.de SITE_BASE_PATH=/ pnpm build
+SITE_URL=https://shahriarrobbani.com SITE_BASE_PATH=/ pnpm build
 ```
 
 Then check:

@@ -8,7 +8,7 @@ Scope: `C:\workspaces\Blog\portfolio`. The site is a bilingual personal consulta
 
 | Source | Controls |
 | --- | --- |
-| `src/config/config.json` | Site title (`Shahriar Robbani`), canonical base URL (`https://shahriarrabbani.de`), language/locale defaults, theme name, logo/favicon, settings, contact form endpoint (`/api/contact`), contact subject, copyright, nav button, author identity/avatar/bio, metadata images/descriptions, verification tokens, IndexNow key, LLM/discovery flags |
+| `src/config/config.json` | Site title (`Shahriar Robbani`), canonical base URL (`https://shahriarrobbani.com`), language/locale defaults, theme name, logo/favicon, settings, contact form endpoint (`/api/contact`), contact subject, copyright, nav button, author identity/avatar/bio, metadata images/descriptions, verification tokens, IndexNow key, LLM/discovery flags |
 | `src/config/social.json` | Social links and schema `sameAs` (GitHub `shahriarspace`) |
 | `src/config/menu.json` | Reference navigation data |
 | `src/config/theme.json` | Colors, fonts, generated Tailwind theme tokens |
@@ -27,8 +27,8 @@ Scope: `C:\workspaces\Blog\portfolio`. The site is a bilingual personal consulta
 | Area | Current state |
 | --- | --- |
 | Brand | Personal identity `Shahriar Robbani`; The Weekend Projects references removed from source and generated output |
-| Domain | Build accepts `SITE_URL`; production default is `https://shahriarrabbani.de` |
-| Contact form | Posts to Worker `/api/contact` and `/de/api/contact`; provider configured through Worker env variables; placeholder Formspree removed |
+| Domain | Active Cloudflare zone `shahriarrobbani.com`; Worker custom domains attached for apex and `www`; `www` redirects 301 to apex; build accepts `SITE_URL`, production default is `https://shahriarrobbani.com` |
+| Contact form | Posts to Worker `/api/contact` and `/de/api/contact`; live delivery uses Cloudflare Email Sending, `send_email` binding `CONTACT_EMAIL`, `CONTACT_FROM=contact@shahriarrobbani.com`, and private Worker secret `CONTACT_TO`; placeholder Formspree removed |
 | Structured data | Person-first schema; removed The Weekend Projects Organization; BlogPosting/Course/Service use Person provider/author; localized `inLanguage` |
 | Base metadata | `lang`, `og:locale`, `theme-name`, canonical, hreflang, OG image, RSS/llms links localized |
 | Routes | New Home/About/Expertise/Projects/Articles/Consulting/Contact; `/services` and `/authors/*` removed; `/courses` and `/topics/*` retained |
@@ -39,8 +39,8 @@ Scope: `C:\workspaces\Blog\portfolio`. The site is a bilingual personal consulta
 
 ## External / Manual Inputs
 
-1. **Worker contact delivery**: set `CONTACT_FROM`, `CONTACT_TO`, and either a Cloudflare `send_email` binding named `CONTACT_EMAIL` or `RESEND_API_KEY` as a Worker secret. Until configured, `/api/contact` returns `503`; no email is sent or faked.
-2. **Domain and Worker deployment**: `shahriarrabbani.de` must be an active Cloudflare zone; build with `SITE_URL=https://shahriarrabbani.de` and attach the Worker custom domain. The current GitHub Pages workflow remains static fallback until cutover.
+1. **Worker contact delivery**: configured and live on Cloudflare. Email Sending is enabled for `shahriarrobbani.com`; `CONTACT_FROM` and the `CONTACT_EMAIL` sender allowlist live in `wrangler.jsonc`; `CONTACT_TO` is a Worker secret. If the binding or secret is removed, `/api/contact` returns `503`; no email is sent or faked. Resend remains a fallback via `RESEND_API_KEY`.
+2. **Domain and Worker deployment**: completed for `shahriarrobbani.com`. The Cloudflare zone is active, the Worker is deployed with custom domains for apex and `www`, and `www` redirects to the apex. The GitHub Pages workflow remains as a static fallback and now defaults its canonical `SITE_URL` to `https://shahriarrobbani.com`.
 3. **Search engine verification**: `seo.google_site_verification` and `seo.bing_site_verification` remain empty until real console properties exist.
 4. **IndexNow**: rotate `seo.indexnow_key` if moving canonical origin and rebuild.
 5. **Profile links**: `social.json` uses `https://github.com/shahriarspace`; add other verified profiles only when available.
@@ -52,7 +52,7 @@ Scope: `C:\workspaces\Blog\portfolio`. The site is a bilingual personal consulta
 
 ```bash
 pnpm check
-SITE_URL=https://shahriarrabbani.de SITE_BASE_PATH=/ pnpm build
+SITE_URL=https://shahriarrobbani.com SITE_BASE_PATH=/ pnpm build
 pnpm run generate-images
 ```
 
@@ -69,4 +69,12 @@ Verified:
 - Responsive CDP checks at 390 px: no horizontal overflow on home, projects, consulting, contact, or CRA article EN/DE.
 - Lighthouse: desktop home and consulting 100 across Performance/Accessibility/Best Practices/SEO; mobile CRA article 97 Performance, 100 Accessibility/Best Practices/SEO.
 
-Remaining live cutover checks require the active Cloudflare zone/Worker deploy and real contact provider configuration.
+Live checks performed on 2026-12-24/25:
+
+- `https://shahriarrobbani.com/`, `/de`, `/projects`, `/consulting`, and `/contact` return 200; `www` returns 301 to the apex.
+- Markdown negotiation returns `text/markdown` with `Vary: Accept`; HTML negotiation returns `text/html`.
+- Search returns JSON; discovery files and per-page Markdown return expected content types.
+- Contact JSON POST returned `200 {"ok":true}`; German HTML POST returned `303` to `/de/contact?sent=1`; invalid email 400, wrong origin 403, GET 405.
+- Cloudflare Email Sending test message queued; inbox receipt was not independently verified by tooling.
+
+Remaining operational tasks are search-engine verification, sitemap/IndexNow submission, and optional Email Routing for a branded inbound address.

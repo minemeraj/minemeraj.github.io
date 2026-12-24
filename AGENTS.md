@@ -61,6 +61,6 @@ Use them in this order:
 6. For this site's bilingual setup, update both the English and German article
    pairs under `src/content/blog/` and `src/content/blog-de/` with matching slug,
    categories, tags, dates, and localized SVG cover. Then run `pnpm check` and
-   `SITE_URL=https://shahriarrabbani.de SITE_BASE_PATH=/ pnpm build`.
+   `SITE_URL=https://shahriarrobbani.com SITE_BASE_PATH=/ pnpm build`.
 
 <!-- END:article-writing-rules -->

@@ -22,8 +22,8 @@ concurrency:
 
 env:
   BUILD_PATH: "." # default value when not using subfolders
-  # Set the repository variable SITE_URL to the custom domain after it is live.
-  SITE_URL: ${{ vars.SITE_URL || 'https://minemeraj.github.io' }}
+  # Canonical domain; override with a repository variable only for a deliberate host change.
+  SITE_URL: ${{ vars.SITE_URL || 'https://shahriarrobbani.com' }}
   SITE_BASE_PATH: "/"
 
 jobs:

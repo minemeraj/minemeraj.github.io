@@ -13,14 +13,14 @@ const variants = {
     kicker: "SHAHRIAR ROBBANI",
     lines: ["Software Architecture,", "AI Engineering &", "Secure Delivery"],
     subtitle: "Practical engineering, technical articles and focused consulting.",
-    footer: "shahriarrabbani.de",
+    footer: "shahriarrobbani.com",
   },
   de: {
     dir: path.join(imagesDir, "de"),
     kicker: "SHAHRIAR ROBBANI",
     lines: ["Softwarearchitektur,", "KI-Entwicklung &", "sichere Auslieferung"],
     subtitle: "Praxisnahe Technik, technische Artikel und fokussierte Beratung.",
-    footer: "shahriarrabbani.de",
+    footer: "shahriarrobbani.com",
   },
 };
 

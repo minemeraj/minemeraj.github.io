@@ -3,17 +3,31 @@
   // Deploy:  pnpm run deploy:cf-workers
   // Preview: pnpm run preview:cf-workers
   // For the production custom domain, build with:
-  //   SITE_URL=https://shahriarrabbani.de SITE_BASE_PATH=/ AGENT_RUNTIME=worker PUBLIC_AGENT_RUNTIME=worker pnpm build
-  // then attach the shahriarrabbani.de custom domain to this Worker.
+  //   SITE_URL=https://shahriarrobbani.com SITE_BASE_PATH=/ AGENT_RUNTIME=worker PUBLIC_AGENT_RUNTIME=worker pnpm build
+  // The custom domains are attached through the routes below.
   //
   // Contact form delivery (POST /api/contact):
-  // Set CONTACT_FROM and CONTACT_TO as Worker vars, then use one delivery path:
-  //   1. Add a Cloudflare send_email binding named CONTACT_EMAIL, or
-  //   2. Set RESEND_API_KEY as a Worker secret.
+  // Uses Cloudflare Email Sending through the CONTACT_EMAIL binding.
+  // CONTACT_FROM is set below. Set the recipient privately as a Worker secret:
+  //   wrangler secret put CONTACT_TO
+  // Resend remains an alternative when RESEND_API_KEY is set as a Worker secret.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "shahriarrabbani-portfolio",
+  "name": "shahriarrobbani-portfolio",
   "main": "src/worker.js",
   "compatibility_date": "2026-03-02",
+  "routes": [
+    { "pattern": "shahriarrobbani.com", "custom_domain": true },
+    { "pattern": "www.shahriarrobbani.com", "custom_domain": true }
+  ],
+  "vars": {
+    "CONTACT_FROM": "contact@shahriarrobbani.com"
+  },
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "allowed_sender_addresses": ["contact@shahriarrobbani.com"]
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

@@ -137,7 +137,7 @@ export const ui = {
       professionalDescription:
         "Unabhängige Software-Engineering- und Technologieberatung für Architektur, KI-Integration, Schwachstellenmanagement und sichere Softwareauslieferung.",
       copyright: "© 2026 Shahriar Robbani. Alle Rechte vorbehalten.",
-      contactSubject: "Neue Anfrage über shahriarrabbani.de",
+      contactSubject: "Neue Anfrage über shahriarrobbani.com",
       rssTitle: `RSS-Feed von ${config.site.title}`,
       authorBioSentence: `Ich veröffentliche technische Artikel und Projektnotizen auf ${config.site.title}.`,
     },

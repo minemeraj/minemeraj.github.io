@@ -91,7 +91,7 @@ This site uses Astro frontmatter for the visible H1 and FAQ section.
    - Keep localized `image` path (`/images/...` vs `/images/de/...`).
 8. **Verify before publish**
    - `pnpm check`.
-   - `SITE_URL=https://shahriarrabbani.de SITE_BASE_PATH=/ pnpm build`.
+   - `SITE_URL=https://shahriarrobbani.com SITE_BASE_PATH=/ pnpm build`.
    - Check internal links and article URLs, JSON-LD, `hreflang`, sitemap, `llms.txt`.
    - Check customer-facing claims, code fences, versions, and word count.
    - Run a final skill audit:

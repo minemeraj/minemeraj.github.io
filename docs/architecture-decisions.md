@@ -43,9 +43,11 @@ Date: 2026-12-24
 
 ## Worker and Contact
 
+- The Worker is deployed on Cloudflare with custom domains for `shahriarrobbani.com` and `www.shahriarrobbani.com`; `www` requests receive a `301` to the apex while preserving path and query.
 - The Worker retains Markdown negotiation, `Link` headers, search, and corrected discovery content types.
 - `POST /api/contact` and `POST /de/api/contact` validate fields, enforce origin for browser requests, use a honeypot, and require configured delivery.
-- Delivery supports a Cloudflare `send_email` binding (`CONTACT_EMAIL`) or Resend (`RESEND_API_KEY`), plus `CONTACT_FROM`, `CONTACT_TO`, and optional `CONTACT_SUBJECT`.
+- Delivery uses Cloudflare Email Sending through the `send_email` binding `CONTACT_EMAIL`, with `CONTACT_FROM` set to `contact@shahriarrobbani.com` and the sender allowlisted in `wrangler.jsonc`. The recipient is a Worker secret `CONTACT_TO`, so the private inbox is not committed to the public repository.
+- Resend remains a fallback through `RESEND_API_KEY` if needed. `CONTACT_SUBJECT` can override the subject prefix.
 - If delivery is not configured, the Worker returns `503` and the form shows an error. No fake success path exists.
 
 ## SEO and Discovery
@@ -58,8 +60,10 @@ Date: 2026-12-24
 ## Verification Record
 
 - `pnpm check`: 0 errors, 0 warnings, 0 hints.
-- Production build with `SITE_URL=https://shahriarrabbani.de`: passed; 113 HTML pages, 56 Markdown alternates, 58 sitemap URLs (29 EN/29 DE), 56 search entries (28 DE).
+- Production build with `SITE_URL=https://shahriarrobbani.com`: passed; 113 HTML pages, 56 Markdown alternates, 58 sitemap URLs (29 EN/29 DE), 56 search entries (28 DE).
 - Generated-output audit: no `The Weekend Projects`/`theweekendprojects`/Formspree/`YOUR_FORM_ID` strings; no dead internal links; all image references exist.
 - Worker local tests: German Markdown negotiation, search, contact 200 EN/DE with mock provider, invalid email 400, wrong origin 403, GET 405, honeypot suppressed delivery.
+- Live Cloudflare checks on 2026-12-24/25: apex and selected routes return 200; `www` returns 301 to apex; Markdown negotiation returns `text/markdown` with `Vary: Accept`; HTML keeps `text/html`; search returns JSON; discovery files return expected MIME types.
+- Live contact checks: Cloudflare Email Sending enabled for `shahriarrobbani.com`; Worker accepted JSON contact POST with `200 {"ok":true}`; German HTML POST returned `303` to `/de/contact?sent=1`; invalid email returned 400, wrong origin 403, GET 405. Mailbox receipt was not independently verified by tooling.
 - Lighthouse latest: home desktop 100 all categories; consulting desktop 100 all categories; CRA article mobile 97 performance, 100 accessibility/best practices/SEO.
 - Responsive CDP checks: no horizontal overflow at 390 px on home, projects, consulting, contact, and article EN/DE.

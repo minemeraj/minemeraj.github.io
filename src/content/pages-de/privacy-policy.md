@@ -9,7 +9,7 @@ Shahriar Robbani („ich“, „mich“) betreibt diese Website. Diese Seite erk
 
 ## Von dir übermittelte Informationen
 
-Wenn du das Kontaktformular nutzt, sendest du bewusst deinen Namen, deine E-Mail-Adresse und deine Nachricht. Das Formular wird von einem Drittanbieter für Formulare verarbeitet, damit die Nachricht mich erreicht. Ich verwende diese Informationen nur, um deine Anfrage zu beantworten und, im Falle einer Zusammenarbeit, die von dir angefragten Leistungen zu erbringen.
+Wenn du das Kontaktformular nutzt, sendest du bewusst deinen Namen, deine E-Mail-Adresse und deine Nachricht. Das Formular wird von einem Cloudflare Worker auf dieser Website verarbeitet und über Cloudflare Email Service an mich zugestellt. Ich verwende diese Informationen nur, um deine Anfrage zu beantworten und, im Falle einer Zusammenarbeit, die von dir angefragten Leistungen zu erbringen.
 
 Ich verkaufe deine personenbezogenen Daten nicht.
 
@@ -21,7 +21,7 @@ Wenn künftig Analyse- oder Tag-Management-Werkzeuge aktiviert werden, wird dies
 
 ## Dienstleister
 
-Die Website wird bei Cloudflare gehostet, und Kontaktformular-Nachrichten werden von einem Cloudflare Worker verarbeitet und über den konfigurierten E-Mail-Anbieter zugestellt. Diese Anbieter können technische Daten wie deine IP-Adresse und Browserinformationen verarbeiten, soweit dies für den Betrieb ihrer Dienste erforderlich ist.
+Die Website wird bei Cloudflare gehostet. Kontaktformular-Nachrichten werden von einem Cloudflare Worker verarbeitet und über Cloudflare Email Service zugestellt. Cloudflare kann technische Daten wie deine IP-Adresse und Browserinformationen verarbeiten, soweit dies für den Betrieb dieser Dienste erforderlich ist.
 
 ## Speicherdauer
 
@@ -35,4 +35,4 @@ Du kannst mich bitten, die personenbezogenen Daten zu berichtigen oder zu lösch
 
 Ich kann diese Erklärung aktualisieren, wenn sich die Website oder ihre Werkzeuge ändern. Das Datum unten zeigt den letzten Stand.
 
-_Zuletzt aktualisiert: 24. Dezember 2026._
+_Zuletzt aktualisiert: 25. Dezember 2026._
