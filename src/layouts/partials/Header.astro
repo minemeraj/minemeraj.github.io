@@ -2,8 +2,14 @@
 import Logo from "@/components/Logo.astro";
 import ThemeSwitcher from "@/components/ThemeSwitcher.astro";
 import config from "@/config/config.json";
-import menu from "@/config/menu.json";
-import { stripBase, withBase } from "@/lib/utils/url";
+import { ui, type Locale } from "@/i18n/ui";
+import {
+  localizeUrl,
+  stripBase,
+  stripLocale,
+  switchLocalePath,
+  withBase,
+} from "@/lib/utils/url";
 import { IoSearch } from "react-icons/io5";
 
 export interface ChildNavigationLink {
@@ -18,17 +24,27 @@ export interface NavigationLink {
   children?: ChildNavigationLink[];
 }
 
-const { main }: { main: NavigationLink[] } = menu;
-const { navigation_button, settings } = config;
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = ui[locale];
+const main: NavigationLink[] = t.nav.map((item) => ({ ...item }));
+const { settings } = config;
+const navButtonLabel = t.navButton;
 const { pathname } = Astro.url;
 const currentPath = stripBase(pathname);
+const neutralCurrentPath = stripLocale(currentPath);
+const targetLocale: Locale = locale === "en" ? "de" : "en";
+const languageHref = withBase(switchLocalePath(pathname, targetLocale));
 ---
 
 <header class={`header z-30 ${settings.sticky_header && "sticky top-0"}`}>
   <nav class="navbar container">
     <!-- logo -->
     <div class="order-0">
-      <Logo />
+      <Logo locale={locale} />
     </div>
     <!-- navbar toggler -->
     <input id="nav-toggle" type="checkbox" class="hidden" />
@@ -37,11 +53,11 @@ const currentPath = stripBase(pathname);
       class="order-3 cursor-pointer flex items-center lg:hidden text-text-dark dark:text-white lg:order-1"
     >
       <svg id="show-button" class="h-6 fill-current block" viewBox="0 0 20 20">
-        <title>Menu Open</title>
+        <title>{t.common.menuOpen}</title>
         <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
       </svg>
       <svg id="hide-button" class="h-6 fill-current hidden" viewBox="0 0 20 20">
-        <title>Menu Close</title>
+        <title>{t.common.menuClose}</title>
         <polygon
           points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
           transform="rotate(45 10 10)"></polygon>
@@ -65,10 +81,10 @@ const currentPath = stripBase(pathname);
                 <label
                   for={`submenu-${menu.name}`}
                   class={`nav-link inline-flex items-center ${
-                    menu.children?.map(({ url }) => url).includes(currentPath) ||
+                    menu.children?.map(({ url }) => url).includes(neutralCurrentPath) ||
                     menu.children
                       ?.map(({ url }) => `${url}/`)
-                      .includes(currentPath)
+                      .includes(neutralCurrentPath)
                       ? "active"
                       : ""
                   }`}
@@ -82,12 +98,10 @@ const currentPath = stripBase(pathname);
                   {menu.children?.map((child) => (
                     <li class="nav-dropdown-item">
                       <a
-                        href={withBase(child.url)}
+                        href={localizeUrl(child.url, locale)}
                         aria-label={child.name}
                         class={`nav-dropdown-link block ${
-                          (currentPath === `${child.url}/` ||
-                            currentPath === child.url) &&
-                          "active"
+                          neutralCurrentPath === child.url && "active"
                         }`}
                       >
                         {child.name}
@@ -99,11 +113,9 @@ const currentPath = stripBase(pathname);
             ) : (
               <li class="nav-item">
                 <a
-                  href={withBase(menu.url)}
+                  href={localizeUrl(menu.url, locale)}
                   class={`nav-link block ${
-                    (currentPath === `${menu.url}/` ||
-                      currentPath === menu.url) &&
-                    "active"
+                    neutralCurrentPath === menu.url && "active"
                   }`}
                 >
                   {menu.name}
@@ -114,17 +126,17 @@ const currentPath = stripBase(pathname);
         ))
       }
       {
-        navigation_button.enable && (
+        config.navigation_button.enable && (
           <li class="mt-4 inline-block lg:hidden">
             <a
               class="btn btn-outline-primary btn-sm"
-              href={withBase(navigation_button.link)}
+              href={localizeUrl(config.navigation_button.link, locale)}
               target={
-                navigation_button.link.startsWith("http") ? "_blank" : "_self"
+                config.navigation_button.link.startsWith("http") ? "_blank" : "_self"
               }
-              rel={navigation_button.link.startsWith("http") ? "noopener" : ""}
+              rel={config.navigation_button.link.startsWith("http") ? "noopener" : ""}
             >
-              {navigation_button.label}
+              {navButtonLabel}
             </a>
           </li>
         )
@@ -135,25 +147,32 @@ const currentPath = stripBase(pathname);
         settings.search && (
           <button
             class="border-border text-text-dark hover:text-primary dark:border-darkmode-border mr-5 inline-block border-r pr-5 text-xl dark:text-white dark:hover:text-darkmode-primary"
-            aria-label="search"
+            aria-label={t.common.search}
             data-search-trigger
           >
             <IoSearch />
           </button>
         )
       }
+      <a
+        href={languageHref}
+        aria-label={t.common.switchLanguageAria}
+        class="border-border text-text-dark hover:text-primary dark:border-darkmode-border mr-5 inline-block border-r pr-5 text-sm font-semibold dark:text-white dark:hover:text-darkmode-primary"
+      >
+        {t.common.switchLanguage}
+      </a>
       <ThemeSwitcher className="mr-5" />
       {
-        navigation_button.enable && (
+        config.navigation_button.enable && (
           <a
             class="btn btn-outline-primary btn-sm hidden lg:inline-block"
-            href={withBase(navigation_button.link)}
+            href={localizeUrl(config.navigation_button.link, locale)}
             target={
-              navigation_button.link.startsWith("http") ? "_blank" : "_self"
+              config.navigation_button.link.startsWith("http") ? "_blank" : "_self"
             }
-            rel={navigation_button.link.startsWith("http") ? "noopener" : ""}
+            rel={config.navigation_button.link.startsWith("http") ? "noopener" : ""}
           >
-            {navigation_button.label}
+            {navButtonLabel}
           </a>
         )
       }

@@ -1,0 +1,95 @@
+---
+import BlogCard from "@/components/BlogCard.astro";
+import config from "@/config/config.json";
+import { categoryLabel } from "@/i18n/labels";
+import Base from "@/layouts/Base.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { getTaxonomy } from "@/lib/taxonomyParser.astro";
+import { sortByDate } from "@/lib/utils/sortFunctions";
+import taxonomyFilter from "@/lib/utils/taxonomyFilter";
+import PageHeader from "@/partials/PageHeader.astro";
+
+const categoryGuides: Record<
+  string,
+  { title: string; metaTitle: string; description: string }
+> = {
+  "software-supply-chain": {
+    title: "Software-Lieferkettensicherheit",
+    metaTitle: "Tutorials zur Software-Lieferkettensicherheit",
+    description:
+      "Praxisnahe Tutorials zu SBOMs, CycloneDX, OWASP Dependency-Track, Schwachstellenreaktion und praktischen Workflows für Software-Lieferkettensicherheit.",
+  },
+  "spring-boot": {
+    title: "Spring Boot in Produktion",
+    metaTitle: "Spring Boot Produktion Tutorials",
+    description:
+      "Praxisnahe Spring-Boot-Leitfäden zu Actuator-Healthchecks, externer Konfiguration, kontrolliertem Herunterfahren, CI/CD mit GitHub Actions und SBOM-Publishing.",
+  },
+  astro: {
+    title: "Astro",
+    metaTitle: "Astro-Tutorials für technisches Publishing",
+    description:
+      "Astro-Tutorials für schnelle technische Blogs mit Markdown Content Collections, SEO-Metadaten, RSS, llms.txt, Agent-Skills-Discovery und Cloudflare Workers.",
+  },
+};
+
+export async function getStaticPaths() {
+  const categories = await getTaxonomy("blogDe", "categories");
+  return categories.map((category) => ({ params: { category } }));
+}
+
+const { category } = Astro.params;
+const posts = await getSinglePage("blogDe");
+const filterByCategories = taxonomyFilter(posts, "categories", category!);
+const sortedPosts = sortByDate(filterByCategories);
+const guide = categoryGuides[category ?? ""];
+const title = guide?.title ?? categoryLabel("de", category ?? "");
+const description =
+  guide?.description ??
+  `Tutorials aus der Kategorie ${categoryLabel("de", category ?? "")} auf ${config.site.title}.`;
+const path = `/de/categories/${category}`;
+const schema = [
+  webPageSchema({
+    type: "CollectionPage",
+    name: guide?.metaTitle ?? `${title} Tutorials`,
+    description,
+    path,
+    locale: "de",
+  }),
+  breadcrumbSchema([
+    { name: "Start", path: "/de" },
+    { name: "Tutorials", path: "/de/blog" },
+    { name: title, path },
+  ]),
+];
+---
+
+<Base
+  locale="de"
+  title={title}
+  meta_title={guide?.metaTitle ?? `${title} Tutorials`}
+  description={description}
+  noindex={!guide}
+  schema={schema}
+>
+  <PageHeader title={title} />
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center lg:col-8">
+          <p class="text-lg">{description}</p>
+        </div>
+      </div>
+      <div class="row mt-12">
+        {
+          sortedPosts.map((post) => (
+            <div class="mb-14 md:col-6 lg:col-4">
+              <BlogCard data={post} locale="de" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

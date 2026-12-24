@@ -4,7 +4,7 @@ meta_title: "Dependency-Track vs Dependency-Check"
 description: "Compare OWASP Dependency-Track and OWASP Dependency-Check: when a continuous SBOM monitoring platform fits, when a build-time scanner fits, and how to use them together."
 date: 2026-12-19T09:00:00Z
 updated: 2026-12-24T09:00:00Z
-image: "/images/tutorial-dependency-track-vs-check.webp"
+image: "/images/tutorial-dependency-track-vs-check.svg"
 categories: ["Software Supply Chain"]
 author: "Shahriar Robbani"
 tags: ["dependency-track", "dependency-check", "sbom", "security"]

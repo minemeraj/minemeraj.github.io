@@ -57,10 +57,12 @@
   "metadata": {
     "meta_author": "Shahriar Robbani",
     "author_slug": "shahriar-robbani",
-    "author_avatar": "/images/avatar-shahriar.webp",
+    "author_avatar": "/images/avatar-shahriar.svg",
+    "author_avatar_de": "/images/de/avatar-shahriar.svg",
     "author_job_title": "Software Engineer and Technical Writer",
     "author_bio": "Software engineer and technical writer covering SBOMs, software supply chain security, Spring Boot, CI/CD, and Astro.",
     "meta_image": "/images/og-image.png",
+    "meta_image_de": "/images/de/og-image.png",
     "meta_description": "Hands-on tutorials on SBOMs, CycloneDX, Dependency-Track, Spring Boot, and Astro, plus courses and consulting from Shahriar Robbani."
   },
 
@@ -75,6 +77,6 @@
     "generate_llms_full_txt": true,
     "generate_individual_md": true,
     "include": [],
-    "exclude": ["tags", "404.html", "blog/page"]
+    "exclude": ["tags", "404.html", "blog/page", "de/tags", "de/404", "de/blog/page"]
   }
 }

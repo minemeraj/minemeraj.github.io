@@ -520,7 +520,9 @@ function generateLlmsTxtContent(
   siteName,
   siteDescription,
   generateIndividualMd,
+  locale = "en",
 ) {
+  const homeGroup = locale === "de" ? "Start" : "Home";
   let content = `# ${siteName}\n\n`;
 
   if (siteDescription) {
@@ -528,20 +530,30 @@ function generateLlmsTxtContent(
   }
 
   content +=
-    "This file helps language models discover the most useful content on this site.\n\n";
+    locale === "de"
+      ? "Diese Datei hilft Sprachmodellen, die nützlichsten Inhalte dieser Website zu entdecken.\n\n"
+      : "This file helps language models discover the most useful content on this site.\n\n";
+  content +=
+    locale === "de"
+      ? `English version: ${siteUrl}/llms.txt\n\n`
+      : `Deutsch: ${siteUrl}/de/llms.txt\n\n`;
 
   const grouped = {};
   pages.forEach((page) => {
-    const parts = page.urlPath.split("/").filter(Boolean);
-    const group = parts.length === 0 ? "Home" : parts[0];
+    const relativePath =
+      locale === "de" && (page.urlPath === "/de" || page.urlPath.startsWith("/de/"))
+        ? page.urlPath.replace(/^\/de/, "") || "/"
+        : page.urlPath;
+    const parts = relativePath.split("/").filter(Boolean);
+    const group = parts.length === 0 ? homeGroup : parts[0];
 
     if (!grouped[group]) grouped[group] = [];
     grouped[group].push(page);
   });
 
   const sortedGroups = Object.keys(grouped).sort((a, b) => {
-    if (a === "Home") return -1;
-    if (b === "Home") return 1;
+    if (a === homeGroup) return -1;
+    if (b === homeGroup) return 1;
     return a.localeCompare(b);
   });
 
@@ -574,9 +586,9 @@ function generateLlmsTxtContent(
   return content;
 }
 
-function generateLlmsFullTxtContent(pages, siteUrl, siteName) {
+function generateLlmsFullTxtContent(pages, siteUrl, siteName, locale = "en") {
   let content = `# ${siteName}\n\n`;
-  content += `URL: ${siteUrl}\n\n`;
+  content += `URL: ${siteUrl}${locale === "de" ? "/de" : ""}\n\n`;
 
   pages.forEach((page, index) => {
     const url = `${siteUrl}${page.urlPath}`.replace(/(?<=.)\/$/, "");
@@ -631,6 +643,8 @@ async function generateLlmsFiles() {
   const siteUrl = publicBaseUrl.replace(/\/+$/, "");
   const siteName = config.site.title;
   const siteDescription = config.metadata?.meta_description || "";
+  const uiDeDescription =
+    "Praxisnahe Tutorials zu SBOMs, CycloneDX, Dependency-Track, Spring Boot und Astro sowie Kurse und Beratung von Shahriar Robbani.";
   const publicSiteUrl = siteUrl;
 
   // ── Step 1: Discover pre-rendered HTML files ────────────────────────────
@@ -818,36 +832,67 @@ async function generateLlmsFiles() {
     console.log(`   Created ${pages.length} .md files\n`);
   }
 
-  // ── Step 4: Generate llms.txt ──────────────────────────────────────────
+  const englishPages = pages.filter(
+    (page) => page.urlPath !== "/de" && !page.urlPath.startsWith("/de/"),
+  );
+  const germanPages = pages.filter(
+    (page) => page.urlPath === "/de" || page.urlPath.startsWith("/de/"),
+  );
+
+  // ── Step 4: Generate llms.txt (English root, German under /de) ─────────
   if (llms.generate_llms_txt) {
     console.log("📋 Generating llms.txt...");
 
-    const llmsTxtContent = generateLlmsTxtContent(
-      pages,
-      publicSiteUrl,
-      siteName,
-      siteDescription,
-      llms.generate_individual_md,
-    );
-    const llmsTxtPath = path.join(clientDir, "llms.txt");
-
-    fs.writeFileSync(llmsTxtPath, llmsTxtContent, "utf8");
-    console.log(`   ✓ ${path.relative(distFolder, llmsTxtPath)}\n`);
+    for (const [locale, subset] of [
+      ["en", englishPages],
+      ["de", germanPages],
+    ]) {
+      if (!subset.length) continue;
+      const llmsTxtContent = generateLlmsTxtContent(
+        subset,
+        publicSiteUrl,
+        siteName,
+        locale === "de" ? uiDeDescription : siteDescription,
+        llms.generate_individual_md,
+        locale,
+      );
+      const llmsTxtPath = path.join(
+        clientDir,
+        locale === "de" ? "de" : "",
+        "llms.txt",
+      );
+      fs.mkdirSync(path.dirname(llmsTxtPath), { recursive: true });
+      fs.writeFileSync(llmsTxtPath, llmsTxtContent, "utf8");
+      console.log(`   ✓ ${path.relative(distFolder, llmsTxtPath)}`);
+    }
+    console.log("");
   }
 
-  // ── Step 5: Generate llms-full.txt ────────────────────────────────────
+  // ── Step 5: Generate llms-full.txt (English root, German under /de) ────
   if (llms.generate_llms_full_txt) {
     console.log("📚 Generating llms-full.txt...");
 
-    const llmsFullContent = generateLlmsFullTxtContent(
-      pages,
-      publicSiteUrl,
-      siteName,
-    );
-    const llmsFullPath = path.join(clientDir, "llms-full.txt");
-
-    fs.writeFileSync(llmsFullPath, llmsFullContent, "utf8");
-    console.log(`   ✓ ${path.relative(distFolder, llmsFullPath)}\n`);
+    for (const [locale, subset] of [
+      ["en", englishPages],
+      ["de", germanPages],
+    ]) {
+      if (!subset.length) continue;
+      const llmsFullContent = generateLlmsFullTxtContent(
+        subset,
+        publicSiteUrl,
+        siteName,
+        locale,
+      );
+      const llmsFullPath = path.join(
+        clientDir,
+        locale === "de" ? "de" : "",
+        "llms-full.txt",
+      );
+      fs.mkdirSync(path.dirname(llmsFullPath), { recursive: true });
+      fs.writeFileSync(llmsFullPath, llmsFullContent, "utf8");
+      console.log(`   ✓ ${path.relative(distFolder, llmsFullPath)}`);
+    }
+    console.log("");
   }
 
   // ── Summary ────────────────────────────────────────────────────────────

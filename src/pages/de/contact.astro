@@ -1,0 +1,116 @@
+---
+import config from "@/config/config.json";
+import { ui } from "@/i18n/ui";
+import Base from "@/layouts/Base.astro";
+import { getListPage } from "@/lib/contentParser.astro";
+import {
+  breadcrumbSchema,
+  siteIdentity,
+  webPageSchema,
+} from "@/lib/schema";
+import PageHeader from "@/partials/PageHeader.astro";
+
+const contactIndex = await getListPage("contactDe", "-index");
+const { contact_form_action }: { contact_form_action: string } = config.params;
+const { title, description, meta_title, image } = contactIndex.data;
+
+const buildDrafts = process.argv.includes("--buildDrafts");
+if (!buildDrafts && contactIndex.data.draft) {
+  return Astro.redirect("/404");
+}
+
+const schema = [
+  {
+    ...webPageSchema({
+      type: "ContactPage",
+      name: `Kontakt ${config.metadata.meta_author}`,
+      description,
+      path: "/de/contact",
+      locale: "de",
+    }),
+    mainEntity: { "@id": siteIdentity.personId },
+  },
+  breadcrumbSchema([
+    { name: "Start", path: "/de" },
+    { name: "Kontakt", path: "/de/contact" },
+  ]),
+];
+---
+
+<Base
+  locale="de"
+  title={title}
+  meta_title={meta_title}
+  description={description}
+  image={image}
+  keywords={[
+    `Kontakt ${config.metadata.meta_author}`,
+    "Softwareberatung",
+    "Anfrage technische Inhalte",
+    "Workshop Anfrage",
+  ]}
+  schema={schema}
+>
+  <PageHeader title={title} />
+  <section class="section-sm">
+    <div class="container">
+      <div class="row">
+        <div class="mx-auto md:col-10 lg:col-6">
+          <p class="mb-8 text-center text-lg">
+            Hast du ein Projekt, einen Workshop oder eine Inhaltsidee? Teile
+            ein paar Details mit mir, und ich melde mich so schnell wie möglich.
+            Hilfreich sind dein Ziel, dein Stack und dein Zeitrahmen.
+          </p>
+          <form action={contact_form_action} method="POST">
+            <input
+              type="hidden"
+              name="_subject"
+              value={ui.de.site.contactSubject}
+            />
+            <div class="mb-6">
+              <label for="name" class="form-label">
+                Name <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="name"
+                name="name"
+                class="form-input"
+                placeholder="Dein Name"
+                type="text"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="mb-6">
+              <label for="email" class="form-label">
+                E-Mail <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="du@beispiel.de"
+                type="email"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="mb-6">
+              <label for="message" class="form-label">
+                Worum kann ich helfen? <span class="text-red-500">*</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                class="form-input"
+                placeholder="Erzähl mir von deiner Idee, deinem Team oder deinem Problem..."
+                required
+                rows="8"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Nachricht senden</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

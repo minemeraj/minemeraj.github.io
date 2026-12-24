@@ -32,6 +32,8 @@ from central settings, without faking protocols or deploy capabilities.
 | discovery scripts | Brand name hardcoded in `robots.txt` comment | Reads `config.site.title` |
 | Tutorial covers | Brand and hostname hardcoded in `scripts/generateTutorialCovers.mjs` | Reads site title and `SITE_URL`/base URL; rerun the script when branding or domain changes |
 | LLM generator | Ignored configured base path during SSR route discovery | Reads base path from `getSiteConfig(process.env)` |
+| Images | Content referenced `.webp` exports; rasterized images hid editable SVG sources | Visible images use SVG directly; German variants live in `public/images/de/`; `ImageMod` serves SVG natively |
+| Localization | Single-language pages and content with English-only shared UI | English root + German `/de` routes, collections, localized UI/schema/meta/hreflang, per-language RSS, `llms.txt`, Markdown, and search index |
 
 ## Deliberately External or Manual
 
@@ -60,9 +62,10 @@ These are deployment/content inputs rather than rendered site configuration:
    files should be reviewed for name-specific prose.
 8. `package.json` name/description/author are package metadata, not rendered site
    configuration.
-9. Existing tutorial cover WebP files are committed assets. The generator script
-   now uses config, but assets change only when you rerun
-   `node scripts/generateTutorialCovers.mjs`.
+9. Images are committed SVG assets now. Rerun `pnpm run generate-images` after
+   changing brand text, domain, or translations; that rebuilds English tutorial
+   covers, localized German SVGs, and editable OG SVG/PNG cards.
+   Social preview images remain PNG because many social crawlers reject SVG.
 10. Cloudflare Worker Markdown negotiation, search, and custom discovery response
     types remain unavailable on GitHub Pages until the Worker/domain is deployed.
 
@@ -91,3 +94,10 @@ Confirm generated outputs:
 - `robots.txt`, sitemap, RSS, canonical tags, JSON-LD, and `llms.txt` use the
   build's `SITE_URL`/`SITE_BASE_PATH`.
 - Worker bundle succeeds with `wrangler deploy --dry-run` (JSON config import).
+- German pages under `dist/de/` use `lang="de"`, German canonical/meta text,
+  `/de/...` internal links, German SVG paths, and `hreflang` alternates.
+- `dist/llms.txt`/`dist/de/llms.txt`, `dist/llms-full.txt`/`dist/de/llms-full.txt`,
+  and all page `.md` alternates exist.
+- Sitemap includes English and German indexable URLs and excludes noindex
+  routes and paginated archives.
+- Search index includes both languages; search modal filters by locale.

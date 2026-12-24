@@ -1,0 +1,188 @@
+---
+import config from "@/config/config.json";
+import { coursesDe } from "@/data/courses-de";
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import {
+  breadcrumbSchema,
+  courseListSchema,
+  faqSchema,
+  webPageSchema,
+  type FaqItem,
+} from "@/lib/schema";
+import { localizeUrl } from "@/lib/utils/url";
+
+const title = "Kurse";
+const metaTitle = "Praxisnahe Kurse für Softwareentwicklung";
+const description =
+  "Projektbasierte Kurse für berufstätige Entwickler: Software-Lieferkettensicherheit mit CycloneDX und Dependency-Track, Spring Boot in Produktion und Astro für technische Inhalte.";
+const directAnswer = `${config.site.title} entwickelt fokussierte, projektbasierte Kurse für berufstätige Entwickler. Jeder Kurs dreht sich um einen echten Engineering-Workflow – von der Erzeugung und Überwachung von SBOMs über den Betrieb von Spring-Boot-Services bis zur Veröffentlichung technischer Inhalte mit Astro.`;
+
+const statusLabels: Record<string, string> = {
+  "In development": "In Entwicklung",
+  Waitlist: "Warteliste",
+  Published: "Veröffentlicht",
+};
+const levelLabels: Record<string, string> = {
+  Beginner: "Einsteiger",
+  Intermediate: "Fortgeschritten",
+  Advanced: "Profi",
+};
+const formatLabels: Record<string, string> = {
+  "Self-paced": "Selbstbestimmt",
+};
+
+const courseFaqs: FaqItem[] = [
+  {
+    question: "Sind die Kurse schon verfügbar?",
+    answer:
+      "Die auf dieser Seite aufgeführten Kurse befinden sich in Entwicklung. Über den Interesse-Link eines Kurses gelangst du zur Kontaktseite und kannst mir mitteilen, welcher Kurs dich interessiert. Auf dieser Website werden keine Zahlungen erhoben.",
+  },
+  {
+    question: "Für wen sind die Kurse gedacht?",
+    answer:
+      "Für berufstätige Entwickler, Tech Leads sowie Plattform- und Security-Engineers, die einen praktischen Workflow suchen, den sie direkt im Beruf anwenden können. Die SBOM- und Spring-Boot-Kurse richten sich an fortgeschrittene Entwickler; Astro für technische Inhalte beginnt bei Einsteigern.",
+  },
+  {
+    question: "Kann ein Kurs als privater Team-Workshop durchgeführt werden?",
+    answer:
+      "Ja. Jede Kursgliederung kann als fokussierter Workshop für dein Team angepasst werden – mit deinem Stack, deinen Rahmenbedingungen und deinen aktuellen Herausforderungen. Sieh dir die Leistungsseite an oder melde dich, um den Umfang zu besprechen.",
+  },
+  {
+    question: "Welches Format haben die Kurse?",
+    answer:
+      "Geplant ist ein selbstbestimmtes Format mit lauffähigen Beispielen und Übungen für jedes Modul. Die Module konzentrieren sich auf Entscheidungen und Fehlerbilder aus echten Projekten, nicht auf zusammenhanglose Feature-Touren.",
+  },
+];
+
+const schema = [
+  webPageSchema({
+    type: "CollectionPage",
+    name: metaTitle,
+    description,
+    path: "/de/courses",
+    locale: "de",
+  }),
+  breadcrumbSchema([
+    { name: "Start", path: "/de" },
+    { name: "Kurse", path: "/de/courses" },
+  ]),
+  courseListSchema(coursesDe, "/de/courses", "de"),
+  faqSchema(courseFaqs, "/de/courses"),
+];
+---
+
+<Base
+  locale="de"
+  title={title}
+  meta_title={metaTitle}
+  description={description}
+  keywords={[
+    "SBOM Kurs",
+    "Dependency-Track Kurs",
+    "CycloneDX Kurs",
+    "Spring Boot Kurs",
+    "Astro Kurs",
+    "praxisnahe Kurse Softwareentwicklung",
+  ]}
+  schema={schema}
+>
+  <PageHeader title={title} />
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center md:col-10 lg:col-8">
+          <p class="text-lg">{directAnswer}</p>
+        </div>
+      </div>
+
+      <div class="row mt-14">
+        {
+          coursesDe.map((course, index) => (
+            <div class="mb-8 md:col-6 lg:col-4">
+              <article
+                id={`course-${index + 1}`}
+                class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body"
+              >
+                <div class="mb-5 flex items-center justify-between gap-4">
+                  <span class="rounded-full bg-light px-3 py-1 font-secondary text-sm font-semibold text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark">
+                    {statusLabels[course.status] ?? course.status}
+                  </span>
+                  <span class="text-sm text-text-light dark:text-darkmode-text-light">
+                    {levelLabels[course.level] ?? course.level}
+                  </span>
+                </div>
+
+                <h2 class="h4 mb-3">{course.title}</h2>
+                <p class="mb-6">{course.description}</p>
+
+                <ul class="mb-8 space-y-3">
+                  {course.topics.map((topic) => (
+                    <li class="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        class="font-semibold text-primary dark:text-darkmode-primary"
+                      >
+                        +
+                      </span>
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-auto border-t border-border pt-6 dark:border-darkmode-border">
+                  <p class="mb-4 text-sm text-text-light dark:text-darkmode-text-light">
+                    {formatLabels[course.format] ?? course.format} · {course.duration}
+                  </p>
+                  <a
+                    class="btn btn-primary block w-full text-center"
+                    href={localizeUrl(course.ctaLink, "de")}
+                  >
+                    {course.ctaLabel}
+                    <span class="sr-only">: {course.title}</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm bg-gradient">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="md:col-10 lg:col-8">
+          <h2 class="h3 mb-8 text-center">Fragen zu den Kursen</h2>
+          <div class="grid gap-6 md:grid-cols-2">
+            {
+              courseFaqs.map((faq) => (
+                <div class="rounded-2xl bg-body p-7 dark:bg-darkmode-body">
+                  <h3 class="h5 mb-3">{faq.question}</h3>
+                  <p class="mb-0">{faq.answer}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="rounded-2xl bg-light px-8 py-12 text-center dark:bg-darkmode-light md:px-16">
+        <h2 class="h3 mb-4">Brauchst du einen privaten Kurs für dein Team?</h2>
+        <p class="mx-auto mb-6 max-w-2xl">
+          Jeder Kurs kann als fokussierter Workshop für dein Team angepasst
+          werden – mit deinem Stack und deinen echten Herausforderungen.
+        </p>
+        <a class="btn btn-primary" href={localizeUrl("/services", "de")}>
+          Teamtraining ansehen
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

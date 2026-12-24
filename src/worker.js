@@ -21,6 +21,14 @@ const STOP_WORDS = new Set([
   "for", "from", "how", "i", "in", "is", "it", "my", "of", "on", "or",
   "should", "that", "the", "this", "to", "using", "vs", "what", "when",
   "where", "which", "why", "with", "you", "your",
+  "aber", "alle", "als", "am", "an", "auch", "auf", "aus", "bei", "bin",
+  "bis", "da", "das", "dass", "dein", "deine", "dem", "den", "der", "des",
+  "die", "dies", "diese", "dieser", "ein", "eine", "einem", "einen", "einer",
+  "es", "für", "hat", "haben", "hier", "ich", "im", "ist", "kann", "man",
+  "mein", "meine", "mit", "nach", "nicht", "oder", "ohne", "sein", "seine",
+  "sie", "sind", "so", "und", "vom", "von", "vor", "war", "warum", "was",
+  "welche", "welcher", "wenn", "wer", "wie", "wird", "wir", "wo", "zu", "zum",
+  "zur",
 ]);
 
 function linkHeader(origin) {
@@ -44,7 +52,7 @@ function plainTitle(value = "") {
 function tokenize(value = "") {
   return String(value)
     .toLowerCase()
-    .match(/[a-z0-9][a-z0-9+#.-]*/g)
+    .match(/[\p{L}\p{N}][\p{L}\p{N}+#.-]*/gu)
     ?.map((token) => token.replace(/^[.-]+|[.-]+$/g, ""))
     .filter((token) => token.length >= 2 && !STOP_WORDS.has(token)) ?? [];
 }

@@ -4,7 +4,7 @@ meta_title: "Spring Boot Actuator Health Checks Guide"
 description: "Enable liveness and readiness probes, expose Actuator health safely, and learn what health indicators do and do not tell you in a Spring Boot service."
 date: 2026-12-15T09:00:00Z
 updated: 2026-12-24T09:00:00Z
-image: "/images/tutorial-actuator-health.webp"
+image: "/images/tutorial-actuator-health.svg"
 categories: ["Spring Boot", "Software Supply Chain"]
 author: "Shahriar Robbani"
 tags: ["spring-boot", "spring-boot-actuator", "health-checks", "production"]

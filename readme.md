@@ -92,9 +92,16 @@ src/
 │  ├─ pages/              # Privacy policy
 │  └─ sections/           # CTA and testimonial sections
 ├─ data/
-│  ├─ topics.ts           # Topic hub definitions and FAQs
-│  ├─ courses.ts          # Course cards on /courses
-│  └─ services.ts         # Service cards on /services
+│  ├─ topics.ts           # English topic hub definitions and FAQs
+│  ├─ topics-de.ts        # German topic hub definitions and FAQs
+│  ├─ courses.ts          # English course cards on /courses
+│  ├─ courses-de.ts       # German course cards on /de/courses
+│  ├─ services.ts         # English service cards on /services
+│  ├─ services-de.ts      # German service cards on /de/services
+│  └─ ...
+├─ i18n/
+│  ├─ ui.ts               # Locale metadata, UI strings, schema copy
+│  └─ labels.ts           # Localized category/tag labels
 ├─ layouts/
 │  ├─ Base.astro          # Metadata, Open Graph, JSON-LD, discovery links
 │  └─ PostSingle.astro    # Article layout, FAQ section, author box
@@ -102,14 +109,15 @@ src/
 │  ├─ schema.ts           # Shared schema.org JSON-LD builders
 │  └─ utils/url.ts        # Base-path and canonical URL helpers
 ├─ pages/
-│  ├─ index.astro         # Homepage
-│  ├─ blog/               # Tutorial listing and article routes
-│  ├─ topics/             # Topic index and hub routes
+│  ├─ index.astro         # English homepage
+│  ├─ blog/               # English tutorial listing and article routes
+│  ├─ topics/             # English topic index and hub routes
 │  ├─ courses.astro
 │  ├─ services.astro
 │  ├─ about.astro
 │  ├─ contact.astro
-│  ├─ rss.xml.ts          # RSS 2.0 endpoint
+│  ├─ rss.xml.ts          # English RSS 2.0 endpoint
+│  ├─ de/                 # German route tree (pages, blog, topics, RSS)
 │  └─ ...
 ├─ worker.js              # Cloudflare Worker runtime
 └─ styles/                # Tailwind entry point and generated theme variables
@@ -117,12 +125,18 @@ scripts/
 ├─ siteConfig.mjs         # Reads SITE_URL, SITE_BASE_PATH, AGENT_RUNTIME
 ├─ llmsGenerator.js       # Generates llms.txt, llms-full.txt, per-page .md
 ├─ discoveryGenerator.js  # Generates robots.txt, catalogs, skills index, search index
-└─ generateTutorialCovers.mjs # Regenerates tutorial cover SVGs and WebPs
+├─ generateTutorialCovers.mjs # Regenerates English tutorial cover SVGs
+├─ generateLocalizedImages.mjs # Regenerates German SVG variants from English sources
+└─ generateOgImages.mjs    # Generates editable OG SVGs plus PNG social cards
 public/
 ├─ .well-known/
 │  └─ sitepins.json
 ├─ favicon.svg
-└─ images/                # Covers, avatar, OG image, SVG sources
+├─ images/                # Editable SVG covers, avatar, hero and service art
+└─ images/de/             # German SVG variants and German OG card
+src/content/blog/         # English Markdown articles
+src/content/blog-de/      # German translated Markdown articles
+src/content/**-de/        # German homepage, pages, authors and sections
 src/content/agent-skills/  # Templated SKILL.md sources rendered into dist/.well-known/
 .agents/skills/            # Local agent skills, including self-improvement
 .learnings/                # Self-improvement logs (redacted, evidence-based)
@@ -134,7 +148,8 @@ docs/configuration-audit.md # Configuration and readiness audit
 After `pnpm build`, `scripts/llmsGenerator.js` and `scripts/discoveryGenerator.js` create:
 
 - `/robots.txt` with crawl signals (`search=yes, ai-input=yes, ai-train=no`), search/AI agent groups, and the absolute sitemap URL. No static `public/robots.txt` is tracked because it would go stale between hosts.
-- `/llms.txt` and `/llms-full.txt`, plus a `.md` version of every indexable page.
+- `/llms.txt` and `/llms-full.txt` for English, `/de/llms.txt` and `/de/llms-full.txt` for German, plus a `.md` version of every indexable page.
+- `hreflang` alternates (`en`, `de`, `x-default`) in the page head and language-specific RSS/canonical URLs.
 - `/.well-known/agent-skills/index.json` with SHA-256 digests of each rendered `SKILL.md` file generated from `src/content/agent-skills/`.
 - `/.well-known/ai-catalog.json` listing the agent skills.
 - `/.well-known/api-catalog` describing the real search endpoint.
@@ -162,6 +177,15 @@ GitHub Pages serves static files only. The Cloudflare Worker in `src/worker.js` 
 
 This capability is not claimed for GitHub Pages builds. The site does not publish MCP, A2A, OAuth, payment, or authentication metadata because no such services exist.
 
+## Localization (English + German)
+
+- English is served at the root; German is served under `/de`.
+- Shared UI strings, locale metadata, schema descriptions, and category/tag display labels live in `src/i18n/`.
+- German content lives in sibling collections: `src/content/blog-de/`, `about-de/`, `contact-de/`, `homepage-de/`, `sections-de/`, `authors-de/`, and `pages-de/`.
+- German routes live under `src/pages/de/`. The header language switch maps the current page between `/...` and `/de/...`.
+- Content taxonomy identifiers (`categories` and `tags`) stay identical across languages so URLs and filters stay stable. Visible category/tag labels come from `src/i18n/ui.ts`.
+- All visible site images are SVG; German SVGs live in `public/images/de/`. `pnpm run generate-images` rebuilds tutorial covers, localized SVGs, and OG cards. Social preview images remain PNG because most social crawlers do not render SVG; editable `og-image.svg` sources sit beside them.
+
 ## Configuration to Review Before Publishing
 
 See `docs/configuration-audit.md` for the full configuration audit and remaining manual inputs. Central settings live in `src/config/config.json`, `src/config/social.json`, `src/config/menu.json`, and `src/config/theme.json`.
@@ -180,10 +204,11 @@ See `docs/configuration-audit.md` for the full configuration audit and remaining
    - Add real LinkedIn, X, or other profiles to those files when ready.
 5. **Author profile and brand**
    - Update `site.title`, `site.language`, `site.locale`, `site.base_url`, `metadata.meta_author`, `metadata.author_*`, `metadata.meta_description`, contact subject, copyright, and SEO values in `src/config/config.json`.
-   - Review `src/content/about/-index.md` and `src/content/authors/shahriar-robbani.md` for name-specific prose, and rerun `node scripts/generateTutorialCovers.mjs` after changing brand title or domain.
+   - Review English and German prose under `src/content/about*/`, `src/content/authors*/`, and `src/content/pages*/` when changing identity.
+   - Run `pnpm run generate-images` after changing brand title, domain, or image text; it regenerates English covers, German SVG variants, and OG cards. Update the translation maps in `scripts/generateLocalizedImages.mjs` and `scripts/generateOgImages.mjs` when image wording changes.
    - The four agent skills under `src/content/agent-skills/` use template tokens and update automatically at build time.
 6. **Courses and services**
-   - Edit `src/data/courses.ts` and `src/data/services.ts`. Starter entries are illustrative and marked "In development".
+   - Edit `src/data/courses.ts`, `courses-de.ts`, `services.ts`, and `services-de.ts`, plus `topics.ts` and `topics-de.ts` for topic hubs. Starter entries are illustrative and marked "In development".
 7. **Testimonials**
    - `src/content/sections/testimonial.md` is disabled by default. Add only real testimonials before enabling it.
 8. **Self-improvement workflow**
@@ -200,7 +225,7 @@ meta_title: "My Tutorial Title"
 description: "One or two sentences for search and cards."
 date: 2026-12-30T09:00:00Z
 updated: 2026-12-30T09:00:00Z
-image: "/images/my-cover.webp"
+image: "/images/my-cover.svg"
 categories: ["Software Supply Chain"]
 author: "Shahriar Robbani"
 tags: ["sbom", "security"]
@@ -220,9 +245,10 @@ Open with a short direct answer, then add steps, commands, caveats, and referenc
 Guidelines:
 
 - The filename becomes the URL: `/blog/my-tutorial`.
-- Put images in `public/images/` and reference them as `/images/...`.
-- Root-relative links and image paths are prefixed with `site.base_path` at build time; write links such as `[contact](/contact)` normally.
-- Use `.webp`, `.png`, or `.jpg` for images processed by `ImageMod`; SVG needs `format="svg"` or should be rasterized first.
+- Put images in `public/images/` (German versions in `public/images/de/`) and reference them as `/images/...`.
+- Root-relative links and image paths are prefixed with `site.base_path` at build time; English Markdown uses links such as `[contact](/contact)`, German Markdown uses `/de/...` links.
+- `ImageMod` serves `.svg` files directly as editable vector assets and keeps Astro image optimization for raster files. Article Markdown should use `.svg` cover paths.
+- German articles live in `src/content/blog-de/` with translated frontmatter, body, FAQs, and `/images/de/...svg` covers. Keep `categories`, `tags`, dates, and filename/slug aligned with the English article for language switching and hreflang.
 - `faqs` is optional. Each `{ question, answer }` pair renders visually on the article and is emitted as `FAQPage` structured data. Do not add FAQ schema for questions that are not visible on the page.
 - Set `draft: true` to hide a post. Use `pnpm dev` or pass `--buildDrafts` to preview drafts.
 - Categories and tags are generated automatically from frontmatter.
@@ -253,4 +279,4 @@ The first request should return `200`, `Content-Type: text/markdown; charset=utf
 
 - Template: [Astroplate](https://github.com/zeon-studio/astroplate) by Zeon Studio, MIT licensed. See `LICENSE`.
 - Astroplate documentation and agent guidance remain in `.agents/` and `AGENTS.md`.
-- Template demo images were replaced with illustrations generated for this project; SVG sources and rasterized WebP files live in `public/images/`.
+- Template demo images were replaced with illustrations generated for this project. Editable SVG files live in `public/images/` and German variants in `public/images/de/`; OG cards keep PNG exports for social crawler compatibility.

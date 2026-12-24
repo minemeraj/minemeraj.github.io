@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Shahriar Robbani">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="0.55" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="48" fill="url(#bg)"/>
+  <rect width="400" height="400" rx="48" fill="url(#glow)"/>
+  <circle cx="200" cy="150" r="74" fill="#e2e8f0"/>
+  <path d="M72 400c10-92 62-140 128-140s118 48 128 140z" fill="#e2e8f0"/>
+  <path d="M132 118c18-34 52-50 90-42-28 8-48 24-60 50z" fill="#0f172a" opacity="0.86"/>
+  <text x="200" y="376" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#93c5fd">THE WEEKEND PROJECTS</text>
+</svg>

@@ -14,6 +14,7 @@
     "format": "prettier -w ./src",
     "generate-json": "node scripts/jsonGenerator.js",
     "generate-llms": "node scripts/llmsGenerator.js",
+    "generate-images": "node scripts/generateTutorialCovers.mjs && node scripts/generateLocalizedImages.mjs && node scripts/generateOgImages.mjs",
     "remove-darkmode": "node scripts/removeDarkmode.js && pnpm format",
     "deploy:cf-workers": "pnpm build && wrangler deploy",
     "preview:cf-workers": "pnpm build && wrangler dev"

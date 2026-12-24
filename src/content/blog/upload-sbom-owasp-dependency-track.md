@@ -4,7 +4,7 @@ meta_title: "Upload an SBOM to OWASP Dependency-Track"
 description: "Create a project and upload a CycloneDX SBOM to OWASP Dependency-Track through the UI or REST API, then verify processing and understand what happens next."
 date: 2026-12-14T09:00:00Z
 updated: 2026-12-24T09:00:00Z
-image: "/images/tutorial-dependency-track.webp"
+image: "/images/tutorial-dependency-track.svg"
 categories: ["Software Supply Chain"]
 author: "Shahriar Robbani"
 tags: ["sbom", "dependency-track", "cyclonedx", "api"]

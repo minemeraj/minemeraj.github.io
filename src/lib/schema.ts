@@ -1,6 +1,7 @@
 import config from "@/config/config.json";
 import social from "@/config/social.json";
-import { absoluteUrl } from "@/lib/utils/url";
+import { localeMeta, ui, type Locale } from "@/i18n/ui";
+import { absoluteUrl, localePath } from "@/lib/utils/url";
 
 export type JsonLd = Record<string, unknown>;
 
@@ -30,56 +31,46 @@ export const siteIdentity = {
     social.main.find((link) => link.name.toLowerCase() === "github")?.link ?? "",
 };
 
-const knowsAbout = [
-  "Software supply chain security",
-  "Software bills of materials (SBOM)",
-  "CycloneDX",
-  "OWASP Dependency-Track",
-  "Vulnerability management",
-  "Spring Boot",
-  "Java",
-  "CI/CD",
-  "GitHub Actions",
-  "Astro",
-  "Technical writing",
-];
-
-export function personSchema(): JsonLd {
+export function personSchema(locale: Locale = "en"): JsonLd {
+  const t = ui[locale];
   return {
     "@type": "Person",
     "@id": personId,
     name: siteIdentity.author,
-    url: absoluteUrl("/about"),
-    image: absoluteUrl(config.metadata.author_avatar),
+    url: absoluteUrl(localePath("/about", locale)),
+    image: absoluteUrl(
+      locale === "de"
+        ? config.metadata.author_avatar_de
+        : config.metadata.author_avatar,
+    ),
     sameAs: [siteIdentity.github].filter(Boolean),
-    jobTitle: config.metadata.author_job_title,
-    description: config.metadata.author_bio,
-    knowsAbout,
+    jobTitle: t.site.authorJobTitle,
+    description: t.site.authorBio,
+    knowsAbout: [...t.schema.knowsAbout],
     worksFor: { "@id": organizationId },
   };
 }
 
-export function organizationSchema(): JsonLd {
+export function organizationSchema(locale: Locale = "en"): JsonLd {
   return {
     "@type": "Organization",
     "@id": organizationId,
     name: siteIdentity.name,
     url: homeUrl,
-    description:
-      "Tutorials, courses, workshops, and consulting for software supply chain security, Spring Boot, and developer tooling.",
+    description: ui[locale].site.orgDescription,
     founder: { "@id": personId },
     sameAs: [siteIdentity.github].filter(Boolean),
   };
 }
 
-export function webSiteSchema(): JsonLd {
+export function webSiteSchema(locale: Locale = "en"): JsonLd {
   return {
     "@type": "WebSite",
     "@id": websiteId,
     url: homeUrl,
     name: siteIdentity.name,
-    description: config.metadata.meta_description,
-    inLanguage: config.site.language,
+    description: ui[locale].site.description,
+    inLanguage: localeMeta[locale].htmlLang,
     publisher: { "@id": organizationId },
     author: { "@id": personId },
   };
@@ -92,6 +83,7 @@ export function webPageSchema(options: {
   path: string;
   dateModified?: string | Date;
   image?: string;
+  locale?: Locale;
 }): JsonLd {
   const url = absoluteUrl(options.path);
   return {
@@ -102,7 +94,7 @@ export function webPageSchema(options: {
     description: options.description,
     isPartOf: { "@id": websiteId },
     about: { "@id": personId },
-    inLanguage: config.site.language,
+    inLanguage: localeMeta[options.locale ?? "en"].htmlLang,
     dateModified: options.dateModified
       ? new Date(options.dateModified).toISOString()
       : undefined,
@@ -158,6 +150,7 @@ export function blogPostingSchema(
     body?: string;
   },
   path: string,
+  locale: Locale = "en",
 ): JsonLd {
   const { data } = post;
   const url = absoluteUrl(path);
@@ -180,7 +173,7 @@ export function blogPostingSchema(
     isPartOf: { "@id": websiteId },
     articleSection: data.categories?.[0],
     keywords: data.tags?.join(", "),
-    inLanguage: config.site.language,
+    inLanguage: localeMeta[locale].htmlLang,
     wordCount: post.body
       ? post.body.split(/\s+/).filter(Boolean).length
       : undefined,
@@ -195,12 +188,13 @@ export function courseListSchema(
     topics: string[];
   }>,
   path: string,
+  locale: Locale = "en",
 ): JsonLd {
   const pageUrl = absoluteUrl(path);
   return {
     "@type": "ItemList",
     "@id": `${pageUrl}#courses`,
-    name: `Courses from ${siteIdentity.name}`,
+    name: ui[locale].schema.coursesName,
     itemListElement: courses.map((course, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -212,7 +206,7 @@ export function courseListSchema(
         url: `${pageUrl}#${index + 1}`,
         provider: { "@id": organizationId },
         educationalLevel: course.level,
-        inLanguage: config.site.language,
+        inLanguage: localeMeta[locale].htmlLang,
         about: course.topics.map((topic) => ({ "@type": "Thing", name: topic })),
       },
     })),
@@ -226,12 +220,13 @@ export function serviceListSchema(
     tagline: string;
   }>,
   path: string,
+  locale: Locale = "en",
 ): JsonLd {
   const pageUrl = absoluteUrl(path);
   return {
     "@type": "ItemList",
     "@id": `${pageUrl}#services`,
-    name: `Services from ${siteIdentity.name}`,
+    name: ui[locale].schema.servicesName,
     itemListElement: services.map((service, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -242,26 +237,28 @@ export function serviceListSchema(
         description: service.description,
         serviceType: service.tagline,
         provider: { "@id": organizationId },
-        areaServed: "Worldwide",
-        availableLanguage: ["English"],
+        areaServed: ui[locale].schema.areaServed,
+        availableLanguage: [...ui[locale].schema.availableLanguage],
         url: `${pageUrl}#service-${index + 1}`,
       },
     })),
   };
 }
 
-export function professionalServiceSchema(path: string): JsonLd {
+export function professionalServiceSchema(
+  path: string,
+  locale: Locale = "en",
+): JsonLd {
   return {
     "@type": "ProfessionalService",
-    "@id": `${homeUrl}#professional-service`,
+    "@id": `${absoluteUrl(localePath("/services", locale))}#professional-service`,
     name: siteIdentity.name,
-    description:
-      "Technical tutorials, developer content, workshops, and consulting for secure software delivery.",
+    description: ui[locale].site.professionalDescription,
     url: absoluteUrl(path),
     founder: { "@id": personId },
     parentOrganization: { "@id": organizationId },
-    areaServed: "Worldwide",
-    availableLanguage: ["English"],
-    knowsAbout,
+    areaServed: ui[locale].schema.areaServed,
+    availableLanguage: [...ui[locale].schema.availableLanguage],
+    knowsAbout: [...ui[locale].schema.knowsAbout],
   };
 }

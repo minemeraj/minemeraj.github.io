@@ -4,7 +4,7 @@ meta_title: "Spring Boot GitHub Actions CI with SBOM"
 description: "A complete GitHub Actions workflow that builds and tests a Spring Boot Maven project, archives the CycloneDX SBOM, and uploads it to OWASP Dependency-Track from trusted branches."
 date: 2026-12-21T09:00:00Z
 updated: 2026-12-24T09:00:00Z
-image: "/images/tutorial-github-actions-sbom.webp"
+image: "/images/tutorial-github-actions-sbom.svg"
 categories: ["Spring Boot", "Software Supply Chain"]
 author: "Shahriar Robbani"
 tags: ["spring-boot", "github-actions", "sbom", "ci-cd", "cyclonedx"]

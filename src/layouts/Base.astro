@@ -1,13 +1,21 @@
 ---
 import TwSizeIndicator from "@/components/TwSizeIndicator.astro";
 import config from "@/config/config.json";
+import { localeMeta, ui, type Locale } from "@/i18n/ui";
 import {
   organizationSchema,
   personSchema,
   webSiteSchema,
   type JsonLd,
 } from "@/lib/schema";
-import { stripBase, siteOrigin, toAbsoluteUrl, withBase } from "@/lib/utils/url";
+import {
+  localePath,
+  stripBase,
+  stripLocale,
+  siteOrigin,
+  toAbsoluteUrl,
+  withBase,
+} from "@/lib/utils/url";
 import { plainify } from "@/lib/utils/textConverter";
 import Footer from "@/partials/Footer.astro";
 import Header from "@/partials/Header.astro";
@@ -36,6 +44,7 @@ export interface Props {
   publishedTime?: Date | string;
   modifiedTime?: Date | string;
   schema?: Array<JsonLd | null | undefined | false>;
+  locale?: Locale;
 }
 
 const {
@@ -50,28 +59,48 @@ const {
   publishedTime,
   modifiedTime,
   schema = [],
+  locale = "en",
 } = Astro.props;
 
+const t = ui[locale];
+const meta = localeMeta[locale];
 const origin = siteOrigin;
-const canonicalUrl = toAbsoluteUrl(origin, stripBase(Astro.url.pathname));
+const currentPath = stripBase(Astro.url.pathname);
+const neutralPath = stripLocale(currentPath);
+const isPaginated = /^\/(?:de\/)?blog\/page(?:\/|$)/.test(currentPath);
+const canonicalUrl = toAbsoluteUrl(origin, currentPath);
 const canonicalHref = canonical || canonicalUrl;
+const englishHref = toAbsoluteUrl(origin, localePath(neutralPath, "en"));
+const germanHref = toAbsoluteUrl(origin, localePath(neutralPath, "de"));
 const pageTitle = plainify(meta_title ? meta_title : title ? title : config.site.title);
-const pageDescription = plainify(
-  description ? description : config.metadata.meta_description,
-);
+const pageDescription = plainify(description ? description : t.site.description);
+const defaultSocialImage =
+  locale === "de" ? config.metadata.meta_image_de : config.metadata.meta_image;
+const requestedImage = image || defaultSocialImage;
 const socialImage = toAbsoluteUrl(
   origin,
-  image || config.metadata.meta_image,
+  /\.svg(?:\?.*)?$/i.test(requestedImage) ? defaultSocialImage : requestedImage,
 );
-const defaultKeywords = [
-  "software engineering tutorials",
-  "SBOM",
-  "CycloneDX",
-  "OWASP Dependency-Track",
-  "Spring Boot",
-  "Astro",
-  config.metadata.meta_author,
-];
+const defaultKeywords =
+  locale === "de"
+    ? [
+        "Softwareentwicklung Tutorials",
+        "SBOM",
+        "CycloneDX",
+        "OWASP Dependency-Track",
+        "Spring Boot",
+        "Astro",
+        config.metadata.meta_author,
+      ]
+    : [
+        "software engineering tutorials",
+        "SBOM",
+        "CycloneDX",
+        "OWASP Dependency-Track",
+        "Spring Boot",
+        "Astro",
+        config.metadata.meta_author,
+      ];
 const pageKeywords = (keywords?.length ? keywords : defaultKeywords).join(", ");
 const robotsContent = noindex
   ? "noindex,follow"
@@ -83,11 +112,15 @@ const agentRuntime = import.meta.env.PUBLIC_AGENT_RUNTIME === "worker";
 const agentSearchEndpoint = `${origin.replace(/\/+$/, "")}/.well-known/search?q={query}`;
 const agentSearchDocumentation =
   "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/";
+const agentInstructions =
+  locale === "de"
+    ? "Nutze diese Such-API, um mit Stichwörtern oder natürlichsprachigen Fragen relevante Inhalte dieser Website zu finden, statt einzelne Seiten zu crawlen. Ergebnisse werden als Markdown zurückgegeben."
+    : "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.";
 
 const graph: JsonLd[] = [
-  webSiteSchema(),
-  personSchema(),
-  organizationSchema(),
+  webSiteSchema(locale),
+  personSchema(locale),
+  organizationSchema(locale),
   ...schema.filter((item): item is JsonLd => Boolean(item)),
 ];
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(
@@ -97,7 +130,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
 ---
 
 <!doctype html>
-<html lang={config.site.language}>
+<html lang={meta.htmlLang}>
   <head>
     <!-- google tag manager -->
     {
@@ -136,6 +169,15 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
 
     <!-- canonical url -->
     <link rel="canonical" href={canonicalHref} />
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="en" href={englishHref} />
+          <link rel="alternate" hreflang="de" href={germanHref} />
+          <link rel="alternate" hreflang="x-default" href={englishHref} />
+        </>
+      )
+    }
 
     <!-- crawl directives -->
     <meta name="robots" content={robotsContent} />
@@ -154,12 +196,16 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <link
       rel="alternate"
       type="application/rss+xml"
-      title={`${config.site.title} RSS feed`}
-      href={withBase("/rss.xml")}
+      title={t.site.rssTitle}
+      href={withBase(locale === "de" ? "/de/rss.xml" : "/rss.xml")}
     />
-    <link rel="describedby" type="text/plain" href={withBase("/llms.txt")} />
+    <link
+      rel="describedby"
+      type="text/plain"
+      href={withBase(locale === "de" ? "/de/llms.txt" : "/llms.txt")}
+    />
     {
-      !noindex && (
+      !noindex && !isPaginated && (
         <link
           rel="alternate"
           type="text/markdown"
@@ -184,10 +230,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
             type="application/linkset+json"
             href={`${origin.replace(/\/+$/, "")}/.well-known/api-catalog`}
           />
-          <meta
-            name="agent:instructions"
-            content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
-          />
+          <meta name="agent:instructions" content={agentInstructions} />
           <meta name="agent:endpoint" content={agentSearchEndpoint} />
           <meta name="agent:method" content="GET" />
           <meta name="agent:documentation" content={agentSearchDocumentation} />
@@ -219,7 +262,11 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <meta property="og:type" content={isArticle ? "article" : "website"} />
     <meta property="og:url" content={canonicalHref} />
     <meta property="og:site_name" content={config.site.title} />
-    <meta property="og:locale" content={config.site.locale} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    <meta
+      property="og:locale:alternate"
+      content={locale === "de" ? "en_US" : "de_DE"}
+    />
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -254,12 +301,12 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
       )
     }
     <Announcement client:only="react" />
-    <Header />
-    <SearchModal client:only="react" />
+    <Header locale={locale} />
+    <SearchModal client:only="react" locale={locale} />
     <main class="grow" id="main-content">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
     <TwSizeIndicator />
   </body>
 </html>

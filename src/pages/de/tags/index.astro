@@ -1,0 +1,45 @@
+---
+import Base from "@/layouts/Base.astro";
+import config from "@/config/config.json";
+import { tagLabel } from "@/i18n/labels";
+import { getAllTaxonomy, getTaxonomy } from "@/lib/taxonomyParser.astro";
+import { localizeUrl } from "@/lib/utils/url";
+import PageHeader from "@/partials/PageHeader.astro";
+
+const BLOG_FOLDER = "blogDe";
+const tags = await getTaxonomy(BLOG_FOLDER, "tags");
+const allTags = await getAllTaxonomy(BLOG_FOLDER, "tags");
+---
+
+<Base
+  locale="de"
+  title="Tags"
+  description={`Tutorial-Tags auf ${config.site.title}.`}
+  noindex
+>
+  <PageHeader title="Tags" />
+  <section class="section">
+    <div class="container text-center">
+      <ul>
+        {
+          tags.map((tag: any) => {
+            const count = allTags.filter((c) => c === tag).length;
+            return (
+              <li class="m-3 inline-block">
+                <a
+                  href={localizeUrl(`/tags/${tag}`, "de")}
+                  class="block rounded bg-light px-4 py-2 text-xl text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark"
+                >
+                  {tagLabel("de", tag)}{" "}
+                  <span class="ml-2 rounded bg-body px-2 dark:bg-darkmode-body">
+                    {count}
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

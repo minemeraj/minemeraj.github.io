@@ -1,0 +1,64 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { topicsDe as topics } from "@/data/topics-de";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { localizeUrl } from "@/lib/utils/url";
+
+const title = "Themen";
+const description =
+  "Tutorial-Sammlungen zu SBOMs und Software-Lieferkettensicherheit, Spring Boot in der Produktion und Astro für technische Inhalte.";
+const schema = [
+  webPageSchema({
+    type: "CollectionPage",
+    name: title,
+    description,
+    path: "/de/topics",
+    locale: "de",
+  }),
+  breadcrumbSchema([
+    { name: "Start", path: "/de" },
+    { name: title, path: "/de/topics" },
+  ]),
+];
+---
+
+<Base locale="de" title={title} description={description} schema={schema}>
+  <PageHeader title={title} />
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center md:col-10 lg:col-8">
+          <p class="text-lg">
+            Beginne mit einem fokussierten Themenschwerpunkt. Jedes Thema bündelt
+            die besten Tutorials, direkte Antworten auf häufige Fragen und den
+            Kurs oder die Leistung, mit der du den Workflow im Beruf anwenden
+            kannst.
+          </p>
+        </div>
+      </div>
+      <div class="row mt-14">
+        {
+          topics.map((topic) => (
+            <div class="mb-8 md:col-6 lg:col-4">
+              <article class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body">
+                <h2 class="h4 mb-4">
+                  <a href={localizeUrl(`/topics/${topic.slug}`, "de")}>
+                    {topic.name}
+                  </a>
+                </h2>
+                <p class="mb-6">{topic.directAnswer}</p>
+                <a
+                  class="btn btn-outline-primary mt-auto"
+                  href={localizeUrl(`/topics/${topic.slug}`, "de")}
+                >
+                  {topic.name} entdecken
+                </a>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

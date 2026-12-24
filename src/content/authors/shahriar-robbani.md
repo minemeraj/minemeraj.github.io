@@ -1,7 +1,7 @@
 ---
 title: Shahriar Robbani
 email: ""
-image: "/images/avatar-shahriar.webp"
+image: "/images/avatar-shahriar.svg"
 description: Software engineer and technical writer covering SBOMs, software supply chain security, Spring Boot, CI/CD, and Astro. Creator of The Weekend Projects.
 social:
   - name: github

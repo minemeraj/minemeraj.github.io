@@ -1,9 +1,20 @@
 import searchData from "../../../.json/search.json";
 import React, { useEffect, useState } from "react";
+import { ui, type Locale } from "@/i18n/ui";
 import SearchResult, { type ISearchItem } from "./SearchResult";
 
-const SearchModal = () => {
+interface SearchModalProps {
+  locale?: Locale;
+}
+
+const SearchModal = ({ locale = "en" }: SearchModalProps) => {
   const [searchString, setSearchString] = useState("");
+  const t = ui[locale];
+  const localizedData = (searchData as ISearchItem[]).filter((item) =>
+    locale === "de"
+      ? item.slug.startsWith("de/")
+      : !item.slug.startsWith("de/"),
+  );
 
   // handle input change
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -11,12 +22,12 @@ const SearchModal = () => {
   };
 
   // generate search result
-  const doSearch = (searchData: ISearchItem[]) => {
-    const regex = new RegExp(`${searchString}`, "gi");
+  const doSearch = (items: ISearchItem[]) => {
+    const regex = new RegExp(`${searchString.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "gi");
     if (searchString === "") {
       return [];
     } else {
-      const searchResult = searchData.filter((item) => {
+      const searchResult = items.filter((item) => {
         const title = item.frontmatter.title.toLowerCase().match(regex);
         const description = item.frontmatter.description
           ?.toLowerCase()
@@ -41,7 +52,7 @@ const SearchModal = () => {
 
   // get search result
   const startTime = performance.now();
-  const searchResult = doSearch(searchData);
+  const searchResult = doSearch(localizedData);
   const endTime = performance.now();
   const totalTime = ((endTime - startTime) / 1000).toFixed(3);
 
@@ -131,7 +142,7 @@ const SearchModal = () => {
             htmlFor="searchInput"
             className="absolute left-7 top-[calc(50%-7px)]"
           >
-            <span className="sr-only">search icon</span>
+            <span className="sr-only">{t.common.search}</span>
             {searchString ? (
               <svg
                 onClick={() => setSearchString("")}
@@ -153,7 +164,7 @@ const SearchModal = () => {
                 width="18"
                 className="-mt-0.5"
               >
-                <title>search icon</title>
+                <title>{t.common.search}</title>
                 <path
                   fill="currentcolor"
                   d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8.0 45.3s-32.8 12.5-45.3.0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9.0 208S93.1.0 208 0 416 93.1 416 208zM208 352a144 144 0 100-288 144 144 0 100 288z"
@@ -163,7 +174,7 @@ const SearchModal = () => {
           </label>
           <input
             id="searchInput"
-            placeholder="Search..."
+            placeholder={t.search.placeholder}
             className="search-wrapper-header-input"
             type="input"
             name="search"
@@ -172,7 +183,11 @@ const SearchModal = () => {
             autoComplete="off"
           />
         </div>
-        <SearchResult searchResult={searchResult} searchString={searchString} />
+        <SearchResult
+          searchResult={searchResult}
+          searchString={searchString}
+          locale={locale}
+        />
         <div className="search-wrapper-footer">
           <span className="flex items-center">
             <kbd>
@@ -195,7 +210,7 @@ const SearchModal = () => {
                 <path d="M3.204 5h9.592L8 10.481 3.204 5zm-.753.659 4.796 5.48a1 1 0 001.506.0l4.796-5.48c.566-.647.106-1.659-.753-1.659H3.204a1 1 0 00-.753 1.659z"></path>
               </svg>
             </kbd>
-            to navigate
+            {t.search.navigate}
           </span>
           <span className="flex items-center">
             <kbd>
@@ -211,16 +226,16 @@ const SearchModal = () => {
                 ></path>
               </svg>
             </kbd>
-            to select
+            {t.search.select}
           </span>
           {searchString && (
             <span>
-              <strong>{searchResult.length} </strong> results - in{" "}
-              <strong>{totalTime} </strong> seconds
+              <strong>{searchResult.length} </strong> {t.search.results} - {t.search.in}{" "}
+              <strong>{totalTime} </strong> {t.search.seconds}
             </span>
           )}
           <span>
-            <kbd>ESC</kbd> to close
+            <kbd>ESC</kbd> {t.search.close}
           </span>
         </div>
       </div>

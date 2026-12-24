@@ -18,18 +18,47 @@ import { withBase } from "@/lib/utils/url";
           >
             404
           </span>
-          <h1 class="h2 mb-4">Page not found</h1>
-          <div class="content">
-            <p>
-              The page you are looking for might have been removed, had its name
-              changed, or is temporarily unavailable. Try the
-              <a href={withBase("/blog")}>tutorials</a>, browse
-              <a href={withBase("/topics")}>topics</a>, or head back home.
-            </p>
+          <div id="not-found-en">
+            <h1 class="h2 mb-4">Page not found</h1>
+            <div class="content">
+              <p>
+                The page you are looking for might have been removed, had its name
+                changed, or is temporarily unavailable. Try the
+                <a href={withBase("/blog")}>tutorials</a>, browse
+                <a href={withBase("/topics")}>topics</a>, or head back home.
+              </p>
+            </div>
+            <a href={withBase("/")} class="btn btn-primary mt-8">Back to home</a>
           </div>
-          <a href={withBase("/")} class="btn btn-primary mt-8">Back to home</a>
+          <div id="not-found-de" class="hidden">
+            <h1 class="h2 mb-4">Seite nicht gefunden</h1>
+            <div class="content">
+              <p>
+                Die gesuchte Seite wurde möglicherweise entfernt, umbenannt oder
+                ist vorübergehend nicht erreichbar. Versuche die
+                <a href={withBase("/de/blog")}>Tutorials</a>, stöbere in den
+                <a href={withBase("/de/topics")}>Themen</a> oder gehe zurück zur
+                Startseite.
+              </p>
+            </div>
+            <a href={withBase("/de")} class="btn btn-primary mt-8">
+              Zur Startseite
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
+  <script is:inline>
+    (() => {
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      const isGerman = parts.includes("de");
+      if (!isGerman) return;
+      const en = document.getElementById("not-found-en");
+      const de = document.getElementById("not-found-de");
+      if (en) en.classList.add("hidden");
+      if (de) de.classList.remove("hidden");
+      document.documentElement.lang = "de";
+    })();
+  </script>
 </Base>

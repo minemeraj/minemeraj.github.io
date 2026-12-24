@@ -21,15 +21,20 @@ function sitemapFilter(page) {
       ? pathname.slice(basePath.length) || "/"
       : pathname;
 
+  const neutral =
+    relative === "/de" || relative.startsWith("/de/")
+      ? relative.replace(/^\/de/, "") || "/"
+      : relative;
+
   return !(
-    relative === "/tags" ||
-    relative.startsWith("/tags/") ||
-    relative === "/categories" ||
-    relative === "/authors" ||
-    relative === "/404" ||
-    relative.startsWith("/404/") ||
-    relative === "/blog/page" ||
-    relative.startsWith("/blog/page/")
+    neutral === "/tags" ||
+    neutral.startsWith("/tags/") ||
+    neutral === "/categories" ||
+    neutral === "/authors" ||
+    neutral === "/404" ||
+    neutral.startsWith("/404/") ||
+    neutral === "/blog/page" ||
+    neutral.startsWith("/blog/page/")
   );
 }
 

@@ -4,7 +4,7 @@ meta_title: "CycloneDX vs SPDX: SBOM Format Comparison"
 description: "Compare the two most common SBOM formats, CycloneDX and SPDX, including their origins, data models, security features, license focus, and how to choose for a Java or Maven team."
 date: 2026-12-17T09:00:00Z
 updated: 2026-12-24T09:00:00Z
-image: "/images/tutorial-cyclonedx-vs-spdx.webp"
+image: "/images/tutorial-cyclonedx-vs-spdx.svg"
 categories: ["Software Supply Chain"]
 author: "Shahriar Robbani"
 tags: ["sbom", "cyclonedx", "spdx"]

@@ -2,25 +2,43 @@
 import BlogCard from "@/components/BlogCard.astro";
 import Share from "@/components/Share.astro";
 import config from "@/config/config.json";
+import { ui, type Locale } from "@/i18n/ui";
+import { categoryLabel, tagLabel } from "@/i18n/labels";
 import Disqus from "@/helpers/Disqus";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
 import similarItems from "@/lib/utils/similarItems";
 import { humanize, markdownify, slugify } from "@/lib/utils/textConverter";
-import { withBase } from "@/lib/utils/url";
+import { localizeUrl } from "@/lib/utils/url";
 import { render } from "astro:content";
 import { FaRegClock, FaRegFolder, FaRegUserCircle } from "react-icons/fa";
 import ImageMod from "./components/ImageMod.astro";
 
-const COLLECTION_FOLDER = "blog";
-const { post } = Astro.props;
+interface Props {
+  post: any;
+  locale?: Locale;
+  collection?: "blog" | "blogDe";
+}
 
-const posts = await getSinglePage(COLLECTION_FOLDER);
+const {
+  post,
+  locale = "en",
+  collection = locale === "de" ? "blogDe" : "blog",
+} = Astro.props;
+const t = ui[locale];
+const posts = await getSinglePage(collection);
 const similarPosts = similarItems(post, posts).slice(0, 3);
 const { Content } = await render(post);
 const { title, description, author, categories, image, date, updated, tags, faqs } =
   post.data;
 const isUpdated = updated && date && updated.getTime() !== date.getTime();
+const avatar =
+  locale === "de"
+    ? config.metadata.author_avatar_de
+    : config.metadata.author_avatar;
+const authorHref = localizeUrl(`/authors/${config.metadata.author_slug}`, locale);
+const aboutHref = localizeUrl("/about", locale);
+const servicesHref = localizeUrl("/services", locale);
 ---
 
 <section class="section pt-7">
@@ -36,7 +54,6 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
                 width={1200}
                 alt={title}
                 class="w-full rounded"
-                format="webp"
               />
             </div>
           )
@@ -44,7 +61,7 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
         <h1 set:html={markdownify(title)} class="h2 mb-4" />
         <ul class="mb-4">
           <li class="mr-4 inline-block">
-            <a href={withBase(`/authors/${slugify(author)}`)} rel="author">
+            <a href={localizeUrl(`/authors/${slugify(author)}`, locale)} rel="author">
               <FaRegUserCircle className={"mr-2 -mt-1 inline-block"} />
               {humanize(author)}
             </a>
@@ -53,8 +70,8 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
             <FaRegFolder className={"mr-2 -mt-1 inline-block"} />
             {
               categories.map((category: string, index: number) => (
-                <a href={withBase(`/categories/${slugify(category)}`)}>
-                  {humanize(category)}
+                <a href={localizeUrl(`/categories/${slugify(category)}`, locale)}>
+                  {categoryLabel(locale, category)}
                   {index !== categories.length - 1 && ","}
                 </a>
               ))
@@ -64,15 +81,15 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
             <li class="mr-4 inline-block">
               <FaRegClock className={"mr-2 -mt-1 inline-block"} />
               <time datetime={date.toISOString()}>
-                {dateFormat(date)}
+                {dateFormat(date, undefined, locale)}
               </time>
             </li>
           )}
           {isUpdated && updated && (
             <li class="inline-block">
-              Updated{" "}
+              {t.post.updated}{" "}
               <time datetime={updated.toISOString()}>
-                {dateFormat(updated)}
+                {dateFormat(updated, undefined, locale)}
               </time>
             </li>
           )}
@@ -88,7 +105,7 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
               aria-labelledby="faq-heading"
             >
               <h2 id="faq-heading" class="h3 mb-6">
-                Frequently asked questions
+                {t.post.faq}
               </h2>
               <div class="space-y-6">
                 {faqs.map((faq: { question: string; answer: string }) => (
@@ -104,34 +121,30 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
 
         <aside
           class="mb-12 rounded-2xl border border-border p-8 dark:border-darkmode-border"
-          aria-label="About the author"
+          aria-label={t.post.aboutAuthor}
         >
           <div class="flex flex-col items-start gap-6 sm:flex-row">
             <ImageMod
-              src={config.metadata.author_avatar}
+              src={avatar}
               alt={config.metadata.meta_author}
               width={96}
               height={96}
-              format="webp"
               class="h-24 w-24 shrink-0 rounded-full"
             />
             <div>
               <p class="mb-2 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
-                Written by
+                {t.post.writtenBy}
               </p>
               <h2 class="h5 mb-3">
-                <a href={withBase(`/authors/${config.metadata.author_slug}`)}>
-                  {config.metadata.meta_author}
-                </a>
+                <a href={authorHref}>{config.metadata.meta_author}</a>
               </h2>
               <p class="mb-3">
-                {config.metadata.author_bio} I publish reproducible tutorials at
-                {config.site.title}.
+                {t.site.authorBio} {t.site.authorBioSentence}
               </p>
               <p class="mb-0">
-                <a href={withBase("/about")}>About me</a>
+                <a href={aboutHref}>{t.post.aboutMe}</a>
                 <span aria-hidden="true"> · </span>
-                <a href={withBase("/services")}>Work with me</a>
+                <a href={servicesHref}>{t.post.workWithMe}</a>
               </p>
             </div>
           </div>
@@ -139,16 +152,16 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
 
         <div class="row items-start justify-between">
           <div class="mb-10 flex items-center lg:col-5 lg:mb-0">
-            <h2 class="h5 mr-3">Tags :</h2>
+            <h2 class="h5 mr-3">{t.post.tags} :</h2>
             <ul>
               {
                 tags.map((tag: string) => (
                   <li class="inline-block">
                     <a
                       class="m-1 block rounded bg-light px-3 py-1 hover:bg-primary hover:text-white dark:bg-darkmode-light dark:hover:bg-darkmode-primary dark:hover:text-text-dark"
-                      href={withBase(`/tags/${slugify(tag)}`)}
+                      href={localizeUrl(`/tags/${slugify(tag)}`, locale)}
                     >
-                      {humanize(tag)}
+                      {tagLabel(locale, tag)}
                     </a>
                   </li>
                 ))
@@ -156,12 +169,12 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
             </ul>
           </div>
           <div class="flex items-center lg:col-4">
-            <h2 class="h5 mr-3">Share :</h2>
+            <h2 class="h5 mr-3">{t.post.share} :</h2>
             <Share
               className="social-icons"
               title={title}
               description={description}
-              slug={`blog/${post.id}`}
+              slug={`${locale === "de" ? "de/" : ""}blog/${post.id}`}
             />
           </div>
         </div>
@@ -173,11 +186,11 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
     {
       similarPosts.length > 0 && (
         <div class="section pb-0">
-          <h2 class="h3 mb-12 text-center">Related Posts</h2>
+          <h2 class="h3 mb-12 text-center">{t.post.relatedPosts}</h2>
           <div class="row justify-center">
             {similarPosts.map((post) => (
               <div class="lg:col-4 md:col-6 mb-14">
-                <BlogCard data={post} />
+                <BlogCard data={post} locale={locale} />
               </div>
             ))}
           </div>

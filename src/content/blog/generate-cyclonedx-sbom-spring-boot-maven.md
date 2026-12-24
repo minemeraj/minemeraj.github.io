@@ -4,7 +4,7 @@ meta_title: "CycloneDX SBOM for Spring Boot with Maven"
 description: "Add the CycloneDX Maven Plugin to a Spring Boot project, generate target/bom.json during the build, and verify the SBOM before you ship it."
 date: 2026-12-12T09:00:00Z
 updated: 2026-12-24T09:00:00Z
-image: "/images/tutorial-cyclonedx-maven.webp"
+image: "/images/tutorial-cyclonedx-maven.svg"
 categories: ["Software Supply Chain", "Spring Boot"]
 author: "Shahriar Robbani"
 tags: ["sbom", "cyclonedx", "spring-boot", "maven"]

@@ -1,6 +1,5 @@
 ---
-import config from "@/config/config.json";
-import { toAbsoluteUrl } from "@/lib/utils/url";
+import { siteOrigin, toAbsoluteUrl } from "@/lib/utils/url";
 import {
   IoLogoFacebook,
   IoLogoLinkedin,
@@ -8,7 +7,6 @@ import {
   IoLogoTwitter,
 } from "react-icons/io5";
 
-const { base_url }: { base_url: string } = config.site;
 const {
   title,
   description,
@@ -16,8 +14,8 @@ const {
   className,
 }: { title?: string; description?: string; slug?: string; className?: string } =
   Astro.props;
-const shareUrl = toAbsoluteUrl(base_url, `/${slug ?? ""}`);
-const sourceUrl = toAbsoluteUrl(base_url, "/");
+const shareUrl = toAbsoluteUrl(siteOrigin, `/${slug ?? ""}`);
+const sourceUrl = toAbsoluteUrl(siteOrigin, "/");
 ---
 
 <ul class={`${className}`}>

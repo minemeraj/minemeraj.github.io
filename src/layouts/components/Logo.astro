@@ -1,10 +1,14 @@
 ---
 import config from "@/config/config.json";
-import { withBase } from "@/lib/utils/url";
+import type { Locale } from "@/i18n/ui";
+import { localizeUrl } from "@/lib/utils/url";
 import ImageMod from "./ImageMod.astro";
 
-const { src, srcDarkmode }: { src?: string; srcDarkmode?: string } =
-  Astro.props;
+const {
+  src,
+  srcDarkmode,
+  locale = "en",
+}: { src?: string; srcDarkmode?: string; locale?: Locale } = Astro.props;
 const {
   logo,
   logo_darkmode,
@@ -24,7 +28,7 @@ const {
 const { theme_switcher }: { theme_switcher: boolean } = config.settings;
 ---
 
-<a href={withBase("/")} class="navbar-brand inline-block">
+<a href={localizeUrl("/", locale)} class="navbar-brand inline-block">
   {
     src || srcDarkmode || logo || logo_darkmode ? (
       <>

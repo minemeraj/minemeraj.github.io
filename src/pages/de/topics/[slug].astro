@@ -1,0 +1,169 @@
+---
+import BlogCard from "@/components/BlogCard.astro";
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { topicsDe as topics } from "@/data/topics-de";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  webPageSchema,
+} from "@/lib/schema";
+import { sortByDate } from "@/lib/utils/sortFunctions";
+import { absoluteUrl, localizeUrl } from "@/lib/utils/url";
+
+export async function getStaticPaths() {
+  return topics.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+const posts = sortByDate(await getSinglePage("blogDe"));
+const topicPosts = posts.filter(
+  (post) =>
+    post.data.categories.some((category: string) =>
+      topic.categories.includes(category),
+    ) ||
+    post.data.tags.some((tag: string) => topic.tags.includes(tag)),
+);
+const path = `/de/topics/${topic.slug}`;
+const schema = [
+  {
+    ...webPageSchema({
+      type: "CollectionPage",
+      name: topic.metaTitle,
+      description: topic.description,
+      path,
+      locale: "de",
+    }),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: topicPosts.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: post.data.title,
+        url: absoluteUrl(`/de/blog/${post.id}`),
+      })),
+    },
+  },
+  breadcrumbSchema([
+    { name: "Start", path: "/de" },
+    { name: "Themen", path: "/de/topics" },
+    { name: topic.name, path },
+  ]),
+  faqSchema(topic.faqs, path),
+];
+---
+
+<Base
+  locale="de"
+  title={topic.metaTitle}
+  meta_title={topic.metaTitle}
+  description={topic.description}
+  keywords={topic.keywords}
+  schema={schema}
+>
+  <PageHeader title={topic.name} />
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-10">
+          <div class="rounded-2xl bg-light p-8 dark:bg-darkmode-light">
+            <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
+              Direkte Antwort
+            </p>
+            <p class="mb-0 text-lg">{topic.directAnswer}</p>
+          </div>
+          <div class="content mt-10">
+            {topic.intro.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm pt-0">
+    <div class="container">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="mb-2 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
+            Tutorials in diesem Thema
+          </p>
+          <h2 class="h3">{topicPosts.length} praktische Leitfäden</h2>
+        </div>
+        <a class="btn btn-outline-primary" href={localizeUrl("/blog", "de")}>
+          Alle Tutorials
+        </a>
+      </div>
+      <div class="row">
+        {
+          topicPosts.map((post) => (
+            <div class="mb-12 md:col-6 lg:col-4">
+              <BlogCard data={post} locale="de" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm bg-gradient">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="md:col-10 lg:col-8">
+          <h2 class="h3 mb-8 text-center">Häufig gestellte Fragen</h2>
+          <div class="space-y-6">
+            {
+              topic.faqs.map((faq) => (
+                <div class="rounded-2xl bg-body p-7 dark:bg-darkmode-body">
+                  <h3 class="h5 mb-3">{faq.question}</h3>
+                  <p class="mb-0">{faq.answer}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    (topic.relatedCourse || topic.relatedService) && (
+      <section class="section-sm">
+        <div class="container">
+          <div class="rounded-2xl bg-light p-8 dark:bg-darkmode-light md:p-12">
+            <div class="row items-center justify-between gap-8">
+              <div class="lg:col-7">
+                <h2 class="h3 mb-4">Im Beruf anwenden</h2>
+                {topic.relatedCourse && (
+                  <p class="mb-2">
+                    Passender Kurs: <strong>{topic.relatedCourse}</strong>.
+                  </p>
+                )}
+                {topic.relatedService && (
+                  <p class="mb-0">
+                    Passende Leistung: <strong>{topic.relatedService}</strong>.
+                  </p>
+                )}
+              </div>
+              <div class="flex flex-wrap gap-4 lg:col-4 lg:justify-end">
+                <a class="btn btn-primary" href={localizeUrl("/courses", "de")}>
+                  Kurse ansehen
+                </a>
+                <a
+                  class="btn btn-outline-primary"
+                  href={localizeUrl("/services", "de")}
+                >
+                  Leistungen ansehen
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>

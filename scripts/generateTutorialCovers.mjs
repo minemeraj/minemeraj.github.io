@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import sharp from "sharp";
 import { getSiteConfig } from "./siteConfig.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -132,9 +131,6 @@ function buildSvg(cover) {
 for (const cover of covers) {
   const svg = buildSvg(cover);
   const svgPath = path.join(imagesDir, `${cover.slug}.svg`);
-  const webpPath = path.join(imagesDir, `${cover.slug}.webp`);
   fs.writeFileSync(svgPath, svg, "utf8");
-  await sharp(Buffer.from(svg)).webp({ quality: 88 }).toFile(webpPath);
-  const meta = await sharp(webpPath).metadata();
-  console.log(`${cover.slug}.webp ${meta.width}x${meta.height}`);
+  console.log(`${cover.slug}.svg 1200x630`);
 }

@@ -4,7 +4,7 @@ meta_title: "Astro SEO and AEO Guide for Technical Blogs"
 description: "How to make an Astro technical blog discoverable to search engines and AI agents: environment-aware canonical URLs, structured data, sitemaps, RSS, llms.txt, per-page Markdown, and honest agent discovery."
 date: 2026-12-22T09:00:00Z
 updated: 2026-12-24T09:00:00Z
-image: "/images/tutorial-astro-seo-aeo.webp"
+image: "/images/tutorial-astro-seo-aeo.svg"
 categories: ["Astro"]
 author: "Shahriar Robbani"
 tags: ["astro", "seo", "aeo", "llms-txt", "agent-discovery"]

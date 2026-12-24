@@ -3,7 +3,7 @@
 banner:
   title: "Practical software engineering, explained clearly."
   content: "I'm Shahriar Robbani. At The Weekend Projects I publish hands-on tutorials, build focused courses, and help teams ship reliable software and secure software supply chains."
-  image: "/images/banner.webp"
+  image: "/images/banner.svg"
   button:
     enable: true
     label: "Browse tutorials"
@@ -12,7 +12,7 @@ banner:
 # Features
 features:
   - title: "Tutorials that go beyond hello world"
-    image: "/images/service-1.webp"
+    image: "/images/service-1.svg"
     content: "Step-by-step guides built from working code. Every tutorial focuses on the decisions and failure modes you meet in production, not just the happy path."
     bulletpoints:
       - "Java, Spring Boot and enterprise architecture"
@@ -25,7 +25,7 @@ features:
       link: "/blog"
 
   - title: "Courses for working developers"
-    image: "/images/service-2.webp"
+    image: "/images/service-2.svg"
     content: "Focused, project-based courses that help you master one practical skill at a time. No filler lessons and no toy examples."
     bulletpoints:
       - "Project-based lessons with real constraints"
@@ -38,7 +38,7 @@ features:
       link: "/courses"
 
   - title: "Expert help when you need it"
-    image: "/images/service-3.webp"
+    image: "/images/service-3.svg"
     content: "Bring me in to explain complex systems, train your team, or build the workflow that keeps your software secure and your releases predictable."
     bulletpoints:
       - "Hands-on consulting and implementation"

@@ -3,7 +3,7 @@ title: "Why I Built This Site with Astro"
 meta_title: "Why I Built This Site with Astro"
 description: "A content-first tutorial and course site should be fast, easy to publish to, and simple to maintain. That is why I started with Astro."
 date: 2026-12-04T09:00:00Z
-image: "/images/tutorial-astro.webp"
+image: "/images/tutorial-astro.svg"
 categories: ["Astro"]
 author: "Shahriar Robbani"
 tags: ["astro", "markdown"]

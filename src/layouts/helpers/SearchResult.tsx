@@ -1,3 +1,4 @@
+import { ui, type Locale } from "@/i18n/ui";
 import { plainify, titleify } from "@/lib/utils/textConverter";
 import { withBase } from "@/lib/utils/url";
 import React from "react";
@@ -34,10 +35,13 @@ export interface ISearchGroup {
 const SearchResult = ({
   searchResult,
   searchString,
+  locale = "en",
 }: {
   searchResult: ISearchItem[];
   searchString: string;
+  locale?: Locale;
 }) => {
+  const t = ui[locale];
   // generate search result group
   const generateSearchGroup = (searchResult: ISearchItem[]) => {
     const joinDataByGroup: ISearchGroup[] = searchResult.reduce(
@@ -246,13 +250,14 @@ const SearchResult = ({
                 ></path>
               </svg>
               <p className="mt-4">
-                No results for &quot;<strong>{searchString}</strong>&quot;
+                {t.search.noResults}
+                <strong>{searchString}</strong>&quot;
               </p>
             </div>
           )}
         </div>
       ) : (
-        <div className="py-8 text-center">Type something to search...</div>
+        <div className="py-8 text-center">{t.search.startTyping}</div>
       )}
     </div>
   );

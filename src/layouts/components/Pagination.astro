@@ -1,14 +1,17 @@
 ---
-import { withBase } from "@/lib/utils/url";
+import { ui, type Locale } from "@/i18n/ui";
+import { localizeUrl } from "@/lib/utils/url";
 
 type Pagination = {
   section?: string;
   currentPage?: number;
   totalPages?: number;
+  locale?: Locale;
 };
-const { section, currentPage = 1, totalPages = 1 }: Pagination = Astro.props;
+const { section, currentPage = 1, totalPages = 1, locale = "en" }: Pagination =
+  Astro.props;
+const t = ui[locale];
 
-const indexPageLink = currentPage === 2;
 const hasPrevPage = currentPage > 1;
 const hasNextPage = totalPages > currentPage!;
 
@@ -16,6 +19,16 @@ let pageList: number[] = [];
 for (let i = 1; i <= totalPages; i++) {
   pageList.push(i);
 }
+
+const pageHref = (page: number): string => {
+  if (section) {
+    return localizeUrl(
+      page === 1 ? `/${section}` : `/${section}/page/${page}`,
+      locale,
+    );
+  }
+  return localizeUrl(page === 1 ? "/" : `/page/${page}`, locale);
+};
 ---
 
 {
@@ -27,14 +40,10 @@ for (let i = 1; i <= totalPages; i++) {
       {/* previous */}
       {hasPrevPage ? (
         <a
-          href={withBase(
-            indexPageLink
-              ? `${section ? "/" + section : "/"}`
-              : `${section ? "/" + section : ""}/page/${currentPage - 1}`,
-          )}
+          href={pageHref(currentPage - 1)}
           class="rounded px-2 py-1.5 text-text-dark hover:bg-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-light"
         >
-          <span class="sr-only">Previous</span>
+          <span class="sr-only">{t.pagination.previous}</span>
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"
@@ -51,7 +60,7 @@ for (let i = 1; i <= totalPages; i++) {
         </a>
       ) : (
         <span class="rounded px-2 py-1.5 text-text-light">
-          <span class="sr-only">Previous</span>
+          <span class="sr-only">{t.pagination.previous}</span>
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"
@@ -69,7 +78,7 @@ for (let i = 1; i <= totalPages; i++) {
       )}
 
       {/* page index */}
-      {pageList.map((pagination, i) =>
+      {pageList.map((pagination) =>
         pagination === currentPage ? (
           <span
             aria-current="page"
@@ -79,12 +88,7 @@ for (let i = 1; i <= totalPages; i++) {
           </span>
         ) : (
           <a
-            href={withBase(
-              i === 0
-                ? `${section ? "/" + section : "/"}`
-                : `${section ? "/" + section : ""}/page/${pagination}`,
-            )}
-            aria-current="page"
+            href={pageHref(pagination)}
             class="rounded px-4 py-2 text-text-dark hover:bg-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-light"
           >
             {pagination}
@@ -95,12 +99,10 @@ for (let i = 1; i <= totalPages; i++) {
       {/* next page */}
       {hasNextPage ? (
         <a
-          href={withBase(
-            `${section ? "/" + section : ""}/page/${currentPage + 1}`,
-          )}
+          href={pageHref(currentPage + 1)}
           class="rounded px-2 py-1.5 text-text-dark hover:bg-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-light"
         >
-          <span class="sr-only">Next</span>
+          <span class="sr-only">{t.pagination.next}</span>
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"
@@ -117,7 +119,7 @@ for (let i = 1; i <= totalPages; i++) {
         </a>
       ) : (
         <span class="rounded px-2 py-1.5 text-text-light">
-          <span class="sr-only">Next</span>
+          <span class="sr-only">{t.pagination.next}</span>
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"

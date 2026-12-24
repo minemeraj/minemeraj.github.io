@@ -1,0 +1,58 @@
+---
+import Base from "@/layouts/Base.astro";
+import PostSingle from "@/layouts/PostSingle.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import {
+  blogPostingSchema,
+  breadcrumbSchema,
+  faqSchema,
+  webPageSchema,
+} from "@/lib/schema";
+
+export async function getStaticPaths() {
+  const posts = await getSinglePage("blogDe");
+  return posts.map((post) => ({
+    params: { single: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { title, meta_title, description, image, date, updated, tags, keywords, faqs } =
+  post.data;
+const path = `/de/blog/${post.id}`;
+const modified = updated ?? date;
+const schema = [
+  webPageSchema({
+    type: "WebPage",
+    name: title,
+    description: description ?? "",
+    path,
+    dateModified: modified,
+    image,
+    locale: "de",
+  }),
+  breadcrumbSchema([
+    { name: "Start", path: "/de" },
+    { name: "Tutorials", path: "/de/blog" },
+    { name: title, path },
+  ]),
+  blogPostingSchema(post, path, "de"),
+  faqs?.length ? faqSchema(faqs, path) : null,
+];
+---
+
+<Base
+  locale="de"
+  title={title}
+  meta_title={meta_title}
+  description={description}
+  image={image}
+  keywords={keywords?.length ? keywords : tags}
+  ogType="article"
+  publishedTime={date}
+  modifiedTime={modified}
+  schema={schema}
+>
+  <PostSingle post={post} locale="de" collection="blogDe" />
+</Base>

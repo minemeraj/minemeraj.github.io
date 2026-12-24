@@ -1,0 +1,140 @@
+---
+import BlogCard from "@/components/BlogCard.astro";
+import Pagination from "@/components/Pagination.astro";
+import config from "@/config/config.json";
+import { topicsDe } from "@/data/topics-de";
+import Base from "@/layouts/Base.astro";
+import { getListPage, getSinglePage } from "@/lib/contentParser.astro";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { getAllTaxonomy, getTaxonomy } from "@/lib/taxonomyParser.astro";
+import { sortByDate } from "@/lib/utils/sortFunctions";
+import { absoluteUrl, localizeUrl } from "@/lib/utils/url";
+import PageHeader from "@/partials/PageHeader.astro";
+import PostSidebar from "@/partials/PostSidebar.astro";
+
+const BLOG_FOLDER = "blogDe";
+
+const postIndex = await getListPage(BLOG_FOLDER, "-index");
+const buildDrafts = process.argv.includes("--buildDrafts");
+if (!buildDrafts && postIndex.data.draft) {
+  return Astro.redirect("/404");
+}
+const posts = await getSinglePage(BLOG_FOLDER);
+const allCategories = await getAllTaxonomy(BLOG_FOLDER, "categories");
+const categories = await getTaxonomy(BLOG_FOLDER, "categories");
+const tags = await getTaxonomy(BLOG_FOLDER, "tags");
+const sortedPosts = sortByDate(posts);
+const totalPages: number = Math.ceil(posts.length / config.settings.pagination);
+const currentPosts = sortedPosts.slice(0, config.settings.pagination);
+
+const title = "Tutorials";
+const metaTitle = "Tutorials: SBOM-, Spring-Boot- & Astro-Leitfäden";
+const description = `Praxisnahe Softwareentwicklung-Tutorials von ${config.metadata.meta_author} zu SBOMs, CycloneDX, OWASP Dependency-Track, Spring Boot in der Produktion, CI/CD und Astro-Publishing.`;
+
+const schema = [
+  {
+    ...webPageSchema({
+      type: "CollectionPage",
+      name: metaTitle,
+      description,
+      path: "/de/blog",
+      locale: "de",
+    }),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: sortedPosts.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: post.data.title,
+        url: absoluteUrl(`/de/blog/${post.id}`),
+      })),
+    },
+  },
+  breadcrumbSchema([
+    { name: "Start", path: "/de" },
+    { name: "Tutorials", path: "/de/blog" },
+  ]),
+];
+---
+
+<Base
+  locale="de"
+  title={title}
+  meta_title={metaTitle}
+  description={description}
+  image={postIndex.data.image}
+  keywords={[
+    "Softwareentwicklung Tutorials",
+    "SBOM Tutorial",
+    "CycloneDX Maven",
+    "Dependency-Track Tutorial",
+    "Spring Boot Produktion Leitfaden",
+    "Astro SEO",
+  ]}
+  schema={schema}
+>
+  <PageHeader title={postIndex?.data.title} />
+  <section class="section-sm pb-0">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center lg:col-9">
+          <p class="mb-6 text-lg">
+            Jedes Tutorial beginnt mit einem lauffähigen Beispiel und erklärt die
+            Entscheidungen dahinter. Die aktuelle Sammlung deckt SBOMs und
+            Software-Lieferkettensicherheit, Spring Boot in der Produktion und
+            schnelle technische Websites mit Astro ab.
+          </p>
+          <p class="mb-0 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
+            Nach Thema stöbern
+          </p>
+          <ul class="mt-4 flex flex-wrap justify-center gap-3">
+            {
+              topicsDe.map((topic) => (
+                <li>
+                  <a
+                    class="inline-block rounded-full bg-light px-4 py-2 font-secondary text-sm font-semibold text-text-dark hover:bg-primary hover:text-white dark:bg-darkmode-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-primary dark:hover:text-text-dark"
+                    href={localizeUrl(`/topics/${topic.slug}`, "de")}
+                  >
+                    {topic.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="row gx-5">
+        <!-- blog posts -->
+        <div class="lg:col-8">
+          <div class="row">
+            {
+              currentPosts.map((post) => (
+                <div class="mb-14 md:col-6">
+                  <BlogCard data={post} locale="de" />
+                </div>
+              ))
+            }
+          </div>
+          <Pagination
+            section="blog"
+            currentPage={1}
+            totalPages={totalPages}
+            locale="de"
+          />
+        </div>
+
+        <!-- sidebar -->
+        <PostSidebar
+          categories={categories}
+          tags={tags}
+          allCategories={allCategories}
+          locale="de"
+        />
+      </div>
+    </div>
+  </section>
+</Base>

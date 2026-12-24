@@ -3,7 +3,7 @@ title: "What Is an SBOM and Why Should Your Team Care?"
 meta_title: "What Is an SBOM?"
 description: "A plain-language introduction to software bills of materials: what they contain, how teams use them, and what they do not prove."
 date: 2026-12-10T09:00:00Z
-image: "/images/tutorial-sbom-basics.webp"
+image: "/images/tutorial-sbom-basics.svg"
 categories: ["Software Supply Chain"]
 author: "Shahriar Robbani"
 tags: ["sbom", "security"]

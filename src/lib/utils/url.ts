@@ -1,4 +1,5 @@
 import config from "@/config/config.json";
+import { defaultLocale, type Locale } from "@/i18n/ui";
 
 const configuredBase = import.meta.env.BASE_URL || "/";
 
@@ -43,6 +44,56 @@ export const toAbsoluteUrl = (origin: string, path: string): string => {
 
 /** Build an absolute URL for the current site origin. */
 export const absoluteUrl = (path: string): string => toAbsoluteUrl(siteOrigin, path);
+
+/** Prefix a root-relative path with the locale prefix. External URLs pass through. */
+export const localePath = (path: string, locale: Locale): string => {
+  if (!path || !path.startsWith("/") || path.startsWith("//")) {
+    return path;
+  }
+
+  if (locale === defaultLocale) {
+    return path;
+  }
+
+  if (path === "/") {
+    return `/${locale}`;
+  }
+
+  if (path === `/${locale}` || path.startsWith(`/${locale}/`)) {
+    return path;
+  }
+
+  return `/${locale}${path}`;
+};
+
+/** Build a base-path-aware URL for a locale and a root-relative path. */
+export const localizeUrl = (path: string, locale: Locale): string =>
+  withBase(localePath(path, locale));
+
+/** Remove the locale prefix from a base-stripped pathname. */
+export const stripLocale = (pathname: string): string => {
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+
+  if (normalized === "/de") {
+    return "/";
+  }
+
+  if (normalized.startsWith("/de/")) {
+    return normalized.slice(3) || "/";
+  }
+
+  return normalized;
+};
+
+/** Build the matching page path in another locale. */
+export const switchLocalePath = (
+  pathname: string,
+  targetLocale: Locale,
+): string => {
+  const withoutBase = stripBase(pathname);
+  const neutralPath = stripLocale(withoutBase);
+  return localePath(neutralPath, targetLocale);
+};
 
 /** Remove the configured Astro base path from a pathname. */
 export const stripBase = (pathname: string): string => {
