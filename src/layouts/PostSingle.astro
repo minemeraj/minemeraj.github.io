@@ -1,6 +1,7 @@
 ---
 import BlogCard from "@/components/BlogCard.astro";
 import Share from "@/components/Share.astro";
+import config from "@/config/config.json";
 import Disqus from "@/helpers/Disqus";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
@@ -107,8 +108,8 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
         >
           <div class="flex flex-col items-start gap-6 sm:flex-row">
             <ImageMod
-              src="/images/avatar-shahriar.webp"
-              alt="Shahriar Robbani"
+              src={config.metadata.author_avatar}
+              alt={config.metadata.meta_author}
               width={96}
               height={96}
               format="webp"
@@ -119,14 +120,13 @@ const isUpdated = updated && date && updated.getTime() !== date.getTime();
                 Written by
               </p>
               <h2 class="h5 mb-3">
-                <a href={withBase("/authors/shahriar-robbani")}>
-                  Shahriar Robbani
+                <a href={withBase(`/authors/${config.metadata.author_slug}`)}>
+                  {config.metadata.meta_author}
                 </a>
               </h2>
               <p class="mb-3">
-                Software engineer and technical writer covering SBOMs, software
-                supply chain security, Spring Boot, CI/CD, and Astro. I publish
-                reproducible tutorials at The Weekend Projects.
+                {config.metadata.author_bio} I publish reproducible tutorials at
+                {config.site.title}.
               </p>
               <p class="mb-0">
                 <a href={withBase("/about")}>About me</a>

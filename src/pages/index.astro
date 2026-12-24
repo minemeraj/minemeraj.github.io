@@ -22,12 +22,13 @@ const testimonial = await getListPage("testimonialSection", "testimonial");
 const latestPosts = sortByDate(await getSinglePage("blog")).slice(0, 3);
 
 const { banner, features } = homepage.data;
+const siteTitle = config.site.title;
+const author = config.metadata.meta_author;
 
 const homeFaqs: FaqItem[] = [
   {
-    question: "What is The Weekend Projects?",
-    answer:
-      "The Weekend Projects is the technical publication and portfolio of Shahriar Robbani. It publishes hands-on tutorials on SBOMs, software supply chain security, Spring Boot, CI/CD, and Astro, and offers courses, workshops, and consulting for software teams.",
+    question: `What is ${siteTitle}?`,
+    answer: `${siteTitle} is the technical publication and portfolio of ${author}. It publishes hands-on tutorials on SBOMs, software supply chain security, Spring Boot, CI/CD, and Astro, and offers courses, workshops, and consulting for software teams.`,
   },
   {
     question: "What topics do the tutorials cover?",
@@ -54,16 +55,15 @@ const homeFaqs: FaqItem[] = [
 const schema = [
   webPageSchema({
     type: "WebPage",
-    name: "The Weekend Projects | Software Engineering Tutorials",
+    name: `${siteTitle} | Software Engineering Tutorials`,
     description: config.metadata.meta_description,
     path: "/",
   }),
   faqSchema(homeFaqs, "/"),
 ];
 
-const homeTitle = "The Weekend Projects | SBOM, Spring Boot & Astro Tutorials";
-const homeDescription =
-  "Hands-on tutorials on SBOMs, CycloneDX, Dependency-Track, Spring Boot, and Astro, plus courses and consulting from Shahriar Robbani.";
+const homeTitle = `${siteTitle} | SBOM, Spring Boot & Astro Tutorials`;
+const homeDescription = config.metadata.meta_description;
 ---
 
 <Base
@@ -76,7 +76,7 @@ const homeDescription =
     "OWASP Dependency-Track",
     "Spring Boot production",
     "Astro technical blog",
-    "Shahriar Robbani",
+    author,
   ]}
   schema={schema}
 >
@@ -112,7 +112,7 @@ const homeDescription =
                 src={banner.image}
                 height={380}
                 width={1200}
-                alt="Illustration of a developer workspace used by The Weekend Projects"
+                alt={`Illustration of a developer workspace used by ${siteTitle}`}
                 format="webp"
                 loading="eager"
                 priority

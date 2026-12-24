@@ -3,9 +3,9 @@ name: software-supply-chain-security
 description: Plan and review SBOM generation, CycloneDX and Dependency-Track workflows, and vulnerability investigations. Use when asked about SBOMs, dependency monitoring, software supply chain security, or responding to a dependency advisory.
 license: CC-BY-4.0
 metadata:
-  author: Shahriar Robbani
+  author: "{{AUTHOR}}"
   displayName: Software Supply Chain Security
-  homepage: https://shahriarrabbani.de/topics/sbom
+  homepage: {{SITE_URL}}/topics/sbom
   tags: "sbom, cyclonedx, dependency-track, security"
 ---
 
@@ -48,5 +48,5 @@ Use this skill to help a software team go from dependency inventory to a documen
 - CycloneDX Maven Plugin: https://github.com/CycloneDX/cyclonedx-maven-plugin
 - CycloneDX specification: https://cyclonedx.org/specification/overview/
 - OWASP Dependency-Track documentation: https://dependencytrack.github.io/docs/next/
-- Tutorials from The Weekend Projects: https://shahriarrabbani.de/topics/sbom
-- Worked example: https://shahriarrabbani.de/blog/generate-cyclonedx-sbom-spring-boot-maven
+- Tutorials from {{SITE_NAME}}: {{SITE_URL}}/topics/sbom
+- Worked example: {{SITE_URL}}/blog/generate-cyclonedx-sbom-spring-boot-maven

@@ -3,9 +3,9 @@ name: technical-blog-seo-aeo
 description: "Audit or plan a technical blog for search engines and AI answer engines: canonical URLs, structured data, sitemaps, RSS, llms.txt, per-page Markdown, agent skills discovery, and honest content clusters. Use when improving SEO, AEO, or agent discoverability for a developer content site."
 license: CC-BY-4.0
 metadata:
-  author: Shahriar Robbani
+  author: "{{AUTHOR}}"
   displayName: Technical Blog SEO and AEO
-  homepage: https://shahriarrabbani.de/topics/astro
+  homepage: "{{SITE_URL}}/topics/astro"
   tags: "seo, aeo, llms-txt, agent-discovery, technical-writing"
 ---
 
@@ -56,4 +56,4 @@ Use this skill to audit a developer blog so search engines can index it and AI a
 - Agent Skills discovery: https://schemas.agentskills.io/discovery/0.2.0/schema.json
 - llms.txt proposal: https://llmstxt.org/
 - Google structured data docs: https://developers.google.com/search/docs/appearance/structured-data
-- The Weekend Projects Astro guides: https://shahriarrabbani.de/topics/astro
+- {{SITE_NAME}} Astro guides: {{SITE_URL}}/topics/astro

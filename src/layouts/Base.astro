@@ -70,7 +70,7 @@ const defaultKeywords = [
   "OWASP Dependency-Track",
   "Spring Boot",
   "Astro",
-  "Shahriar Robbani",
+  config.metadata.meta_author,
 ];
 const pageKeywords = (keywords?.length ? keywords : defaultKeywords).join(", ");
 const robotsContent = noindex
@@ -97,7 +97,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={config.site.language}>
   <head>
     <!-- google tag manager -->
     {
@@ -108,7 +108,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <!-- favicon -->
     <link rel="icon" href={withBase(config.site.favicon)} type="image/svg+xml" />
     <link rel="shortcut icon" href={withBase(config.site.favicon)} />
-    <meta name="theme-name" content="astroplate" />
+    <meta name="theme-name" content={config.site.theme_name} />
     <meta name="msapplication-TileColor" content="#000000" />
     <meta
       name="theme-color"
@@ -219,7 +219,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <meta property="og:type" content={isArticle ? "article" : "website"} />
     <meta property="og:url" content={canonicalHref} />
     <meta property="og:site_name" content={config.site.title} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={config.site.locale} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

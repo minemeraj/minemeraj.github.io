@@ -3,9 +3,9 @@ name: astro-technical-blog
 description: Plan, build, or debug an Astro blog for technical content using Markdown content collections, canonical metadata, sitemaps, RSS, llms.txt generation, and static or edge deployment. Use when working on an Astro-based tutorial or documentation site.
 license: CC-BY-4.0
 metadata:
-  author: Shahriar Robbani
+  author: "{{AUTHOR}}"
   displayName: Astro Technical Blog
-  homepage: https://shahriarrabbani.de/topics/astro
+  homepage: {{SITE_URL}}/topics/astro
   tags: "astro, markdown, static-site, publishing"
 ---
 
@@ -49,4 +49,4 @@ Use this skill for content-first Astro sites that publish tutorials, docs, or co
 - Astro content collections: https://docs.astro.build/en/guides/content-collections/
 - Astro sitemap integration: https://docs.astro.build/en/guides/integrations-guide/sitemap/
 - Cloudflare Workers static assets: https://developers.cloudflare.com/workers/static-assets/
-- Example site guides: https://shahriarrabbani.de/topics/astro
+- Example site guides: {{SITE_URL}}/topics/astro

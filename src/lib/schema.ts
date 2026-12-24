@@ -1,4 +1,5 @@
 import config from "@/config/config.json";
+import social from "@/config/social.json";
 import { absoluteUrl } from "@/lib/utils/url";
 
 export type JsonLd = Record<string, unknown>;
@@ -25,7 +26,8 @@ export const siteIdentity = {
   organizationId,
   name: config.site.title,
   author: config.metadata.meta_author,
-  github: "https://github.com/minemeraj",
+  github:
+    social.main.find((link) => link.name.toLowerCase() === "github")?.link ?? "",
 };
 
 const knowsAbout = [
@@ -48,11 +50,10 @@ export function personSchema(): JsonLd {
     "@id": personId,
     name: siteIdentity.author,
     url: absoluteUrl("/about"),
-    image: absoluteUrl("/images/avatar-shahriar.webp"),
-    sameAs: [siteIdentity.github],
-    jobTitle: "Software Engineer and Technical Writer",
-    description:
-      "Software engineer and technical writer covering SBOMs, software supply chain security, Spring Boot, CI/CD, and Astro.",
+    image: absoluteUrl(config.metadata.author_avatar),
+    sameAs: [siteIdentity.github].filter(Boolean),
+    jobTitle: config.metadata.author_job_title,
+    description: config.metadata.author_bio,
     knowsAbout,
     worksFor: { "@id": organizationId },
   };
@@ -67,7 +68,7 @@ export function organizationSchema(): JsonLd {
     description:
       "Tutorials, courses, workshops, and consulting for software supply chain security, Spring Boot, and developer tooling.",
     founder: { "@id": personId },
-    sameAs: [siteIdentity.github],
+    sameAs: [siteIdentity.github].filter(Boolean),
   };
 }
 
@@ -78,7 +79,7 @@ export function webSiteSchema(): JsonLd {
     url: homeUrl,
     name: siteIdentity.name,
     description: config.metadata.meta_description,
-    inLanguage: "en",
+    inLanguage: config.site.language,
     publisher: { "@id": organizationId },
     author: { "@id": personId },
   };
@@ -101,7 +102,7 @@ export function webPageSchema(options: {
     description: options.description,
     isPartOf: { "@id": websiteId },
     about: { "@id": personId },
-    inLanguage: "en",
+    inLanguage: config.site.language,
     dateModified: options.dateModified
       ? new Date(options.dateModified).toISOString()
       : undefined,
@@ -179,7 +180,7 @@ export function blogPostingSchema(
     isPartOf: { "@id": websiteId },
     articleSection: data.categories?.[0],
     keywords: data.tags?.join(", "),
-    inLanguage: "en",
+    inLanguage: config.site.language,
     wordCount: post.body
       ? post.body.split(/\s+/).filter(Boolean).length
       : undefined,
@@ -199,7 +200,7 @@ export function courseListSchema(
   return {
     "@type": "ItemList",
     "@id": `${pageUrl}#courses`,
-    name: "Courses from The Weekend Projects",
+    name: `Courses from ${siteIdentity.name}`,
     itemListElement: courses.map((course, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -211,7 +212,7 @@ export function courseListSchema(
         url: `${pageUrl}#${index + 1}`,
         provider: { "@id": organizationId },
         educationalLevel: course.level,
-        inLanguage: "en",
+        inLanguage: config.site.language,
         about: course.topics.map((topic) => ({ "@type": "Thing", name: topic })),
       },
     })),
@@ -230,7 +231,7 @@ export function serviceListSchema(
   return {
     "@type": "ItemList",
     "@id": `${pageUrl}#services`,
-    name: "Services from The Weekend Projects",
+    name: `Services from ${siteIdentity.name}`,
     itemListElement: services.map((service, index) => ({
       "@type": "ListItem",
       position: index + 1,

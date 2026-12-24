@@ -3,9 +3,9 @@ name: spring-boot-production
 description: Review a Spring Boot service for production readiness, including Actuator health probes, graceful shutdown, configuration, timeouts, logging, metrics, and CI/CD. Use before launching or hardening a Spring Boot service.
 license: CC-BY-4.0
 metadata:
-  author: Shahriar Robbani
+  author: "{{AUTHOR}}"
   displayName: Spring Boot Production Readiness
-  homepage: https://shahriarrabbani.de/topics/spring-boot
+  homepage: {{SITE_URL}}/topics/spring-boot
   tags: "spring-boot, actuator, production, ci-cd"
 ---
 
@@ -58,5 +58,5 @@ Use this skill to review a Spring Boot service before production traffic. Check 
 
 - Spring Boot Actuator endpoints: https://docs.spring.io/spring-boot/reference/actuator/endpoints.html
 - Kubernetes probes: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
-- Checklist: https://shahriarrabbani.de/blog/spring-boot-production-readiness-checklist
-- Health checks guide: https://shahriarrabbani.de/blog/spring-boot-actuator-health-checks
+- Checklist: {{SITE_URL}}/blog/spring-boot-production-readiness-checklist
+- Health checks guide: {{SITE_URL}}/blog/spring-boot-actuator-health-checks

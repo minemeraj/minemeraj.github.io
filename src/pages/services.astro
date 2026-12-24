@@ -1,4 +1,5 @@
 ---
+import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import PageHeader from "@/partials/PageHeader.astro";
 import { services } from "@/data/services";
@@ -14,14 +15,15 @@ import { withBase } from "@/lib/utils/url";
 
 const title = "Services";
 const metaTitle = "Technical Writing, Workshops & Supply Chain Consulting";
+const author = config.metadata.meta_author;
 const description =
-  "Work with Shahriar Robbani on technical tutorials and developer content, hands-on Spring Boot or SBOM workshops, and consulting for software supply chain security and CI/CD workflows.";
+  `Work with ${author} on technical tutorials and developer content, hands-on Spring Boot or SBOM workshops, and consulting for software supply chain security and CI/CD workflows.`;
 const directAnswer =
   "I help software teams explain complex technology, train their developers, and ship practical workflows. Engagements cover technical tutorials and developer content, custom workshops, and hands-on consulting for SBOM generation, dependency monitoring, and vulnerability response.";
 
 const serviceFaqs: FaqItem[] = [
   {
-    question: "What kind of projects can Shahriar help with?",
+    question: `What kind of projects can ${author} help with?`,
     answer:
       "Typical projects include hands-on technical tutorials and developer content, custom workshops on Spring Boot or software supply chain security, and implementation help with SBOM generation, dependency monitoring, CI/CD, or vulnerability response workflows.",
   },
@@ -68,7 +70,7 @@ const process = [
 
 const schema = [
   webPageSchema({
-    name: "Services from Shahriar Robbani",
+    name: `Services from ${author}`,
     description,
     path: "/services",
   }),

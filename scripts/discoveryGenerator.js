@@ -9,8 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
-const PUBLIC = path.join(ROOT, "public");
-const SKILLS_SRC = path.join(PUBLIC, ".well-known", "agent-skills");
+const SKILLS_SRC = path.join(ROOT, "src", "content", "agent-skills");
 
 const { config, siteUrl, publicBaseUrl } = getSiteConfig(process.env);
 const siteBase = publicBaseUrl.replace(/\/+$/, "");
@@ -36,7 +35,7 @@ function writeRobots() {
     ["Google-Extended", "Applebot-Extended", "CCBot"],
   ];
   const lines = [
-    "# robots.txt for The Weekend Projects",
+    `# robots.txt for ${config.site.title}`,
     "# Search indexing, AI answers, and agent retrieval are welcome.",
     "# Training on this site's content is not permitted (see Content-Signal).",
     "",
@@ -59,6 +58,19 @@ function writeIndexNowKey() {
   write(`${key}.txt`, key);
 }
 
+function renderSkillTemplate(source) {
+  const replacements = {
+    "{{SITE_URL}}": siteBase,
+    "{{SITE_NAME}}": config.site.title,
+    "{{AUTHOR}}": config.metadata.meta_author,
+  };
+
+  return Object.entries(replacements).reduce(
+    (content, [token, value]) => content.replaceAll(token, value),
+    source,
+  );
+}
+
 function loadSkills() {
   if (!fs.existsSync(SKILLS_SRC)) return [];
   const skills = [];
@@ -66,8 +78,14 @@ function loadSkills() {
     if (!entry.isDirectory()) continue;
     const file = path.join(SKILLS_SRC, entry.name, "SKILL.md");
     if (!fs.existsSync(file)) continue;
-    const raw = fs.readFileSync(file);
-    const parsed = matter(raw.toString("utf8"));
+    const rendered = renderSkillTemplate(fs.readFileSync(file, "utf8"));
+    const raw = Buffer.from(rendered, "utf8");
+    if (rendered.includes("{{")) {
+      throw new Error(
+        `Agent skill "${entry.name}" contains an unresolved template token.`,
+      );
+    }
+    const parsed = matter(rendered);
     const name = String(parsed.data.name || entry.name);
     if (name !== entry.name) {
       throw new Error(
@@ -94,9 +112,15 @@ function loadSkills() {
           .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
           .join(" "),
     );
-    skills.push({ name, displayName, description, digest, tags });
+    skills.push({ name, displayName, description, digest, tags, raw });
   }
   return skills.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function writeSkillFiles(skills) {
+  for (const skill of skills) {
+    write(`.well-known/agent-skills/${skill.name}/SKILL.md`, skill.raw);
+  }
 }
 
 function writeSkillIndex(skills) {
@@ -231,6 +255,7 @@ function main() {
   writeRobots();
   writeIndexNowKey();
   const skills = loadSkills();
+  writeSkillFiles(skills);
   writeSkillIndex(skills);
   writeAiCatalog(skills);
   writeApiCatalog();

@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/lib/schema";
+import config from "@/config/config.json";
 
 export interface Topic {
   slug: string;
@@ -118,7 +119,7 @@ export const topics: Topic[] = [
       "Astro is a strong fit for technical blogs because content stays in Markdown or MDX, pages ship as HTML and CSS by default, and SEO or agent-discovery files can be generated at build time from the same content.",
     intro: [
       "These guides cover publishing workflows built with Astro: why a content-first site is fast, how to structure Markdown tutorials, and how to add modern discovery files for search engines and AI agents.",
-      "The examples come from this site. The code and generated files described here are the ones used to publish The Weekend Projects.",
+      `The examples come from this site. The code and generated files described here are the ones used to publish ${config.site.title}.`,
     ],
     categories: ["Astro"],
     tags: ["astro", "seo", "aeo"],

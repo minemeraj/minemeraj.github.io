@@ -2,6 +2,9 @@
   "site": {
     "title": "The Weekend Projects",
     "base_url": "https://shahriarrabbani.de",
+    "language": "en",
+    "locale": "en_US",
+    "theme_name": "astroplate",
     "base_path": "/",
     "trailing_slash": false,
     "favicon": "/favicon.svg",
@@ -30,6 +33,7 @@
 
   "params": {
     "contact_form_action": "https://formspree.io/f/YOUR_FORM_ID",
+    "contact_form_subject": "New enquiry from The Weekend Projects",
     "copyright": "c 2026 The Weekend Projects. All rights reserved."
   },
 
@@ -52,6 +56,10 @@
 
   "metadata": {
     "meta_author": "Shahriar Robbani",
+    "author_slug": "shahriar-robbani",
+    "author_avatar": "/images/avatar-shahriar.webp",
+    "author_job_title": "Software Engineer and Technical Writer",
+    "author_bio": "Software engineer and technical writer covering SBOMs, software supply chain security, Spring Boot, CI/CD, and Astro.",
     "meta_image": "/images/og-image.png",
     "meta_description": "Hands-on tutorials on SBOMs, CycloneDX, Dependency-Track, Spring Boot, and Astro, plus courses and consulting from Shahriar Robbani."
   },

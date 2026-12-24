@@ -1,4 +1,5 @@
 ---
+import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import PageHeader from "@/partials/PageHeader.astro";
 import { courses } from "@/data/courses";
@@ -15,8 +16,7 @@ const title = "Courses";
 const metaTitle = "Practical Software Engineering Courses";
 const description =
   "Project-based courses for working developers: software supply chain security with CycloneDX and Dependency-Track, Spring Boot in Production, and Astro for Technical Content.";
-const directAnswer =
-  "The Weekend Projects creates focused, project-based courses for working developers. Each course is built around one real engineering workflow, from generating and monitoring SBOMs to operating Spring Boot services or publishing technical content with Astro.";
+const directAnswer = `${config.site.title} creates focused, project-based courses for working developers. Each course is built around one real engineering workflow, from generating and monitoring SBOMs to operating Spring Boot services or publishing technical content with Astro.`;
 
 const courseFaqs: FaqItem[] = [
   {

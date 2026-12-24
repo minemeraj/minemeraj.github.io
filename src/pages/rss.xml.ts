@@ -1,3 +1,4 @@
+import config from "@/config/config.json";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 import { absoluteUrl, siteOrigin } from "@/lib/utils/url";
@@ -13,9 +14,8 @@ const escapeXml = (value = "") =>
 export async function GET() {
   const posts = sortByDate(await getSinglePage("blog"));
   const feedUrl = absoluteUrl("/rss.xml");
-  const siteTitle = "The Weekend Projects";
-  const siteDescription =
-    "Hands-on tutorials on SBOMs, CycloneDX, Dependency-Track, Spring Boot, and Astro, plus courses and consulting from Shahriar Robbani.";
+  const siteTitle = config.site.title;
+  const siteDescription = config.metadata.meta_description;
 
   const latest = posts
     .map((post) => post.data.updated ?? post.data.date)
@@ -39,7 +39,7 @@ export async function GET() {
       <link>${escapeXml(url)}</link>
       <guid isPermaLink="true">${escapeXml(url)}</guid>
       ${pubDate ? `<pubDate>${pubDate}</pubDate>` : ""}
-      <dc:creator>${escapeXml(post.data.author ?? "Shahriar Robbani")}</dc:creator>
+      <dc:creator>${escapeXml(post.data.author ?? config.metadata.meta_author)}</dc:creator>
       <description>${escapeXml(post.data.description ?? "")}</description>
       ${categories}
     </item>`;
@@ -53,7 +53,7 @@ export async function GET() {
     <link>${escapeXml(siteOrigin)}/</link>
     <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />
     <description>${escapeXml(siteDescription)}</description>
-    <language>en</language>
+    <language>${escapeXml(config.site.language)}</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
 ${items}
   </channel>

@@ -22,7 +22,7 @@ const schema = [
   {
     ...webPageSchema({
       type: "ContactPage",
-      name: "Contact Shahriar Robbani",
+      name: `Contact ${config.metadata.meta_author}`,
       description,
       path: "/contact",
     }),
@@ -41,7 +41,7 @@ const schema = [
   description={description}
   image={image}
   keywords={[
-    "contact Shahriar Robbani",
+    `contact ${config.metadata.meta_author}`,
     "software consulting",
     "technical writing enquiry",
     "workshop enquiry",
@@ -62,7 +62,7 @@ const schema = [
             <input
               type="hidden"
               name="_subject"
-              value="New enquiry from The Weekend Projects"
+              value={config.params.contact_form_subject}
             />
             <div class="mb-6">
               <label for="name" class="form-label">

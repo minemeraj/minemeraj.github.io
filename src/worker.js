@@ -1,5 +1,7 @@
+import config from "./config/config.json";
+
 /**
- * Cloudflare Worker runtime for The Weekend Projects.
+ * Cloudflare Worker runtime for the configured portfolio site.
  *
  * Static pages and discovery files come from the ASSETS binding. The Worker
  * adds honest HTTP-level capabilities that a purely static host cannot offer:
@@ -12,6 +14,7 @@ const SEARCH_PATH = "/.well-known/search";
 const SEARCH_INDEX_PATH = "/search-index.json";
 const SEARCH_LOG_LIMIT = 4000;
 const MAX_RESULTS = 8;
+const SITE_TITLE = config.site.title;
 
 const STOP_WORDS = new Set([
   "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does",
@@ -108,7 +111,7 @@ function searchMarkdown(query, results) {
     return [
       "# Search results",
       "",
-      "This endpoint searches The Weekend Projects from a query string or natural-language question and returns Markdown by default.",
+      `This endpoint searches ${SITE_TITLE} from a query string or natural-language question and returns Markdown by default.`,
       "",
       "## Usage",
       "",
@@ -136,7 +139,7 @@ function searchMarkdown(query, results) {
     "",
     `Query: "${query}"`,
     "",
-    `Found ${results.length} matching page${results.length === 1 ? "" : "s"} on The Weekend Projects.`,
+    `Found ${results.length} matching page${results.length === 1 ? "" : "s"} on ${SITE_TITLE}.`,
     "",
   ];
 
@@ -204,7 +207,7 @@ async function handleSearch(request, url, env) {
             : JSON.stringify({
                 name: "Search for Agents",
                 description:
-                  "Search The Weekend Projects with keywords or a natural-language question. GET with ?q= and Accept: text/markdown or application/json.",
+                  `Search ${SITE_TITLE} with keywords or a natural-language question. GET with ?q= and Accept: text/markdown or application/json.`,
                 acceptQuery: ["text/plain", "application/json"],
                 example: `${url.origin}${SEARCH_PATH}?q=sbom+cyclonedx+maven`,
               }),

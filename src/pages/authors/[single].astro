@@ -2,6 +2,7 @@
 import BlogCard from "@/components/BlogCard.astro";
 import ImageMod from "@/components/ImageMod.astro";
 import Social from "@/components/Social.astro";
+import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import {
@@ -63,7 +64,7 @@ const schema = [
   description={description ?? ""}
   image={image}
   keywords={[
-    "Shahriar Robbani",
+    config.metadata.meta_author,
     "software engineer",
     "technical writer",
     "SBOM",

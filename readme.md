@@ -120,10 +120,13 @@ scripts/
 └─ generateTutorialCovers.mjs # Regenerates tutorial cover SVGs and WebPs
 public/
 ├─ .well-known/
-│  ├─ sitepins.json
-│  └─ agent-skills/       # Source SKILL.md files copied to dist/.well-known/
+│  └─ sitepins.json
 ├─ favicon.svg
 └─ images/                # Covers, avatar, OG image, SVG sources
+src/content/agent-skills/  # Templated SKILL.md sources rendered into dist/.well-known/
+.agents/skills/            # Local agent skills, including self-improvement
+.learnings/                # Self-improvement logs (redacted, evidence-based)
+docs/configuration-audit.md # Configuration and readiness audit
 ```
 
 ## Agent and SEO Discovery
@@ -132,20 +135,20 @@ After `pnpm build`, `scripts/llmsGenerator.js` and `scripts/discoveryGenerator.j
 
 - `/robots.txt` with crawl signals (`search=yes, ai-input=yes, ai-train=no`), search/AI agent groups, and the absolute sitemap URL. No static `public/robots.txt` is tracked because it would go stale between hosts.
 - `/llms.txt` and `/llms-full.txt`, plus a `.md` version of every indexable page.
-- `/.well-known/agent-skills/index.json` with SHA-256 digests of each `SKILL.md` file under `public/.well-known/agent-skills/`.
+- `/.well-known/agent-skills/index.json` with SHA-256 digests of each rendered `SKILL.md` file generated from `src/content/agent-skills/`.
 - `/.well-known/ai-catalog.json` listing the agent skills.
 - `/.well-known/api-catalog` describing the real search endpoint.
 - `/search-index.json` consumed by the Worker search route.
-- `/4f8c2a7d9b1e6f30a5d4c8e2b7f1a903.txt` for IndexNow.
+- `dist/<seo.indexnow_key>.txt` for IndexNow (the currently committed key is listed in `src/config/config.json`).
 
-The source `SKILL.md` files live in:
+The source `SKILL.md` files are templates in:
 
-- `public/.well-known/agent-skills/software-supply-chain-security/SKILL.md`
-- `public/.well-known/agent-skills/spring-boot-production/SKILL.md`
-- `public/.well-known/agent-skills/technical-blog-seo-aeo/SKILL.md`
-- `public/.well-known/agent-skills/astro-technical-blog/SKILL.md`
+- `src/content/agent-skills/software-supply-chain-security/SKILL.md`
+- `src/content/agent-skills/spring-boot-production/SKILL.md`
+- `src/content/agent-skills/technical-blog-seo-aeo/SKILL.md`
+- `src/content/agent-skills/astro-technical-blog/SKILL.md`
 
-Each skill's frontmatter `name` must match its directory name. The discovery generator computes digests from the exact file bytes and fails the build if a name mismatches or a description is missing.
+Templates may use `{{SITE_URL}}`, `{{SITE_NAME}}`, and `{{AUTHOR}}`. The discovery generator renders them using `src/config/config.json` plus `SITE_URL`/`SITE_BASE_PATH`, writes `dist/.well-known/agent-skills/<name>/SKILL.md`, and computes each index digest from the exact rendered bytes. Each skill's frontmatter `name` must match its directory name. The build fails if a token remains unresolved, a name mismatches, or a description is missing.
 
 ### Cloudflare Worker runtime
 
@@ -161,6 +164,8 @@ This capability is not claimed for GitHub Pages builds. The site does not publis
 
 ## Configuration to Review Before Publishing
 
+See `docs/configuration-audit.md` for the full configuration audit and remaining manual inputs. Central settings live in `src/config/config.json`, `src/config/social.json`, `src/config/menu.json`, and `src/config/theme.json`.
+
 1. **Contact form**
    - `params.contact_form_action` in `src/config/config.json` is still `https://formspree.io/f/YOUR_FORM_ID`.
    - Create a Formspree form (or another POST endpoint) and replace `YOUR_FORM_ID`. The form will not deliver mail until this is set.
@@ -174,11 +179,15 @@ This capability is not claimed for GitHub Pages builds. The site does not publis
    - GitHub is set to https://github.com/minemeraj in `src/config/social.json` and `src/content/authors/shahriar-robbani.md`.
    - Add real LinkedIn, X, or other profiles to those files when ready.
 5. **Author profile and brand**
-   - Review `src/content/about/-index.md`, `src/content/authors/shahriar-robbani.md`, and the brand copy in `src/config/config.json`.
+   - Update `site.title`, `site.language`, `site.locale`, `site.base_url`, `metadata.meta_author`, `metadata.author_*`, `metadata.meta_description`, contact subject, copyright, and SEO values in `src/config/config.json`.
+   - Review `src/content/about/-index.md` and `src/content/authors/shahriar-robbani.md` for name-specific prose, and rerun `node scripts/generateTutorialCovers.mjs` after changing brand title or domain.
+   - The four agent skills under `src/content/agent-skills/` use template tokens and update automatically at build time.
 6. **Courses and services**
    - Edit `src/data/courses.ts` and `src/data/services.ts`. Starter entries are illustrative and marked "In development".
 7. **Testimonials**
    - `src/content/sections/testimonial.md` is disabled by default. Add only real testimonials before enabling it.
+8. **Self-improvement workflow**
+   - Use `.agents/skills/self-improvement/SKILL.md` and `.learnings/` for failures, corrections, and validated improvements. No daemon or hook is enabled; see the skill's daemon section for the boundary a future loop must follow.
 
 ## Publishing a Tutorial
 

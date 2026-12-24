@@ -2,10 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { getSiteConfig } from "./siteConfig.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const imagesDir = path.join(__dirname, "..", "public", "images");
+const { config, siteUrl } = getSiteConfig(process.env);
+const coverBrand = config.site.title.toUpperCase();
+const coverHost = new URL(siteUrl).hostname;
 
 const covers = [
   {
@@ -119,8 +123,8 @@ function buildSvg(cover) {
   ${title}
   <text x="84" y="${subtitleY}" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="500" fill="#e0f2fe">${escapeXml(cover.subtitle)}</text>
   <line x1="84" y1="552" x2="1116" y2="552" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1"/>
-  <text x="84" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3.5" fill="#ffffff" fill-opacity="0.9">THE WEEKEND PROJECTS</text>
-  <text x="1116" y="590" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#ffffff" fill-opacity="0.78">shahriarrabbani.de</text>
+  <text x="84" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3.5" fill="#ffffff" fill-opacity="0.9">${escapeXml(coverBrand)}</text>
+  <text x="1116" y="590" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#ffffff" fill-opacity="0.78">${escapeXml(coverHost)}</text>
 </svg>
 `;
 }

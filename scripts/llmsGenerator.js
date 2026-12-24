@@ -627,13 +627,11 @@ async function generateLlmsFiles() {
 
   // Respect SITE_URL / SITE_BASE_PATH so the same build works on GitHub Pages
   // and on the custom domain.
-  const { publicBaseUrl } = getSiteConfig(process.env);
+  const { publicBaseUrl, basePath } = getSiteConfig(process.env);
   const siteUrl = publicBaseUrl.replace(/\/+$/, "");
   const siteName = config.site.title;
   const siteDescription = config.metadata?.meta_description || "";
   const publicSiteUrl = siteUrl;
-  // Static deployment at a custom origin/root; only used for SSR route discovery.
-  const basePath = "/";
 
   // ── Step 1: Discover pre-rendered HTML files ────────────────────────────
   console.log("\n🔍 Discovering pre-rendered HTML files...");

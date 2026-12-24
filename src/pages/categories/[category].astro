@@ -1,5 +1,6 @@
 ---
 import BlogCard from "@/components/BlogCard.astro";
+import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
@@ -56,7 +57,7 @@ const guide = categoryGuides[category ?? ""];
 const title = guide?.title ?? humanize(category);
 const description =
   guide?.description ??
-  `Tutorials filed under ${humanize(category)} on The Weekend Projects.`;
+  `Tutorials filed under ${humanize(category)} on ${config.site.title}.`;
 const path = `/categories/${category}`;
 const schema = [
   webPageSchema({

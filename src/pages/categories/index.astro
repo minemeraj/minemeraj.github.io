@@ -1,5 +1,6 @@
 ---
 import Base from "@/layouts/Base.astro";
+import config from "@/config/config.json";
 import { getAllTaxonomy, getTaxonomy } from "@/lib/taxonomyParser.astro";
 import { humanize } from "@/lib/utils/textConverter";
 import { withBase } from "@/lib/utils/url";
@@ -13,7 +14,7 @@ const allCategories = await getAllTaxonomy(BLOG_FOLDER, "categories");
 
 <Base
   title="Categories"
-  description="Tutorial categories on The Weekend Projects."
+  description={`Tutorial categories on ${config.site.title}.`}
   noindex
 >
   <PageHeader title={"Categories"} />

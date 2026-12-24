@@ -1,6 +1,7 @@
 ---
 import BlogCard from "@/components/BlogCard.astro";
 import Base from "@/layouts/Base.astro";
+import config from "@/config/config.json";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { getTaxonomy } from "@/lib/taxonomyParser.astro";
 import { humanize } from "@/lib/utils/textConverter";
@@ -31,7 +32,7 @@ const title = `#${humanize(tag)}`;
 
 <Base
   title={title}
-  description={`Tutorials tagged ${humanize(tag)} on The Weekend Projects.`}
+  description={`Tutorials tagged ${humanize(tag)} on ${config.site.title}.`}
   noindex
 >
   <PageHeader title={title} />
