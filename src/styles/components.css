@@ -169,3 +169,12 @@
   @apply prose-tr:border-border dark:prose-tr:border-darkmode-border;
   @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px] dark:prose-td:text-darkmode-text;
 }
+
+/* Raise Shiki one-dark-pro comment and red token colors to WCAG AA on #282c34. */
+.content pre.astro-code span[style*="#7F848E" i] {
+  color: #a6adc8 !important;
+}
+
+.content pre.astro-code span[style*="#E06C75" i] {
+  color: #f07178 !important;
+}
