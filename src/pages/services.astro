@@ -2,11 +2,50 @@
 import Base from "@/layouts/Base.astro";
 import PageHeader from "@/partials/PageHeader.astro";
 import { services } from "@/data/services";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  professionalServiceSchema,
+  serviceListSchema,
+  webPageSchema,
+  type FaqItem,
+} from "@/lib/schema";
 import { withBase } from "@/lib/utils/url";
 
 const title = "Services";
+const metaTitle = "Technical Writing, Workshops & Supply Chain Consulting";
 const description =
-  "Work with Shahriar Robbani on technical tutorials, developer content, team workshops, and consulting for secure software delivery.";
+  "Work with Shahriar Robbani on technical tutorials and developer content, hands-on Spring Boot or SBOM workshops, and consulting for software supply chain security and CI/CD workflows.";
+const directAnswer =
+  "I help software teams explain complex technology, train their developers, and ship practical workflows. Engagements cover technical tutorials and developer content, custom workshops, and hands-on consulting for SBOM generation, dependency monitoring, and vulnerability response.";
+
+const serviceFaqs: FaqItem[] = [
+  {
+    question: "What kind of projects can Shahriar help with?",
+    answer:
+      "Typical projects include hands-on technical tutorials and developer content, custom workshops on Spring Boot or software supply chain security, and implementation help with SBOM generation, dependency monitoring, CI/CD, or vulnerability response workflows.",
+  },
+  {
+    question: "Do you work remotely?",
+    answer:
+      "Yes. Writing, consulting, and workshops are delivered remotely. The exact working rhythm, checkpoints, and handover materials are agreed in the short proposal before work starts.",
+  },
+  {
+    question: "How does an engagement start?",
+    answer:
+      "We start with a short intro call about your goal, constraints, and timeline. You then receive a short proposal with scope, deliverables, and schedule. Work begins after that scope is agreed.",
+  },
+  {
+    question: "How is pricing handled?",
+    answer:
+      "Pricing depends on scope, duration, and deliverables. It is discussed directly and confirmed in the proposal; this site does not publish fixed package prices or collect payment.",
+  },
+  {
+    question: "Can you write tutorials about our developer tools?",
+    answer:
+      "Yes. Developer content engagements can include tutorials built from working code, reviewed demo repositories, and an editorial workflow. The goal is content your audience can follow and reproduce, not a thinly disguised advertisement.",
+  },
+];
 
 const process = [
   {
@@ -26,28 +65,58 @@ const process = [
     text: "Documentation, source files, and a walkthrough so your team can keep going.",
   },
 ];
+
+const schema = [
+  webPageSchema({
+    name: "Services from Shahriar Robbani",
+    description,
+    path: "/services",
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]),
+  professionalServiceSchema("/services"),
+  serviceListSchema(services, "/services"),
+  faqSchema(serviceFaqs, "/services"),
+];
 ---
 
-<Base title={title} meta_title={title} description={description}>
+<Base
+  title={title}
+  meta_title={metaTitle}
+  description={description}
+  keywords={[
+    "technical writing services",
+    "developer content",
+    "software supply chain security consulting",
+    "SBOM consulting",
+    "Dependency-Track consulting",
+    "Spring Boot workshop",
+    "team training",
+  ]}
+  schema={schema}
+>
   <PageHeader title={title} />
 
   <section class="section-sm">
     <div class="container">
       <div class="row justify-center">
-        <div class="text-center md:col-10 lg:col-8">
-          <p class="text-lg">
-            I help teams explain complex technology, train their developers, and
-            ship practical workflows. Choose a starting point below, or tell me
-            what you are trying to solve.
+        <div class="md:col-10 lg:col-8">
+          <p class="rounded-2xl bg-light p-7 text-center text-lg dark:bg-darkmode-light">
+            {directAnswer}
           </p>
         </div>
       </div>
 
       <div class="row mt-14">
         {
-          services.map((service) => (
+          services.map((service, index) => (
             <div class="mb-8 lg:col-4">
-              <article class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body">
+              <article
+                id={`service-${index + 1}`}
+                class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body"
+              >
                 <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.14em] text-text-light dark:text-darkmode-text-light">
                   {service.tagline}
                 </p>
@@ -80,6 +149,7 @@ const process = [
                     href={withBase(service.ctaLink)}
                   >
                     {service.ctaLabel}
+                    <span class="sr-only">: {service.title}</span>
                   </a>
                 </div>
               </article>
@@ -119,7 +189,29 @@ const process = [
     </div>
   </section>
 
-  <section class="section-sm">
+  <section class="section-sm" aria-labelledby="services-faq-heading">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="md:col-10 lg:col-8">
+          <h2 id="services-faq-heading" class="h3 mb-8 text-center">
+            Working together: common questions
+          </h2>
+          <div class="grid gap-6 md:grid-cols-2">
+            {
+              serviceFaqs.map((faq) => (
+                <div class="rounded-2xl bg-light p-7 dark:bg-darkmode-light">
+                  <h3 class="h5 mb-3">{faq.question}</h3>
+                  <p class="mb-0">{faq.answer}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm pt-0">
     <div class="container">
       <div class="rounded-2xl bg-light px-8 py-12 text-center dark:bg-darkmode-light md:px-16">
         <h2 class="h3 mb-4">Let's see if I can help.</h2>

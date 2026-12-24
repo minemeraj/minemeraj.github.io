@@ -31,6 +31,10 @@
       "url": "/blog"
     },
     {
+      "name": "Topics",
+      "url": "/topics"
+    },
+    {
       "name": "Courses",
       "url": "/courses"
     },

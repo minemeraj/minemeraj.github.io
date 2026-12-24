@@ -1,8 +1,8 @@
 {
   "site": {
     "title": "The Weekend Projects",
-    "base_url": "https://minemeraj.github.io",
-    "base_path": "/portfolio",
+    "base_url": "https://shahriarrabbani.de",
+    "base_path": "/",
     "trailing_slash": false,
     "favicon": "/favicon.svg",
     "logo": "",
@@ -30,7 +30,7 @@
 
   "params": {
     "contact_form_action": "https://formspree.io/f/YOUR_FORM_ID",
-    "copyright": "© 2026 The Weekend Projects. All rights reserved."
+    "copyright": "c 2026 The Weekend Projects. All rights reserved."
   },
 
   "navigation_button": {
@@ -53,7 +53,13 @@
   "metadata": {
     "meta_author": "Shahriar Robbani",
     "meta_image": "/images/og-image.png",
-    "meta_description": "Hands-on software engineering tutorials, focused courses, and consulting from Shahriar Robbani at The Weekend Projects."
+    "meta_description": "Hands-on tutorials on SBOMs, CycloneDX, Dependency-Track, Spring Boot, and Astro, plus courses and consulting from Shahriar Robbani."
+  },
+
+  "seo": {
+    "indexnow_key": "4f8c2a7d9b1e6f30a5d4c8e2b7f1a903",
+    "google_site_verification": "",
+    "bing_site_verification": ""
   },
 
   "llms": {
@@ -61,6 +67,6 @@
     "generate_llms_full_txt": true,
     "generate_individual_md": true,
     "include": [],
-    "exclude": []
+    "exclude": ["tags", "404.html", "blog/page"]
   }
 }

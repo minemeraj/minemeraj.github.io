@@ -2,6 +2,12 @@
 import Base from "@/layouts/Base.astro";
 import PostSingle from "@/layouts/PostSingle.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
+import {
+  blogPostingSchema,
+  breadcrumbSchema,
+  faqSchema,
+  webPageSchema,
+} from "@/lib/schema";
 
 export async function getStaticPaths() {
   const BLOG_FOLDER = "blog";
@@ -17,7 +23,27 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, meta_title, description, image } = post.data;
+const { title, meta_title, description, image, date, updated, tags, keywords, faqs } =
+  post.data;
+const path = `/blog/${post.id}`;
+const modified = updated ?? date;
+const schema = [
+  webPageSchema({
+    type: "WebPage",
+    name: title,
+    description: description ?? "",
+    path,
+    dateModified: modified,
+    image,
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Tutorials", path: "/blog" },
+    { name: title, path },
+  ]),
+  blogPostingSchema(post, path),
+  faqs?.length ? faqSchema(faqs, path) : null,
+];
 ---
 
 <Base
@@ -25,6 +51,11 @@ const { title, meta_title, description, image } = post.data;
   meta_title={meta_title}
   description={description}
   image={image}
+  keywords={keywords?.length ? keywords : tags}
+  ogType="article"
+  publishedTime={date}
+  modifiedTime={modified}
+  schema={schema}
 >
   <PostSingle post={post} />
 </Base>

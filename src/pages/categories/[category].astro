@@ -2,10 +2,36 @@
 import BlogCard from "@/components/BlogCard.astro";
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { getTaxonomy } from "@/lib/taxonomyParser.astro";
+import { humanize } from "@/lib/utils/textConverter";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 import taxonomyFilter from "@/lib/utils/taxonomyFilter";
 import PageHeader from "@/partials/PageHeader.astro";
+
+const categoryGuides: Record<
+  string,
+  { title: string; metaTitle: string; description: string }
+> = {
+  "software-supply-chain": {
+    title: "Software Supply Chain Security",
+    metaTitle: "Software Supply Chain Security Tutorials",
+    description:
+      "Hands-on tutorials on SBOMs, CycloneDX, OWASP Dependency-Track, vulnerability response, and practical software supply chain security workflows.",
+  },
+  "spring-boot": {
+    title: "Spring Boot in Production",
+    metaTitle: "Spring Boot Production Tutorials",
+    description:
+      "Practical Spring Boot guides covering Actuator health checks, externalized configuration, graceful shutdown, CI/CD with GitHub Actions, and SBOM publishing.",
+  },
+  astro: {
+    title: "Astro",
+    metaTitle: "Astro Tutorials for Technical Publishing",
+    description:
+      "Astro tutorials for building fast technical blogs with Markdown content collections, SEO metadata, RSS, llms.txt, agent skills discovery, and Cloudflare Workers.",
+  },
+};
 
 // get static paths for all categories
 export async function getStaticPaths() {
@@ -26,13 +52,43 @@ const BLOG_FOLDER = "blog";
 const posts = await getSinglePage(BLOG_FOLDER);
 const filterByCategories = taxonomyFilter(posts, "categories", category!);
 const sortedPosts = sortByDate(filterByCategories);
+const guide = categoryGuides[category ?? ""];
+const title = guide?.title ?? humanize(category);
+const description =
+  guide?.description ??
+  `Tutorials filed under ${humanize(category)} on The Weekend Projects.`;
+const path = `/categories/${category}`;
+const schema = [
+  webPageSchema({
+    type: "CollectionPage",
+    name: guide?.metaTitle ?? `${title} Tutorials`,
+    description,
+    path,
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Tutorials", path: "/blog" },
+    { name: title, path },
+  ]),
+];
 ---
 
-<Base title={category}>
-  <PageHeader title={category} />
-  <div class="section-sm pb-0">
+<Base
+  title={title}
+  meta_title={guide?.metaTitle ?? `${title} Tutorials`}
+  description={description}
+  noindex={!guide}
+  schema={schema}
+>
+  <PageHeader title={title} />
+  <section class="section-sm">
     <div class="container">
-      <div class="row">
+      <div class="row justify-center">
+        <div class="text-center lg:col-8">
+          <p class="text-lg">{description}</p>
+        </div>
+      </div>
+      <div class="row mt-12">
         {
           sortedPosts.map((post) => (
             <div class="mb-14 md:col-6 lg:col-4">
@@ -42,5 +98,5 @@ const sortedPosts = sortByDate(filterByCategories);
         }
       </div>
     </div>
-  </div>
+  </section>
 </Base>

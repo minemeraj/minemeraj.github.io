@@ -1,11 +1,14 @@
 ---
 import BlogCard from "@/components/BlogCard.astro";
 import ImageMod from "@/components/ImageMod.astro";
+import config from "@/config/config.json";
+import { topics } from "@/data/topics";
 import Base from "@/layouts/Base.astro";
 import {
   getListPage,
   getSinglePage,
 } from "@/lib/contentParser.astro";
+import { faqSchema, webPageSchema, type FaqItem } from "@/lib/schema";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 import { markdownify } from "@/lib/utils/textConverter";
 import { withBase } from "@/lib/utils/url";
@@ -19,9 +22,64 @@ const testimonial = await getListPage("testimonialSection", "testimonial");
 const latestPosts = sortByDate(await getSinglePage("blog")).slice(0, 3);
 
 const { banner, features } = homepage.data;
+
+const homeFaqs: FaqItem[] = [
+  {
+    question: "What is The Weekend Projects?",
+    answer:
+      "The Weekend Projects is the technical publication and portfolio of Shahriar Robbani. It publishes hands-on tutorials on SBOMs, software supply chain security, Spring Boot, CI/CD, and Astro, and offers courses, workshops, and consulting for software teams.",
+  },
+  {
+    question: "What topics do the tutorials cover?",
+    answer:
+      "Tutorials focus on practical software engineering: what an SBOM is, generating CycloneDX SBOMs with Maven, uploading them to OWASP Dependency-Track, investigating vulnerability findings, running Spring Boot in production, and building fast technical sites with Astro.",
+  },
+  {
+    question: "Are the published tutorials free to read?",
+    answer:
+      "Yes. Every published tutorial on this site is free to read online. Each guide links to the tools and source material it relies on so you can verify the steps and adapt them to your own project.",
+  },
+  {
+    question: "Are the courses available now?",
+    answer:
+      "The courses listed on the Courses page are currently in development. You can register your interest through the contact page to hear when a course opens; no payment is collected on this site.",
+  },
+  {
+    question: "Can I hire Shahriar for a workshop or technical content project?",
+    answer:
+      "Yes. Services include technical tutorials and developer content, hands-on workshops and team training, and consulting on SBOM generation, dependency monitoring, and vulnerability response workflows. Start with the services page or send a message through the contact page.",
+  },
+];
+
+const schema = [
+  webPageSchema({
+    type: "WebPage",
+    name: "The Weekend Projects | Software Engineering Tutorials",
+    description: config.metadata.meta_description,
+    path: "/",
+  }),
+  faqSchema(homeFaqs, "/"),
+];
+
+const homeTitle = "The Weekend Projects | SBOM, Spring Boot & Astro Tutorials";
+const homeDescription =
+  "Hands-on tutorials on SBOMs, CycloneDX, Dependency-Track, Spring Boot, and Astro, plus courses and consulting from Shahriar Robbani.";
 ---
 
-<Base>
+<Base
+  meta_title={homeTitle}
+  description={homeDescription}
+  keywords={[
+    "software engineering tutorials",
+    "SBOM tutorial",
+    "CycloneDX Maven plugin",
+    "OWASP Dependency-Track",
+    "Spring Boot production",
+    "Astro technical blog",
+    "Shahriar Robbani",
+  ]}
+  schema={schema}
+>
   <!-- Banner -->
   <section class="section pt-14">
     <div class="container">
@@ -54,7 +112,7 @@ const { banner, features } = homepage.data;
                 src={banner.image}
                 height={380}
                 width={1200}
-                alt="banner"
+                alt="Illustration of a developer workspace used by The Weekend Projects"
                 format="webp"
                 loading="eager"
                 priority
@@ -109,6 +167,43 @@ const { banner, features } = homepage.data;
   }
   <!-- /Features -->
 
+  <!-- Topic hubs -->
+  <section class="section">
+    <div class="container">
+      <div class="mb-12 text-center">
+        <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
+          Start with a topic
+        </p>
+        <h2 class="mb-4">Guides built around real workflows</h2>
+        <p class="mx-auto max-w-2xl text-lg">
+          Pick the problem you need to solve. Each topic hub collects the
+          tutorials, direct answers, and next steps in one place.
+        </p>
+      </div>
+      <div class="row">
+        {
+          topics.map((topic) => (
+            <div class="mb-8 md:col-6 lg:col-4">
+              <article class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body">
+                <h3 class="h4 mb-4">
+                  <a href={withBase(`/topics/${topic.slug}`)}>{topic.name}</a>
+                </h3>
+                <p class="mb-6">{topic.description}</p>
+                <a
+                  class="btn btn-outline-primary mt-auto"
+                  href={withBase(`/topics/${topic.slug}`)}
+                >
+                  Open topic hub
+                </a>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <!-- /Topic hubs -->
+
   <!-- Latest Tutorials -->
   {
     latestPosts.length > 0 && (
@@ -140,6 +235,33 @@ const { banner, features } = homepage.data;
     )
   }
   <!-- /Latest Tutorials -->
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="home-faq-heading">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-10">
+          <div class="mb-10 text-center">
+            <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
+              Common questions
+            </p>
+            <h2 id="home-faq-heading" class="mb-4">What you can find here</h2>
+          </div>
+          <div class="grid gap-6 md:grid-cols-2">
+            {
+              homeFaqs.map((faq) => (
+                <div class="rounded-2xl bg-light p-7 dark:bg-darkmode-light">
+                  <h3 class="h5 mb-3">{faq.question}</h3>
+                  <p class="mb-0">{faq.answer}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /FAQ -->
 
   <Testimonial testimonial={testimonial} />
   <CallToAction call_to_action={call_to_action} />

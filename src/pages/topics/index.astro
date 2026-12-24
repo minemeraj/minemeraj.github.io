@@ -1,0 +1,60 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { topics } from "@/data/topics";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { withBase } from "@/lib/utils/url";
+
+const title = "Topics";
+const description =
+  "Tutorial collections on SBOMs and software supply chain security, Spring Boot in production, and Astro for technical content.";
+const schema = [
+  webPageSchema({
+    type: "CollectionPage",
+    name: title,
+    description,
+    path: "/topics",
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: title, path: "/topics" },
+  ]),
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+  <PageHeader title={title} />
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center md:col-10 lg:col-8">
+          <p class="text-lg">
+            Start with a focused guide hub. Each topic collects the best
+            tutorials, direct answers to common questions, and the course or
+            service that helps you apply the workflow at work.
+          </p>
+        </div>
+      </div>
+      <div class="row mt-14">
+        {
+          topics.map((topic) => (
+            <div class="mb-8 md:col-6 lg:col-4">
+              <article class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body">
+                <h2 class="h4 mb-4">
+                  <a href={withBase(`/topics/${topic.slug}`)}>{topic.name}</a>
+                </h2>
+                <p class="mb-6">{topic.directAnswer}</p>
+                <a
+                  class="btn btn-outline-primary mt-auto"
+                  href={withBase(`/topics/${topic.slug}`)}
+                >
+                  Explore {topic.name}
+                </a>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

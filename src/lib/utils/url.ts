@@ -1,6 +1,15 @@
+import config from "@/config/config.json";
+
 const configuredBase = import.meta.env.BASE_URL || "/";
 
 export const basePath = configuredBase.replace(/\/+$/, "");
+
+/** Public site origin for the current build (respects SITE_URL via astro.config). */
+export const siteOrigin = (
+  import.meta.env.SITE ||
+  config.site.base_url ||
+  "http://localhost:4321"
+).replace(/\/+$/, "");
 
 /** Prefix a root-relative URL with the configured Astro base path. */
 export const withBase = (path: string): string => {
@@ -31,6 +40,9 @@ export const toAbsoluteUrl = (origin: string, path: string): string => {
 
   return `${origin.replace(/\/+$/, "")}${withBase(path)}`;
 };
+
+/** Build an absolute URL for the current site origin. */
+export const absoluteUrl = (path: string): string => toAbsoluteUrl(siteOrigin, path);
 
 /** Remove the configured Astro base path from a pathname. */
 export const stripBase = (pathname: string): string => {

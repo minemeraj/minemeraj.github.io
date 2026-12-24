@@ -4,6 +4,11 @@ import ImageMod from "@/components/ImageMod.astro";
 import Social from "@/components/Social.astro";
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
+import {
+  breadcrumbSchema,
+  siteIdentity,
+  webPageSchema,
+} from "@/lib/schema";
 import { slugify } from "@/lib/utils/textConverter";
 import { render } from "astro:content";
 
@@ -29,15 +34,43 @@ const { Content } = await render(author);
 const BLOG_FOLDER = "blog";
 const posts = await getSinglePage(BLOG_FOLDER);
 const postFilterByAuthor = posts.filter(
-  (post) => slugify(post.data.author) === slugify(title)
+  (post) => slugify(post.data.author) === slugify(title),
 );
+
+const path = `/authors/${author.id}`;
+const schema = [
+  {
+    ...webPageSchema({
+      type: "ProfilePage",
+      name: meta_title ?? title,
+      description: description ?? "",
+      path,
+      image,
+    }),
+    mainEntity: { "@id": siteIdentity.personId },
+  },
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Authors", path: "/authors" },
+    { name: title, path },
+  ]),
+];
 ---
 
 <Base
   title={title}
-  meta_title={meta_title}
-  description={description}
+  meta_title={meta_title ?? title}
+  description={description ?? ""}
   image={image}
+  keywords={[
+    "Shahriar Robbani",
+    "software engineer",
+    "technical writer",
+    "SBOM",
+    "Spring Boot",
+    "Astro",
+  ]}
+  schema={schema}
 >
   <section class="section-sm pb-0">
     <div class="container">

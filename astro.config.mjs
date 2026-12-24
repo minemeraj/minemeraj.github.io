@@ -8,10 +8,30 @@ import { defineConfig } from "astro/config";
 import remarkCollapse from "remark-collapse";
 import remarkToc from "remark-toc";
 import sharp from "sharp";
-import config from "./src/config/config.json";
-import theme from "./src/config/theme.json";
+import { getSiteConfig } from "./scripts/siteConfig.mjs";
 
-const basePath = (config.site.base_path || "/").replace(/\/+$/, "");
+const { siteUrl, basePath: configuredBasePath } = getSiteConfig();
+const basePath = configuredBasePath === "/" ? "" : configuredBasePath.replace(/\/+$/, "");
+
+// Keep thin archives and the 404 page out of the XML sitemap.
+function sitemapFilter(page) {
+  const pathname = new URL(page).pathname;
+  const relative =
+    basePath && pathname.startsWith(basePath)
+      ? pathname.slice(basePath.length) || "/"
+      : pathname;
+
+  return !(
+    relative === "/tags" ||
+    relative.startsWith("/tags/") ||
+    relative === "/categories" ||
+    relative === "/authors" ||
+    relative === "/404" ||
+    relative.startsWith("/404/") ||
+    relative === "/blog/page" ||
+    relative.startsWith("/blog/page/")
+  );
+}
 
 // Prefix root-relative links and images in Markdown/MDX with the configured base path.
 function rehypeBaseLinks() {
@@ -47,15 +67,15 @@ function rehypeBaseLinks() {
 
 // https://astro.build/config
 export default defineConfig({
-  site: config.site.base_url ? config.site.base_url : "http://examplesite.com",
-  base: config.site.base_path ? config.site.base_path : "/",
-  trailingSlash: config.site.trailing_slash ? "always" : "never",
+  site: siteUrl,
+  base: configuredBasePath,
+  trailingSlash: "never",
   image: { service: sharp() },
   vite: { plugins: [tailwindcss()] },
 
   integrations: [
     react(),
-    sitemap(),
+    sitemap({ filter: sitemapFilter }),
     AutoImport({
       imports: [
         "@/shortcodes/Button",

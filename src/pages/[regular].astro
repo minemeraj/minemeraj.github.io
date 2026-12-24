@@ -1,6 +1,10 @@
 ---
 import Base from "@/layouts/Base.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
+import {
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/lib/schema";
 import PageHeader from "@/partials/PageHeader.astro";
 import { render } from "astro:content";
 
@@ -22,6 +26,19 @@ export async function getStaticPaths() {
 const { page } = Astro.props;
 const { title, meta_title, description, image } = page.data;
 const { Content } = await render(page);
+const path = `/${page.id}`;
+const schema = [
+  webPageSchema({
+    name: meta_title ?? title,
+    description: description ?? "",
+    path,
+    image,
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: title, path },
+  ]),
+];
 ---
 
 <Base
@@ -29,6 +46,7 @@ const { Content } = await render(page);
   meta_title={meta_title}
   description={description}
   image={image}
+  schema={schema}
 >
   <PageHeader title={title} />
   <section class="section-sm">

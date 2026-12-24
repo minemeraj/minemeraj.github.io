@@ -20,11 +20,21 @@ const blogCollection = defineCollection({
     meta_title: z.string().optional(),
     description: z.string().optional(),
     date: z.coerce.date().optional(),
+    updated: z.coerce.date().optional(),
     image: z.string().optional(),
     author: z.string().default("Admin"),
     // Use factory functions for mutable array defaults (Zod 4 best practice)
     categories: z.array(z.string()).default(() => ["others"]),
     tags: z.array(z.string()).default(() => ["others"]),
+    keywords: z.array(z.string()).optional(),
+    faqs: z
+      .array(
+        z.object({
+          question: z.string(),
+          answer: z.string(),
+        }),
+      )
+      .optional(),
     draft: z.boolean().optional(),
   }),
 });

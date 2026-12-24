@@ -1,0 +1,164 @@
+---
+import BlogCard from "@/components/BlogCard.astro";
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { topics } from "@/data/topics";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  webPageSchema,
+} from "@/lib/schema";
+import { sortByDate } from "@/lib/utils/sortFunctions";
+import { absoluteUrl, withBase } from "@/lib/utils/url";
+
+export async function getStaticPaths() {
+  return topics.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+const posts = sortByDate(await getSinglePage("blog"));
+const topicPosts = posts.filter(
+  (post) =>
+    post.data.categories.some((category: string) =>
+      topic.categories.includes(category),
+    ) ||
+    post.data.tags.some((tag: string) => topic.tags.includes(tag)),
+);
+const path = `/topics/${topic.slug}`;
+const schema = [
+  {
+    ...webPageSchema({
+      type: "CollectionPage",
+      name: topic.metaTitle,
+      description: topic.description,
+      path,
+    }),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: topicPosts.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: post.data.title,
+        url: absoluteUrl(`/blog/${post.id}`),
+      })),
+    },
+  },
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Topics", path: "/topics" },
+    { name: topic.name, path },
+  ]),
+  faqSchema(topic.faqs, path),
+];
+---
+
+<Base
+  title={topic.metaTitle}
+  meta_title={topic.metaTitle}
+  description={topic.description}
+  keywords={topic.keywords}
+  schema={schema}
+>
+  <PageHeader title={topic.name} />
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-10">
+          <div class="rounded-2xl bg-light p-8 dark:bg-darkmode-light">
+            <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
+              Direct answer
+            </p>
+            <p class="mb-0 text-lg">{topic.directAnswer}</p>
+          </div>
+          <div class="content mt-10">
+            {topic.intro.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm pt-0">
+    <div class="container">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="mb-2 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
+            Tutorials in this topic
+          </p>
+          <h2 class="h3">{topicPosts.length} practical guides</h2>
+        </div>
+        <a class="btn btn-outline-primary" href={withBase("/blog")}>
+          All tutorials
+        </a>
+      </div>
+      <div class="row">
+        {
+          topicPosts.map((post) => (
+            <div class="mb-12 md:col-6 lg:col-4">
+              <BlogCard data={post} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm bg-gradient">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="md:col-10 lg:col-8">
+          <h2 class="h3 mb-8 text-center">Frequently asked questions</h2>
+          <div class="space-y-6">
+            {
+              topic.faqs.map((faq) => (
+                <div class="rounded-2xl bg-body p-7 dark:bg-darkmode-body">
+                  <h3 class="h5 mb-3">{faq.question}</h3>
+                  <p class="mb-0">{faq.answer}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    (topic.relatedCourse || topic.relatedService) && (
+      <section class="section-sm">
+        <div class="container">
+          <div class="rounded-2xl bg-light p-8 dark:bg-darkmode-light md:p-12">
+            <div class="row items-center justify-between gap-8">
+              <div class="lg:col-7">
+                <h2 class="h3 mb-4">Apply this at work</h2>
+                {topic.relatedCourse && (
+                  <p class="mb-2">
+                    Related course: <strong>{topic.relatedCourse}</strong>.
+                  </p>
+                )}
+                {topic.relatedService && (
+                  <p class="mb-0">
+                    Related service: <strong>{topic.relatedService}</strong>.
+                  </p>
+                )}
+              </div>
+              <div class="flex flex-wrap gap-4 lg:col-4 lg:justify-end">
+                <a class="btn btn-primary" href={withBase("/courses")}>
+                  View courses
+                </a>
+                <a class="btn btn-outline-primary" href={withBase("/services")}>
+                  View services
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>

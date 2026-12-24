@@ -15,9 +15,11 @@ const COLLECTION_FOLDER = "blog";
 const { post } = Astro.props;
 
 const posts = await getSinglePage(COLLECTION_FOLDER);
-const similarPosts = similarItems(post, posts);
+const similarPosts = similarItems(post, posts).slice(0, 3);
 const { Content } = await render(post);
-const { title, description, author, categories, image, date, tags } = post.data;
+const { title, description, author, categories, image, date, updated, tags, faqs } =
+  post.data;
+const isUpdated = updated && date && updated.getTime() !== date.getTime();
 ---
 
 <section class="section pt-7">
@@ -41,7 +43,7 @@ const { title, description, author, categories, image, date, tags } = post.data;
         <h1 set:html={markdownify(title)} class="h2 mb-4" />
         <ul class="mb-4">
           <li class="mr-4 inline-block">
-            <a href={withBase(`/authors/${slugify(author)}`)}>
+            <a href={withBase(`/authors/${slugify(author)}`)} rel="author">
               <FaRegUserCircle className={"mr-2 -mt-1 inline-block"} />
               {humanize(author)}
             </a>
@@ -57,14 +59,84 @@ const { title, description, author, categories, image, date, tags } = post.data;
               ))
             }
           </li>
-          <li class="mr-4 inline-block">
-            <FaRegClock className={"mr-2 -mt-1 inline-block"} />
-            {dateFormat(date)}
-          </li>
+          {date && (
+            <li class="mr-4 inline-block">
+              <FaRegClock className={"mr-2 -mt-1 inline-block"} />
+              <time datetime={date.toISOString()}>
+                {dateFormat(date)}
+              </time>
+            </li>
+          )}
+          {isUpdated && updated && (
+            <li class="inline-block">
+              Updated{" "}
+              <time datetime={updated.toISOString()}>
+                {dateFormat(updated)}
+              </time>
+            </li>
+          )}
         </ul>
         <div class="content mb-10">
           <Content />
         </div>
+
+        {
+          faqs?.length ? (
+            <section
+              class="mb-12 rounded-2xl bg-light p-8 dark:bg-darkmode-light"
+              aria-labelledby="faq-heading"
+            >
+              <h2 id="faq-heading" class="h3 mb-6">
+                Frequently asked questions
+              </h2>
+              <div class="space-y-6">
+                {faqs.map((faq: { question: string; answer: string }) => (
+                  <div>
+                    <h3 class="h5 mb-2">{faq.question}</h3>
+                    <p class="mb-0">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null
+        }
+
+        <aside
+          class="mb-12 rounded-2xl border border-border p-8 dark:border-darkmode-border"
+          aria-label="About the author"
+        >
+          <div class="flex flex-col items-start gap-6 sm:flex-row">
+            <ImageMod
+              src="/images/avatar-shahriar.webp"
+              alt="Shahriar Robbani"
+              width={96}
+              height={96}
+              format="webp"
+              class="h-24 w-24 shrink-0 rounded-full"
+            />
+            <div>
+              <p class="mb-2 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
+                Written by
+              </p>
+              <h2 class="h5 mb-3">
+                <a href={withBase("/authors/shahriar-robbani")}>
+                  Shahriar Robbani
+                </a>
+              </h2>
+              <p class="mb-3">
+                Software engineer and technical writer covering SBOMs, software
+                supply chain security, Spring Boot, CI/CD, and Astro. I publish
+                reproducible tutorials at The Weekend Projects.
+              </p>
+              <p class="mb-0">
+                <a href={withBase("/about")}>About me</a>
+                <span aria-hidden="true"> · </span>
+                <a href={withBase("/services")}>Work with me</a>
+              </p>
+            </div>
+          </div>
+        </aside>
+
         <div class="row items-start justify-between">
           <div class="mb-10 flex items-center lg:col-5 lg:mb-0">
             <h5 class="mr-3">Tags :</h5>
@@ -98,17 +170,19 @@ const { title, description, author, categories, image, date, tags } = post.data;
     </div>
 
     <!-- Related posts -->
-    <div class="section pb-0">
-      <h2 class="h3 mb-12 text-center">Related Posts</h2>
-      <div class="row justify-center">
-        {
-          similarPosts.map((post) => (
-            <div class="lg:col-4 md:col-6 mb-14">
-              <BlogCard data={post} />
-            </div>
-          ))
-        }
-      </div>
-    </div>
+    {
+      similarPosts.length > 0 && (
+        <div class="section pb-0">
+          <h2 class="h3 mb-12 text-center">Related Posts</h2>
+          <div class="row justify-center">
+            {similarPosts.map((post) => (
+              <div class="lg:col-4 md:col-6 mb-14">
+                <BlogCard data={post} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
   </div>
 </section>

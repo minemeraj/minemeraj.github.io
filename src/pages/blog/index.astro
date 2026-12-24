@@ -2,10 +2,13 @@
 import BlogCard from "@/components/BlogCard.astro";
 import Pagination from "@/components/Pagination.astro";
 import config from "@/config/config.json";
+import { topics } from "@/data/topics";
 import Base from "@/layouts/Base.astro";
 import { getListPage, getSinglePage } from "@/lib/contentParser.astro";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { getAllTaxonomy, getTaxonomy } from "@/lib/taxonomyParser.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
+import { absoluteUrl, withBase } from "@/lib/utils/url";
 import PageHeader from "@/partials/PageHeader.astro";
 import PostSidebar from "@/partials/PostSidebar.astro";
 
@@ -23,15 +26,84 @@ const tags = await getTaxonomy(BLOG_FOLDER, "tags");
 const sortedPosts = sortByDate(posts);
 const totalPages: number = Math.ceil(posts.length / config.settings.pagination);
 const currentPosts = sortedPosts.slice(0, config.settings.pagination);
+
+const title = "Tutorials";
+const metaTitle = "Tutorials: SBOM, Spring Boot & Astro Guides";
+const description =
+  "Hands-on software engineering tutorials from Shahriar Robbani on SBOMs, CycloneDX, OWASP Dependency-Track, Spring Boot in production, CI/CD, and Astro publishing.";
+
+const schema = [
+  {
+    ...webPageSchema({
+      type: "CollectionPage",
+      name: metaTitle,
+      description,
+      path: "/blog",
+    }),
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: sortedPosts.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: post.data.title,
+        url: absoluteUrl(`/blog/${post.id}`),
+      })),
+    },
+  },
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Tutorials", path: "/blog" },
+  ]),
+];
 ---
 
 <Base
-  title={postIndex.data.title}
-  meta_title={postIndex.data.meta_title}
+  title={title}
+  meta_title={metaTitle}
+  description={description}
   image={postIndex.data.image}
-  description={postIndex.data.description}
+  keywords={[
+    "software engineering tutorials",
+    "SBOM tutorial",
+    "CycloneDX Maven",
+    "Dependency-Track tutorial",
+    "Spring Boot production guide",
+    "Astro SEO",
+  ]}
+  schema={schema}
 >
   <PageHeader title={postIndex?.data.title} />
+  <section class="section-sm pb-0">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center lg:col-9">
+          <p class="mb-6 text-lg">
+            Every tutorial starts with a working example and explains the
+            decisions behind it. The current library covers SBOMs and software
+            supply chain security, Spring Boot in production, and building fast
+            technical sites with Astro.
+          </p>
+          <p class="mb-0 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
+            Browse by topic
+          </p>
+          <ul class="mt-4 flex flex-wrap justify-center gap-3">
+            {
+              topics.map((topic) => (
+                <li>
+                  <a
+                    class="inline-block rounded-full bg-light px-4 py-2 font-secondary text-sm font-semibold text-text-dark hover:bg-primary hover:text-white dark:bg-darkmode-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-primary dark:hover:text-text-dark"
+                    href={withBase(`/topics/${topic.slug}`)}
+                  >
+                    {topic.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="section">
     <div class="container">
       <div class="row gx-5">

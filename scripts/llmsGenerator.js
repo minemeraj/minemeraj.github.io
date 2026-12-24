@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import TurndownService from "turndown";
 import { fileURLToPath, pathToFileURL } from "url";
+import { getSiteConfig } from "./siteConfig.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -497,11 +498,12 @@ function discoverSsrPageRoutes(srcPagesDir, basePath) {
 
 // ─── Output generators ────────────────────────────────────────────────────────
 
-function generateMarkdownFile(page, siteUrl) {
+function generateMarkdownFile(page, siteUrl, siteName) {
   const url = `${siteUrl}${page.urlPath}`.replace(/(?<=.)\/$/, "");
+  const title = page.urlPath === "/" ? siteName : page.title;
 
   let md = "---\n";
-  md += `title: "${page.title.replace(/"/g, '\\"')}"\n`;
+  md += `title: "${title.replace(/"/g, '\\"')}"\n`;
   md += `url: "${url}"\n`;
   if (page.description) {
     md += `description: "${page.description.replace(/"/g, '\\"')}"\n`;
@@ -556,7 +558,8 @@ function generateLlmsTxtContent(
       } else {
         linkUrl = `${siteUrl}${page.urlPath}`.replace(/(?<=.)\/$/, "");
       }
-      const linkText = page.title || page.urlPath;
+      const linkText =
+        page.urlPath === "/" ? siteName : page.title || page.urlPath;
 
       if (page.description) {
         content += `- [${linkText}](${linkUrl}): ${page.description}\n`;
@@ -622,11 +625,15 @@ async function generateLlmsFiles() {
     `📂 Output mode: ${isSSR ? "SSR (dist/client)" : "Static (dist)"}`,
   );
 
-  const siteUrl = config.site.base_url.replace(/\/$/, "");
-  const basePath = (config.site.base_path || "/").replace(/\/$/, "") || "/";
+  // Respect SITE_URL / SITE_BASE_PATH so the same build works on GitHub Pages
+  // and on the custom domain.
+  const { publicBaseUrl } = getSiteConfig(process.env);
+  const siteUrl = publicBaseUrl.replace(/\/+$/, "");
   const siteName = config.site.title;
   const siteDescription = config.metadata?.meta_description || "";
-  const publicSiteUrl = `${siteUrl}${basePath === "/" ? "" : basePath}`;
+  const publicSiteUrl = siteUrl;
+  // Static deployment at a custom origin/root; only used for SSR route discovery.
+  const basePath = "/";
 
   // ── Step 1: Discover pre-rendered HTML files ────────────────────────────
   console.log("\n🔍 Discovering pre-rendered HTML files...");
@@ -661,10 +668,16 @@ async function generateLlmsFiles() {
         continue;
       }
 
+      const html = fs.readFileSync(file, "utf8");
+      if (/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html)) {
+        console.log(`   ⤷ Skipping noindex page: ${urlPath}`);
+        continue;
+      }
+
       if (seenPaths.has(urlPath)) continue;
       seenPaths.add(urlPath);
 
-      const pageData = await processHtmlFile(file, llms);
+      const pageData = await processHtml(html, llms);
 
       if (!pageData.title) {
         console.log(`   ⚠️  No title found for ${urlPath}, skipping`);
@@ -774,6 +787,9 @@ async function generateLlmsFiles() {
       if (!fs.existsSync(dir)) return;
       const entries = fs.readdirSync(dir, { withFileTypes: true });
       for (const entry of entries) {
+        // Never delete hand-written Markdown such as agent skill files in
+        // .well-known, or framework folders.
+        if (entry.isDirectory() && /^[._]/.test(entry.name)) continue;
         const fullPath = path.join(dir, entry.name);
         if (entry.isDirectory()) {
           deleteStaleMdFiles(fullPath);
@@ -790,7 +806,7 @@ async function generateLlmsFiles() {
         page.urlPath === "/" ? "index" : page.urlPath.replace(/^\//, "");
       const mdPath = path.join(clientDir, mdRelative + ".md");
 
-      const mdContent = generateMarkdownFile(page, publicSiteUrl);
+      const mdContent = generateMarkdownFile(page, publicSiteUrl, siteName);
 
       const mdDir = path.dirname(mdPath);
       if (!fs.existsSync(mdDir)) {

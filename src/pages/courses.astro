@@ -2,34 +2,93 @@
 import Base from "@/layouts/Base.astro";
 import PageHeader from "@/partials/PageHeader.astro";
 import { courses } from "@/data/courses";
+import {
+  breadcrumbSchema,
+  courseListSchema,
+  faqSchema,
+  webPageSchema,
+  type FaqItem,
+} from "@/lib/schema";
 import { withBase } from "@/lib/utils/url";
 
 const title = "Courses";
+const metaTitle = "Practical Software Engineering Courses";
 const description =
-  "Practical, project-based courses for working developers. Join the interest list for upcoming courses from The Weekend Projects.";
+  "Project-based courses for working developers: software supply chain security with CycloneDX and Dependency-Track, Spring Boot in Production, and Astro for Technical Content.";
+const directAnswer =
+  "The Weekend Projects creates focused, project-based courses for working developers. Each course is built around one real engineering workflow, from generating and monitoring SBOMs to operating Spring Boot services or publishing technical content with Astro.";
+
+const courseFaqs: FaqItem[] = [
+  {
+    question: "Are the courses available right now?",
+    answer:
+      "The courses listed on this page are in development. Use the interest link on a course to open the contact page and tell me which course you want. No payment is collected on this site.",
+  },
+  {
+    question: "Who are the courses for?",
+    answer:
+      "They are for working developers, tech leads, and platform or security engineers who want a practical workflow they can apply at work. The SBOM and Spring Boot courses target intermediate developers; Astro for Technical Content starts at beginner level.",
+  },
+  {
+    question: "Can a course be delivered as a private team workshop?",
+    answer:
+      "Yes. Any course outline can be adapted into a focused workshop for your team using your stack, constraints, and current challenges. See the Services page or get in touch to discuss scope.",
+  },
+  {
+    question: "What format do the courses use?",
+    answer:
+      "The planned format is self-paced, with working examples and exercises for each module. Modules focus on decisions and failure modes you meet in real projects, not disconnected feature tours.",
+  },
+];
+
+const schema = [
+  webPageSchema({
+    type: "CollectionPage",
+    name: metaTitle,
+    description,
+    path: "/courses",
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Courses", path: "/courses" },
+  ]),
+  courseListSchema(courses, "/courses"),
+  faqSchema(courseFaqs, "/courses"),
+];
 ---
 
-<Base title={title} meta_title={title} description={description}>
+<Base
+  title={title}
+  meta_title={metaTitle}
+  description={description}
+  keywords={[
+    "SBOM course",
+    "Dependency-Track course",
+    "CycloneDX course",
+    "Spring Boot course",
+    "Astro course",
+    "practical software engineering courses",
+  ]}
+  schema={schema}
+>
   <PageHeader title={title} />
 
   <section class="section-sm">
     <div class="container">
       <div class="row justify-center">
         <div class="text-center md:col-10 lg:col-8">
-          <p class="text-lg">
-            Focused, project-based courses for working developers. Each course
-            is built around a real workflow you can apply at work, not a list of
-            disconnected features. Join the interest list and get notified when
-            a course opens.
-          </p>
+          <p class="text-lg">{directAnswer}</p>
         </div>
       </div>
 
       <div class="row mt-14">
         {
-          courses.map((course) => (
+          courses.map((course, index) => (
             <div class="mb-8 md:col-6 lg:col-4">
-              <article class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body">
+              <article
+                id={`course-${index + 1}`}
+                class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body"
+              >
                 <div class="mb-5 flex items-center justify-between gap-4">
                   <span class="rounded-full bg-light px-3 py-1 font-secondary text-sm font-semibold text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark">
                     {course.status}
@@ -65,6 +124,7 @@ const description =
                     href={withBase(course.ctaLink)}
                   >
                     {course.ctaLabel}
+                    <span class="sr-only">: {course.title}</span>
                   </a>
                 </div>
               </article>
@@ -75,7 +135,27 @@ const description =
     </div>
   </section>
 
-  <section class="section-sm pt-0">
+  <section class="section-sm bg-gradient">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="md:col-10 lg:col-8">
+          <h2 class="h3 mb-8 text-center">Course questions</h2>
+          <div class="grid gap-6 md:grid-cols-2">
+            {
+              courseFaqs.map((faq) => (
+                <div class="rounded-2xl bg-body p-7 dark:bg-darkmode-body">
+                  <h3 class="h5 mb-3">{faq.question}</h3>
+                  <p class="mb-0">{faq.answer}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
     <div class="container">
       <div class="rounded-2xl bg-light px-8 py-12 text-center dark:bg-darkmode-light md:px-16">
         <h2 class="h3 mb-4">Need a private course for your team?</h2>
