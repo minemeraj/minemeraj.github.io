@@ -5,7 +5,7 @@ description: "Compare OWASP Dependency-Track and OWASP Dependency-Check: when a 
 date: 2026-12-19T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/tutorial-dependency-track-vs-check.svg"
-categories: ["Software Supply Chain"]
+categories: ["Software Supply Chain Security"]
 author: "Shahriar Robbani"
 tags: ["dependency-track", "dependency-check", "sbom", "security"]
 keywords:

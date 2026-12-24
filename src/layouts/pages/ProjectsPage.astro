@@ -1,0 +1,158 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { projectContent } from "@/data/siteContent";
+import {
+  absoluteUrl,
+  localizeUrl,
+} from "@/lib/utils/url";
+import {
+  breadcrumbSchema,
+  personSchema,
+  webPageSchema,
+  type JsonLd,
+} from "@/lib/schema";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = projectContent[locale];
+const path = locale === "de" ? "/de/projects" : "/projects";
+const homePath = locale === "de" ? "/de" : "/";
+const liveUrl = "https://shahriarspace.github.io/cra-vulnerability-demo/";
+const sourceUrl = "https://github.com/shahriarspace/cra-vulnerability-demo";
+const articlePath = localizeUrl("/blog/cra-vulnerability-readiness-demo", locale);
+const articleSchema: JsonLd = {
+  "@type": "SoftwareSourceCode",
+  "@id": `${absoluteUrl(path)}#cra-vulnerability-demo`,
+  name: t.name,
+  description: t.summary,
+  codeRepository: sourceUrl,
+  url: liveUrl,
+  programmingLanguage: "Java",
+  author: { "@id": personSchema(locale)["@id"] },
+  about: t.components,
+};
+const schema = [
+  webPageSchema({
+    type: "CollectionPage",
+    name: t.metaTitle,
+    description: t.metaDescription,
+    path,
+    locale,
+  }),
+  breadcrumbSchema([
+    { name: locale === "de" ? "Start" : "Home", path: homePath },
+    { name: locale === "de" ? "Projekte" : "Projects", path },
+  ]),
+  articleSchema,
+];
+---
+
+<Base
+  locale={locale}
+  title={t.metaTitle}
+  meta_title={t.metaTitle}
+  description={t.metaDescription}
+  schema={schema}
+>
+  <PageHeader title={t.title} />
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center md:col-10 lg:col-8">
+          <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
+            {t.eyebrow}
+          </p>
+          <p class="text-lg">{t.intro}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm pt-0">
+    <div class="container">
+      <article class="rounded-3xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body lg:p-12">
+        <div class="row items-start justify-between gap-8">
+          <div class="lg:col-7">
+            <h2 class="mb-4 h2">{t.name}</h2>
+            <p class="mb-6 text-lg">{t.summary}</p>
+            <div class="mb-8 flex flex-wrap gap-4">
+              <a
+                class="btn btn-primary"
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.actions.live}
+              </a>
+              <a
+                class="btn btn-outline-primary"
+                href={sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.actions.source}
+              </a>
+              <a
+                class="btn btn-outline-primary"
+                href={articlePath}
+              >
+                {t.actions.article}
+              </a>
+            </div>
+            <h3 class="h4 mb-4">{t.demonstrationTitle}</h3>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl bg-light p-6 dark:bg-darkmode-light">
+                <p class="mb-2 font-secondary text-sm font-semibold text-text-light dark:text-darkmode-text-light">
+                  {t.beforeLabel}
+                </p>
+                <p class="mb-2 text-lg font-semibold text-text-dark dark:text-darkmode-text-dark">
+                  {t.beforeValue}
+                </p>
+                <p class="mb-0 text-sm">{t.beforeNote}</p>
+              </div>
+              <div class="rounded-2xl bg-light p-6 dark:bg-darkmode-light">
+                <p class="mb-2 font-secondary text-sm font-semibold text-text-light dark:text-darkmode-text-light">
+                  {t.afterLabel}
+                </p>
+                <p class="mb-2 text-lg font-semibold text-text-dark dark:text-darkmode-text-dark">
+                  {t.afterValue}
+                </p>
+                <p class="mb-0 text-sm">{t.afterNote}</p>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-4">
+            <div class="rounded-2xl bg-light p-7 dark:bg-darkmode-light">
+              <h3 class="h5 mb-4">{t.componentsTitle}</h3>
+              <ul class="mb-0 flex flex-wrap gap-2">
+                {t.components.map((component) => (
+                  <li class="rounded-full bg-body px-3 py-1 font-secondary text-sm text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark">
+                    {component}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 rounded-2xl border border-border p-6 dark:border-darkmode-border">
+          <p class="mb-0 text-sm">{t.disclaimer}</p>
+        </div>
+      </article>
+
+      <div class="row justify-center">
+        <div class="text-center md:col-10 lg:col-8">
+          <div class="mt-14 rounded-2xl bg-light p-8 dark:bg-darkmode-light">
+            <h2 class="h4 mb-3">{t.moreTitle}</h2>
+            <p class="mb-0">{t.moreText}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -27,9 +27,9 @@ const sortedPosts = sortByDate(posts);
 const totalPages: number = Math.ceil(posts.length / config.settings.pagination);
 const currentPosts = sortedPosts.slice(0, config.settings.pagination);
 
-const title = "Tutorials";
-const metaTitle = "Tutorials: SBOM, Spring Boot & Astro Guides";
-const description = `Hands-on software engineering tutorials from ${config.metadata.meta_author} on SBOMs, CycloneDX, OWASP Dependency-Track, Spring Boot in production, CI/CD, and Astro publishing.`;
+const title = "Articles";
+const metaTitle = "Articles: Software Architecture, Java, AI & Security";
+const description = `Technical articles by ${config.metadata.meta_author} on enterprise software architecture, Java and Spring Boot, AI engineering, software supply chain security, and developer tools.`;
 
 const schema = [
   {
@@ -62,12 +62,13 @@ const schema = [
   description={description}
   image={postIndex.data.image}
   keywords={[
-    "software engineering tutorials",
+    "software architecture articles",
+    "Java and Spring Boot",
+    "AI engineering",
     "SBOM tutorial",
     "CycloneDX Maven",
-    "Dependency-Track tutorial",
-    "Spring Boot production guide",
-    "Astro SEO",
+    "OWASP Dependency-Track",
+    "software supply chain security",
   ]}
   schema={schema}
 >
@@ -77,10 +78,10 @@ const schema = [
       <div class="row justify-center">
         <div class="text-center lg:col-9">
           <p class="mb-6 text-lg">
-            Every tutorial starts with a working example and explains the
+            Every article starts with a working example and explains the
             decisions behind it. The current library covers SBOMs and software
-            supply chain security, Spring Boot in production, and building fast
-            technical sites with Astro.
+            supply chain security, Java and Spring Boot in production, and
+            developer tooling.
           </p>
           <p class="mb-0 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
             Browse by topic

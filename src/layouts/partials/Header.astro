@@ -41,7 +41,7 @@ const languageHref = withBase(switchLocalePath(pathname, targetLocale));
 ---
 
 <header class={`header z-30 ${settings.sticky_header && "sticky top-0"}`}>
-  <nav class="navbar container">
+  <nav class="navbar container lg:flex-nowrap">
     <!-- logo -->
     <div class="order-0">
       <Logo locale={locale} />
@@ -66,7 +66,7 @@ const languageHref = withBase(switchLocalePath(pathname, targetLocale));
     <!-- /navbar toggler -->
     <ul
       id="nav-menu"
-      class="navbar-nav order-3 hidden w-full pb-6 lg:order-1 lg:flex lg:w-auto lg:space-x-2 lg:pb-0 xl:space-x-8"
+      class="navbar-nav order-3 hidden w-full pb-6 lg:order-1 lg:flex lg:w-auto lg:flex-nowrap lg:space-x-1 lg:pb-0 xl:space-x-5"
     >
       {
         main.map((menu) => (
@@ -142,7 +142,7 @@ const languageHref = withBase(switchLocalePath(pathname, targetLocale));
         )
       }
     </ul>
-    <div class="order-1 ml-auto flex items-center md:order-2 lg:ml-0">
+    <div class="order-1 ml-auto flex shrink-0 items-center whitespace-nowrap md:order-2 lg:ml-0">
       {
         settings.search && (
           <button

@@ -5,7 +5,7 @@ description: "Liveness- und Readiness-Probes aktivieren, Actuator-Health sicher 
 date: 2026-12-15T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-actuator-health.svg"
-categories: ["Spring Boot", "Software Supply Chain"]
+categories: ["Java & Spring Boot", "Software Supply Chain Security"]
 author: "Shahriar Robbani"
 tags: ["spring-boot", "spring-boot-actuator", "health-checks", "production"]
 keywords:

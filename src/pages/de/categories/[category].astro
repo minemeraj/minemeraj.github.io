@@ -14,23 +14,23 @@ const categoryGuides: Record<
   string,
   { title: string; metaTitle: string; description: string }
 > = {
-  "software-supply-chain": {
+  "software-supply-chain-security": {
     title: "Software-Lieferkettensicherheit",
-    metaTitle: "Tutorials zur Software-Lieferkettensicherheit",
+    metaTitle: "Artikel zur Software-Lieferkettensicherheit",
     description:
-      "Praxisnahe Tutorials zu SBOMs, CycloneDX, OWASP Dependency-Track, Schwachstellenreaktion und praktischen Workflows für Software-Lieferkettensicherheit.",
+      "Praxisnahe Artikel zu SBOMs, CycloneDX, OWASP Dependency-Track, Schwachstellenreaktion, CRA-Vorbereitung und praktischen Workflows für Software-Lieferkettensicherheit.",
   },
-  "spring-boot": {
-    title: "Spring Boot in Produktion",
-    metaTitle: "Spring Boot Produktion Tutorials",
+  "java-spring-boot": {
+    title: "Java & Spring Boot",
+    metaTitle: "Java- und Spring-Boot-Artikel",
     description:
-      "Praxisnahe Spring-Boot-Leitfäden zu Actuator-Healthchecks, externer Konfiguration, kontrolliertem Herunterfahren, CI/CD mit GitHub Actions und SBOM-Publishing.",
+      "Praxisnahe Java- und Spring-Boot-Leitfäden zu Actuator-Healthchecks, externer Konfiguration, kontrolliertem Herunterfahren, CI/CD mit GitHub Actions und SBOM-Publishing.",
   },
-  astro: {
-    title: "Astro",
-    metaTitle: "Astro-Tutorials für technisches Publishing",
+  "developer-tools": {
+    title: "Entwickler-Tools",
+    metaTitle: "Artikel zu Entwickler-Tools für technisches Publishing",
     description:
-      "Astro-Tutorials für schnelle technische Blogs mit Markdown Content Collections, SEO-Metadaten, RSS, llms.txt, Agent-Skills-Discovery und Cloudflare Workers.",
+      "Artikel zu Entwickler-Tooling und Astro für schnelle technische Websites mit Markdown Content Collections, SEO-Metadaten, RSS, llms.txt, Agent-Skills-Discovery und Cloudflare Workers.",
   },
 };
 
@@ -47,7 +47,7 @@ const guide = categoryGuides[category ?? ""];
 const title = guide?.title ?? categoryLabel("de", category ?? "");
 const description =
   guide?.description ??
-  `Tutorials aus der Kategorie ${categoryLabel("de", category ?? "")} auf ${config.site.title}.`;
+  `Artikel aus der Kategorie ${categoryLabel("de", category ?? "")} auf ${config.site.title}.`;
 const path = `/de/categories/${category}`;
 const schema = [
   webPageSchema({

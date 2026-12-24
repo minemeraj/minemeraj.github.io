@@ -36,9 +36,8 @@ const avatar =
   locale === "de"
     ? config.metadata.author_avatar_de
     : config.metadata.author_avatar;
-const authorHref = localizeUrl(`/authors/${config.metadata.author_slug}`, locale);
 const aboutHref = localizeUrl("/about", locale);
-const servicesHref = localizeUrl("/services", locale);
+const consultingHref = localizeUrl("/consulting", locale);
 ---
 
 <section class="section pt-7">
@@ -61,7 +60,7 @@ const servicesHref = localizeUrl("/services", locale);
         <h1 set:html={markdownify(title)} class="h2 mb-4" />
         <ul class="mb-4">
           <li class="mr-4 inline-block">
-            <a href={localizeUrl(`/authors/${slugify(author)}`, locale)} rel="author">
+            <a href={aboutHref} rel="author">
               <FaRegUserCircle className={"mr-2 -mt-1 inline-block"} />
               {humanize(author)}
             </a>
@@ -136,7 +135,7 @@ const servicesHref = localizeUrl("/services", locale);
                 {t.post.writtenBy}
               </p>
               <h2 class="h5 mb-3">
-                <a href={authorHref}>{config.metadata.meta_author}</a>
+                <a href={aboutHref}>{config.metadata.meta_author}</a>
               </h2>
               <p class="mb-3">
                 {t.site.authorBio} {t.site.authorBioSentence}
@@ -144,7 +143,7 @@ const servicesHref = localizeUrl("/services", locale);
               <p class="mb-0">
                 <a href={aboutHref}>{t.post.aboutMe}</a>
                 <span aria-hidden="true"> · </span>
-                <a href={servicesHref}>{t.post.workWithMe}</a>
+                <a href={consultingHref}>{t.post.workWithMe}</a>
               </p>
             </div>
           </div>

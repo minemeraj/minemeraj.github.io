@@ -4,7 +4,7 @@ meta_title: "Warum ich diese Website mit Astro gebaut habe"
 description: "Eine inhaltsorientierte Website für Tutorials und Kurse sollte schnell, einfach zu veröffentlichen und unkompliziert zu pflegen sein. Deshalb habe ich mit Astro begonnen."
 date: 2026-12-04T09:00:00Z
 image: "/images/de/tutorial-astro.svg"
-categories: ["Astro"]
+categories: ["Developer Tools"]
 author: "Shahriar Robbani"
 tags: ["astro", "markdown"]
 draft: false
@@ -31,7 +31,7 @@ Für eine Tutorial-Website ist das wichtig. Leser kommen oft über ein Suchergeb
 Die Website nutzt den kostenlosen, MIT-lizenzierten Starter Astroplate für Blog, Tags, Suche und Dark Mode. Darauf habe ich zwei kleine datengetriebene Seiten ergänzt:
 
 - `/courses` für Kursangebote und Links für Interessenbekundungen
-- `/services` für Beratung, Workshops und technische Redaktionsarbeit
+- `/de/consulting` für Beratung, Workshops und technische Redaktionsarbeit
 
 Beide sind einfache Astro-Seiten, die auf kleinen TypeScript-Datendateien basieren. Keine Datenbank, kein CMS, keine beweglichen Teile, die betreut werden müssen.
 

@@ -3,7 +3,6 @@ import TwSizeIndicator from "@/components/TwSizeIndicator.astro";
 import config from "@/config/config.json";
 import { localeMeta, ui, type Locale } from "@/i18n/ui";
 import {
-  organizationSchema,
   personSchema,
   webSiteSchema,
   type JsonLd,
@@ -84,22 +83,24 @@ const socialImage = toAbsoluteUrl(
 const defaultKeywords =
   locale === "de"
     ? [
-        "Softwareentwicklung Tutorials",
-        "SBOM",
-        "CycloneDX",
-        "OWASP Dependency-Track",
-        "Spring Boot",
-        "Astro",
         config.metadata.meta_author,
+        "Softwarearchitektur",
+        "Java",
+        "Spring Boot",
+        "KI-Entwicklung",
+        "Software-Lieferkettensicherheit",
+        "SBOM",
+        "CRA",
       ]
     : [
-        "software engineering tutorials",
-        "SBOM",
-        "CycloneDX",
-        "OWASP Dependency-Track",
-        "Spring Boot",
-        "Astro",
         config.metadata.meta_author,
+        "software architecture",
+        "Java",
+        "Spring Boot",
+        "AI engineering",
+        "software supply chain security",
+        "SBOM",
+        "CRA",
       ];
 const pageKeywords = (keywords?.length ? keywords : defaultKeywords).join(", ");
 const robotsContent = noindex
@@ -120,7 +121,6 @@ const agentInstructions =
 const graph: JsonLd[] = [
   webSiteSchema(locale),
   personSchema(locale),
-  organizationSchema(locale),
   ...schema.filter((item): item is JsonLd => Boolean(item)),
 ];
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(

@@ -1,58 +1,21 @@
 {
   "main": [
-    {
-      "name": "Home",
-      "url": "/"
-    },
-    {
-      "name": "Tutorials",
-      "url": "/blog"
-    },
-    {
-      "name": "Courses",
-      "url": "/courses"
-    },
-    {
-      "name": "Services",
-      "url": "/services"
-    },
-    {
-      "name": "About",
-      "url": "/about"
-    },
-    {
-      "name": "Contact",
-      "url": "/contact"
-    }
+    { "name": "Home", "url": "/" },
+    { "name": "About", "url": "/about" },
+    { "name": "Expertise", "url": "/expertise" },
+    { "name": "Projects", "url": "/projects" },
+    { "name": "Articles", "url": "/blog" },
+    { "name": "Consulting", "url": "/consulting" },
+    { "name": "Contact", "url": "/contact" }
   ],
   "footer": [
-    {
-      "name": "Tutorials",
-      "url": "/blog"
-    },
-    {
-      "name": "Topics",
-      "url": "/topics"
-    },
-    {
-      "name": "Courses",
-      "url": "/courses"
-    },
-    {
-      "name": "Services",
-      "url": "/services"
-    },
-    {
-      "name": "About",
-      "url": "/about"
-    },
-    {
-      "name": "Contact",
-      "url": "/contact"
-    },
-    {
-      "name": "Privacy Policy",
-      "url": "/privacy-policy"
-    }
+    { "name": "About", "url": "/about" },
+    { "name": "Expertise", "url": "/expertise" },
+    { "name": "Projects", "url": "/projects" },
+    { "name": "Articles", "url": "/blog" },
+    { "name": "Courses", "url": "/courses" },
+    { "name": "Consulting", "url": "/consulting" },
+    { "name": "Contact", "url": "/contact" },
+    { "name": "Privacy Policy", "url": "/privacy-policy" }
   ]
 }

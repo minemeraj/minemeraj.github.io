@@ -644,7 +644,7 @@ async function generateLlmsFiles() {
   const siteName = config.site.title;
   const siteDescription = config.metadata?.meta_description || "";
   const uiDeDescription =
-    "Praxisnahe Tutorials zu SBOMs, CycloneDX, Dependency-Track, Spring Boot und Astro sowie Kurse und Beratung von Shahriar Robbani.";
+    "Persönliche Website von Shahriar Robbani: praktische Arbeiten und Artikel zu Enterprise-Softwarearchitektur, Java und Spring Boot, KI-Entwicklung und Software-Lieferkettensicherheit.";
   const publicSiteUrl = siteUrl;
 
   // ── Step 1: Discover pre-rendered HTML files ────────────────────────────

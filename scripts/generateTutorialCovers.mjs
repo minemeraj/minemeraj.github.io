@@ -74,6 +74,13 @@ const covers = [
     subtitle: "structured data, llms.txt, and agents",
     colors: ["#0c1a2b", "#0e7490", "#22d3ee"],
   },
+  {
+    slug: "tutorial-cra-readiness",
+    kicker: "SOFTWARE SUPPLY CHAIN SECURITY",
+    lines: ["CRA Readiness Demo"],
+    subtitle: "SBOM, OSV-Scanner and remediation evidence",
+    colors: ["#0f172a", "#155e75", "#0e7490"],
+  },
 ];
 
 function escapeXml(value) {

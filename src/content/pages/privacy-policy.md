@@ -1,11 +1,11 @@
 ---
 title: "Privacy Policy"
 meta_title: "Privacy Policy"
-description: "How The Weekend Projects handles information submitted through this website."
+description: "How Shahriar Robbani handles information submitted through this website."
 draft: false
 ---
 
-The Weekend Projects ("I", "me") operates this website. This page explains what information the site collects and how it is used.
+Shahriar Robbani ("I", "me") operates this website. This page explains what information the site collects and how it is used.
 
 ## Information you provide
 
@@ -21,7 +21,7 @@ If analytics or tag management tools are enabled in the future, this policy will
 
 ## Service providers
 
-The site is hosted by a third-party hosting provider, and contact form submissions are delivered through a third-party form provider. Those providers may process technical data such as your IP address and browser information as needed to run their services.
+The site is hosted on Cloudflare, and contact form submissions are processed by a Cloudflare Worker and delivered through the configured email provider. Those providers may process technical data such as your IP address and browser information as needed to run their services.
 
 ## Retention
 

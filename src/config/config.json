@@ -1,6 +1,6 @@
 {
   "site": {
-    "title": "The Weekend Projects",
+    "title": "Shahriar Robbani",
     "base_url": "https://shahriarrabbani.de",
     "language": "en",
     "locale": "en_US",
@@ -12,7 +12,7 @@
     "logo_darkmode": "",
     "logo_width": "150",
     "logo_height": "30",
-    "logo_text": "The Weekend Projects"
+    "logo_text": "Shahriar Robbani"
   },
 
   "settings": {
@@ -32,15 +32,15 @@
   },
 
   "params": {
-    "contact_form_action": "https://formspree.io/f/YOUR_FORM_ID",
-    "contact_form_subject": "New enquiry from The Weekend Projects",
-    "copyright": "c 2026 The Weekend Projects. All rights reserved."
+    "contact_form_action": "/api/contact",
+    "contact_form_subject": "New enquiry via shahriarrabbani.de",
+    "copyright": "© 2026 Shahriar Robbani. All rights reserved."
   },
 
   "navigation_button": {
     "enable": true,
-    "label": "Work with me",
-    "link": "/services"
+    "label": "Discuss a project",
+    "link": "/consulting"
   },
 
   "google_tag_manager": {
@@ -59,11 +59,11 @@
     "author_slug": "shahriar-robbani",
     "author_avatar": "/images/avatar-shahriar.svg",
     "author_avatar_de": "/images/de/avatar-shahriar.svg",
-    "author_job_title": "Software Engineer and Technical Writer",
-    "author_bio": "Software engineer and technical writer covering SBOMs, software supply chain security, Spring Boot, CI/CD, and Astro.",
+    "author_job_title": "Independent Software Engineering & Technology Consultant",
+    "author_bio": "Independent software engineering and technology consultant focused on enterprise software architecture, Java and Spring Boot, AI engineering, and software supply chain security.",
     "meta_image": "/images/og-image.png",
     "meta_image_de": "/images/de/og-image.png",
-    "meta_description": "Hands-on tutorials on SBOMs, CycloneDX, Dependency-Track, Spring Boot, and Astro, plus courses and consulting from Shahriar Robbani."
+    "meta_description": "Shahriar Robbani writes and builds practical work on enterprise software architecture, Java and Spring Boot, AI engineering, and software supply chain security."
   },
 
   "seo": {

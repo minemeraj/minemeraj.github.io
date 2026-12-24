@@ -4,7 +4,7 @@ meta_title: "Was ist eine SBOM?"
 description: "Eine verständliche Einführung in Software-Stücklisten: was sie enthalten, wie Teams sie nutzen und was sie nicht beweisen."
 date: 2026-12-10T09:00:00Z
 image: "/images/de/tutorial-sbom-basics.svg"
-categories: ["Software Supply Chain"]
+categories: ["Software Supply Chain Security"]
 author: "Shahriar Robbani"
 tags: ["sbom", "security"]
 draft: false

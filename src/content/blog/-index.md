@@ -1,7 +1,7 @@
 ---
-title: "Tutorials"
-meta_title: "Tutorials"
-description: "Hands-on software engineering tutorials from Shahriar Robbani at The Weekend Projects."
+title: "Articles"
+meta_title: "Articles"
+description: "Technical articles by Shahriar Robbani on software architecture, Java and Spring Boot, AI engineering, and software supply chain security."
 image: ""
 draft: false
 ---

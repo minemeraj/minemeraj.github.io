@@ -1,0 +1,198 @@
+---
+import config from "@/config/config.json";
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { contactPageContent } from "@/data/siteContent";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { localizeUrl } from "@/lib/utils/url";
+import { ui, type Locale } from "@/i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = contactPageContent[locale];
+const uiStrings = ui[locale];
+const path = locale === "de" ? "/de/contact" : "/contact";
+const homePath = locale === "de" ? "/de" : "/";
+const formAction = localizeUrl(config.params.contact_form_action, locale);
+const schema = [
+  webPageSchema({
+    type: "ContactPage",
+    name: t.metaTitle,
+    description: t.metaDescription,
+    path,
+    locale,
+  }),
+  breadcrumbSchema([
+    { name: locale === "de" ? "Start" : "Home", path: homePath },
+    { name: locale === "de" ? "Kontakt" : "Contact", path },
+  ]),
+];
+---
+
+<Base
+  locale={locale}
+  title={t.title}
+  meta_title={t.metaTitle}
+  description={t.metaDescription}
+  schema={schema}
+>
+  <PageHeader title={t.title} />
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="row">
+        <div class="mx-auto md:col-10 lg:col-7">
+          <p class="mb-3 text-center font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
+            {t.eyebrow}
+          </p>
+          <p class="mb-8 text-center text-lg">{t.intro}</p>
+          <form
+            action={formAction}
+            method="POST"
+            data-contact-form
+            data-status="contact-status"
+            data-sending={t.labels.sending}
+            data-success={t.labels.success}
+            data-error={t.labels.error}
+          >
+            <input
+              type="hidden"
+              name="_subject"
+              value={uiStrings.site.contactSubject}
+            />
+            <input type="hidden" name="locale" value={locale} />
+            <div
+              class="absolute -left-[9999px]"
+              aria-hidden="true"
+            >
+              <label for="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+            <div class="mb-6">
+              <label for="name" class="form-label">
+                {t.labels.name} <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="name"
+                name="name"
+                class="form-input"
+                placeholder={t.placeholders.name}
+                type="text"
+                autocomplete="name"
+                maxlength="120"
+                required
+              />
+            </div>
+            <div class="mb-6">
+              <label for="email" class="form-label">
+                {t.labels.email} <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder={t.placeholders.email}
+                type="email"
+                autocomplete="email"
+                maxlength="200"
+                required
+              />
+            </div>
+            <div class="mb-6">
+              <label for="topic" class="form-label">
+                {t.labels.topic} <span class="text-red-500">*</span>
+              </label>
+              <select id="topic" name="topic" class="form-input" required>
+                <option value="consulting">{t.topics.consulting}</option>
+                <option value="collaboration">{t.topics.collaboration}</option>
+                <option value="speaking">{t.topics.speaking}</option>
+                <option value="questions">{t.topics.questions}</option>
+              </select>
+            </div>
+            <div class="mb-6">
+              <label for="message" class="form-label">
+                {t.labels.message} <span class="text-red-500">*</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                class="form-input"
+                placeholder={t.placeholders.message}
+                required
+                rows="8"
+                maxlength="5000"></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              data-label={t.labels.send}
+            >
+              <span data-button-label>{t.labels.send}</span>
+            </button>
+            <p
+              id="contact-status"
+              class="mt-6 min-h-6 font-medium"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <p class="mt-6 text-sm">{t.privacyNote}</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      document.querySelectorAll("[data-contact-form]").forEach((form) => {
+        if (!(form instanceof HTMLFormElement)) return;
+        const status = document.getElementById(form.dataset.status || "");
+        const button = form.querySelector('button[type="submit"]');
+        const buttonLabel = form.querySelector("[data-button-label]");
+        if (!status || !(button instanceof HTMLButtonElement) || !buttonLabel) return;
+
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          const originalLabel = button.dataset.label || buttonLabel.textContent || "";
+          button.disabled = true;
+          buttonLabel.textContent = form.dataset.sending || originalLabel;
+          status.textContent = "";
+          status.dataset.state = "";
+
+          try {
+            const response = await fetch(form.action, {
+              method: "POST",
+              body: new FormData(form),
+              headers: { Accept: "application/json" },
+            });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || !result.ok) throw new Error(result.error || "send-failed");
+            status.textContent = form.dataset.success || "";
+            status.dataset.state = "success";
+            form.reset();
+          } catch (error) {
+            status.textContent = form.dataset.error || "";
+            status.dataset.state = "error";
+          } finally {
+            button.disabled = false;
+            buttonLabel.textContent = originalLabel;
+          }
+        });
+      });
+    })();
+  </script>
+</Base>

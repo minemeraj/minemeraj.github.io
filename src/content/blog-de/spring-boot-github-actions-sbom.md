@@ -5,7 +5,7 @@ description: "Ein vollständiger GitHub-Actions-Workflow, der ein Spring-Boot-Ma
 date: 2026-12-21T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-github-actions-sbom.svg"
-categories: ["Spring Boot", "Software Supply Chain"]
+categories: ["Java & Spring Boot", "Software Supply Chain Security"]
 author: "Shahriar Robbani"
 tags: ["spring-boot", "github-actions", "sbom", "ci-cd", "cyclonedx"]
 keywords:

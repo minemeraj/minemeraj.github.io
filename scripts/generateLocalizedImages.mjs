@@ -7,93 +7,6 @@ const __dirname = path.dirname(__filename);
 const imagesDir = path.join(__dirname, "..", "public", "images");
 
 const translationsByFile = {
-  "banner.svg": {
-    aria: {
-      "The Weekend Projects - practical software engineering, explained clearly":
-        "The Weekend Projects - praktische Softwareentwicklung, verständlich erklärt",
-    },
-    text: {
-      "Practical software": "Praktische",
-      "engineering,": "Softwareentwicklung,",
-      "explained clearly.": "klar erklärt.",
-      "Hands-on tutorials, focused courses, and practical help for teams.":
-        "Praxisnahe Tutorials, Kurse und Hilfe für Teams.",
-      Courses: "Kurse",
-      Consulting: "Beratung",
-      "build passed": "Build bestanden",
-      "working code + clear explanation":
-        "laufender Code + klare Erklärung",
-      "NEW TUTORIAL": "NEUES TUTORIAL",
-      "SBOM → response": "SBOM → Reaktion",
-    },
-  },
-  "call-to-action.svg": {
-    aria: { "Let's talk about your project": "Sprechen wir über Ihr Projekt" },
-    text: {
-      "LET'S TALK": "SPRECHEN WIR",
-      "Have a problem": "Ein Problem,",
-      "worth solving?": "das sich lohnt?",
-      "Tell me what you are building and where it hurts.":
-        "Erzählen Sie, was Sie bauen und wo es drückt.",
-      "Tutorials · Courses · Workshops · Consulting":
-        "Tutorials · Kurse · Workshops · Beratung",
-    },
-  },
-  "service-1.svg": {
-    aria: { "Tutorials - learn by building": "Tutorials - durch Bauen lernen" },
-    text: {
-      "Learn by": "Lernen durch",
-      "building.": "Bauen.",
-      "Working code. Real constraints. Clear decisions.":
-        "Laufender Code. Echte Grenzen. Klare Entscheidungen.",
-      "✓ build passed": "✓ Build bestanden",
-      "✓ SBOM generated": "✓ SBOM erzeugt",
-      "✓ tests green": "✓ Tests grün",
-      "Read the full walkthrough → theweekendprojects":
-        "Komplette Anleitung → theweekendprojects",
-    },
-  },
-  "service-2.svg": {
-    aria: {
-      "Courses - one practical skill at a time":
-        "Kurse - eine praktische Fähigkeit nach der anderen",
-    },
-    text: {
-      COURSES: "KURSE",
-      "One skill": "Eine Fähigkeit",
-      "at a time.": "nach der anderen.",
-      "Project-based modules. Exercises that stick.":
-        "Projektbasierte Module. Übungen, die bleiben.",
-      "Module 01 · Build the foundation": "Modul 01 · Grundlagen bauen",
-      "Lessons, source code, and a working example":
-        "Lektionen, Quellcode und ein lauffähiges Beispiel",
-      "Module 02 · Apply it at work": "Modul 02 · Im Job anwenden",
-      "Trade-offs, failure modes, and review checklist":
-        "Abwägungen, Fehlerbilder und Review-Checkliste",
-      "Module 03 · Make it repeatable": "Modul 03 · Wiederholbar machen",
-      "Automate, document, and hand over":
-        "Automatisieren, dokumentieren und übergeben",
-    },
-  },
-  "service-3.svg": {
-    aria: { "Services - expert help that ships": "Leistungen - Hilfe, die liefert" },
-    text: {
-      SERVICES: "LEISTUNGEN",
-      "Help that": "Hilfe, die",
-      "ships.": "liefert.",
-      "Tutorials, workshops, and hands-on consulting.":
-        "Tutorials, Workshops und pragmatische Beratung.",
-      "Technical tutorials & content": "Technische Tutorials & Inhalte",
-      "Explain complex systems clearly":
-        "Komplexe Systeme verständlich erklären",
-      "Workshops & team training": "Workshops & Teamtraining",
-      "Learn together, leave with working code":
-        "Gemeinsam lernen, mit lauffähigem Code gehen",
-      "Consulting & implementation": "Beratung & Umsetzung",
-      "From stuck to shipped, with evidence":
-        "Vom Stillstand zum Release, mit Belegen",
-    },
-  },
   "tutorial-actuator-health.svg": {
     aria: { "Health Checks": "Healthchecks" },
     text: {
@@ -210,6 +123,17 @@ const translationsByFile = {
       "Production Readiness": "Produktionsreife",
       "A practical pre-launch checklist":
         "Eine praktische Checkliste vor dem Go-live",
+    },
+  },
+  "tutorial-cra-readiness.svg": {
+    aria: {
+      "CRA Readiness Demo": "CRA-Readiness-Demo",
+    },
+    text: {
+      "SOFTWARE SUPPLY CHAIN SECURITY": "SOFTWARE-LIEFERKETTE-SICHERHEIT",
+      "CRA Readiness Demo": "CRA-Readiness-Demo",
+      "SBOM, OSV-Scanner and remediation evidence":
+        "SBOM, OSV-Scanner und Behebungsevidenz",
     },
   },
 };

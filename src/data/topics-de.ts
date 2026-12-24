@@ -1,4 +1,3 @@
-import config from "@/config/config.json";
 import type { Topic } from "./topics";
 
 export const topicsDe: Topic[] = [
@@ -14,7 +13,7 @@ export const topicsDe: Topic[] = [
       "Dieser Themenschwerpunkt sammelt praxisnahe Tutorials zu SBOMs und Software-Lieferkettensicherheit. Beginne mit der verständlichen Einführung, wenn du die Grundlagen brauchst, und folge danach den Spring-Boot- und Maven-Tutorials, um einen funktionierenden Workflow aufzubauen.",
       "Die Tutorials trennen Erkennung und Bewertung: Ein Scanner-Treffer ist ein Hinweis, kein Beweis, dass ein Produkt ausnutzbar ist. Jede Untersuchung braucht einen Verantwortlichen, Belege und eine dokumentierte Entscheidung.",
     ],
-    categories: ["Software Supply Chain"],
+    categories: ["Software Supply Chain Security"],
     tags: ["sbom", "cyclonedx", "dependency-track"],
     keywords: [
       "was ist ein sbom",
@@ -28,7 +27,7 @@ export const topicsDe: Topic[] = [
     ],
     relatedCourse:
       "Software-Lieferkettensicherheit mit CycloneDX und Dependency-Track",
-    relatedService: "Beratung & Umsetzung",
+    relatedService: "Beratung",
     faqs: [
       {
         question: "Was ist ein SBOM einfach erklärt?",
@@ -64,7 +63,7 @@ export const topicsDe: Topic[] = [
       "Diese Tutorials konzentrieren sich auf die operativen Details, die eine Demo von einem Service unterscheiden, den du mit Vertrauen betreiben kannst. Jeder Leitfaden beginnt mit einem kleinen Spring-Boot-Projekt und erklärt, was du prüfen solltest, bevor Produktionsverkehr ankommt.",
       "Die Beispiele vermeiden pauschale Patentlösungen. Nutze die Checkliste und den Workflow als Ausgangspunkt und passe Timeouts, Probes und Pipeline-Stufen an deine Laufzeitumgebung und dein Risiko an.",
     ],
-    categories: ["Spring Boot"],
+    categories: ["Java & Spring Boot"],
     tags: ["spring-boot", "spring-boot-actuator", "github-actions"],
     keywords: [
       "spring boot produktionsreife checkliste",
@@ -75,7 +74,7 @@ export const topicsDe: Topic[] = [
       "spring boot sbom",
     ],
     relatedCourse: "Spring Boot in Produktion",
-    relatedService: "Workshops & Teamtraining",
+    relatedService: "Beratung",
     faqs: [
       {
         question: "Welche Spring Boot Actuator Endpunkte sind in der Produktion nützlich?",
@@ -104,9 +103,9 @@ export const topicsDe: Topic[] = [
       "Astro eignet sich gut für technische Blogs, weil Inhalte in Markdown oder MDX bleiben, Seiten standardmäßig als HTML und CSS ausgeliefert werden und SEO- oder Agent-Discovery-Dateien zur Build-Zeit aus denselben Inhalten erzeugt werden können.",
     intro: [
       "Diese Leitfäden behandeln Publishing-Workflows mit Astro: warum eine content-first Website schnell ist, wie du Markdown-Tutorials strukturierst und wie du moderne Discovery-Dateien für Suchmaschinen und KI-Agenten ergänzt.",
-      `Die Beispiele stammen aus dieser Website. Der beschriebene Code und die erzeugten Dateien werden verwendet, um ${config.site.title} zu veröffentlichen.`,
+      "Die Beispiele stammen aus dieser Website. Der beschriebene Code und die erzeugten Dateien werden verwendet, um sie zu veröffentlichen.",
     ],
-    categories: ["Astro"],
+    categories: ["Developer Tools"],
     tags: ["astro", "seo", "aeo"],
     keywords: [
       "astro seo leitfaden",
@@ -118,7 +117,7 @@ export const topicsDe: Topic[] = [
       "markdown negotiation",
     ],
     relatedCourse: "Astro für technische Inhalte",
-    relatedService: "Technische Tutorials & Entwicklerinhalte",
+    relatedService: "Beratung",
     faqs: [
       {
         question: "Ist Astro gut für SEO?",

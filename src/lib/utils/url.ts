@@ -92,6 +92,9 @@ export const switchLocalePath = (
 ): string => {
   const withoutBase = stripBase(pathname);
   const neutralPath = stripLocale(withoutBase);
+  if (neutralPath === "/404") {
+    return targetLocale === "de" ? "/de" : "/";
+  }
   return localePath(neutralPath, targetLocale);
 };
 

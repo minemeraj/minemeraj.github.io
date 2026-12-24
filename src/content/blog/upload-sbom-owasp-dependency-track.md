@@ -5,7 +5,7 @@ description: "Create a project and upload a CycloneDX SBOM to OWASP Dependency-T
 date: 2026-12-14T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/tutorial-dependency-track.svg"
-categories: ["Software Supply Chain"]
+categories: ["Software Supply Chain Security"]
 author: "Shahriar Robbani"
 tags: ["sbom", "dependency-track", "cyclonedx", "api"]
 keywords:

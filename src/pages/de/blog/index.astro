@@ -27,9 +27,9 @@ const sortedPosts = sortByDate(posts);
 const totalPages: number = Math.ceil(posts.length / config.settings.pagination);
 const currentPosts = sortedPosts.slice(0, config.settings.pagination);
 
-const title = "Tutorials";
-const metaTitle = "Tutorials: SBOM-, Spring-Boot- & Astro-Leitfäden";
-const description = `Praxisnahe Softwareentwicklung-Tutorials von ${config.metadata.meta_author} zu SBOMs, CycloneDX, OWASP Dependency-Track, Spring Boot in der Produktion, CI/CD und Astro-Publishing.`;
+const title = "Artikel";
+const metaTitle = "Artikel: Softwarearchitektur, Java, KI & Sicherheit";
+const description = `Technische Artikel von ${config.metadata.meta_author} zu Enterprise-Softwarearchitektur, Java und Spring Boot, KI-Entwicklung, Software-Lieferkettensicherheit und Entwickler-Tools.`;
 
 const schema = [
   {
@@ -64,12 +64,13 @@ const schema = [
   description={description}
   image={postIndex.data.image}
   keywords={[
-    "Softwareentwicklung Tutorials",
+    "Softwarearchitektur Artikel",
+    "Java und Spring Boot",
+    "KI-Entwicklung",
     "SBOM Tutorial",
     "CycloneDX Maven",
-    "Dependency-Track Tutorial",
-    "Spring Boot Produktion Leitfaden",
-    "Astro SEO",
+    "OWASP Dependency-Track",
+    "Software-Lieferkettensicherheit",
   ]}
   schema={schema}
 >
@@ -79,10 +80,10 @@ const schema = [
       <div class="row justify-center">
         <div class="text-center lg:col-9">
           <p class="mb-6 text-lg">
-            Jedes Tutorial beginnt mit einem lauffähigen Beispiel und erklärt die
+            Jeder Artikel beginnt mit einem lauffähigen Beispiel und erklärt die
             Entscheidungen dahinter. Die aktuelle Sammlung deckt SBOMs und
-            Software-Lieferkettensicherheit, Spring Boot in der Produktion und
-            schnelle technische Websites mit Astro ab.
+            Software-Lieferkettensicherheit, Java und Spring Boot in der
+            Produktion sowie Entwickler-Tooling ab.
           </p>
           <p class="mb-0 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
             Nach Thema stöbern

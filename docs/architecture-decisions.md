@@ -1,0 +1,65 @@
+# Architecture and Design Decisions
+
+Date: 2026-12-24
+
+## Brand and Identity
+
+- Primary brand is **Shahriar Robbani** everywhere: site title, metadata, header/footer, schema, RSS, `llms.txt`, OG cards, SVG cover footers, and author box.
+- `The Weekend Projects` and `theweekendprojects.com` are separate and are not promoted or linked from this site.
+- GitHub public profile defaults to `shahriarspace` because the public CRA demo repository and reports live there.
+- No company, team size, office, client, testimonial, certification, years-of-experience, or employer claim is made.
+
+## Information Architecture
+
+- Primary navigation: Home, About, Expertise, Projects, Articles, Consulting, Contact.
+- `/blog` remains the article route and existing article slugs remain unchanged. Navigation labels it "Articles".
+- `/services` and `/authors/*` were retired. Internal links were rewritten to `/consulting` or `/about`; no redirect aliases were added, per product decision.
+- `/courses` remains as a secondary personal Courses page linked from the footer and related topic pages.
+- `/topics/*` remain as article topic hubs linking from Expertise and articles.
+- No URL aliases or meta-refresh redirect pages were added.
+
+## Bilingual Architecture
+
+- Default English at `/`; German at `/de`.
+- New pages are shared Astro components in `src/layouts/pages/` taking a `locale` prop; copy comes from `src/data/siteContent.ts`.
+- Existing article and content collections use sibling `*-de` collections; German routes live under `src/pages/de/`.
+- Language switch maps matching paths between EN and DE; `/404` maps to each locale home.
+- Taxonomy identifiers remain consistent across languages; visible labels are translated in `src/i18n/ui.ts`.
+
+## Content and Claims
+
+- CRA project facts are limited to verified public evidence from `shahriarspace/cra-vulnerability-demo`: Java 27, Spring Boot, CycloneDX, OSV-Scanner, Java CVE Reporter, GitHub Actions, Log4j 2.14.1 → 9 findings, Log4j 2.26.1 → 0 findings.
+- Project results are labelled historical, point-in-time demonstration results. The vulnerable dependency is isolated for education.
+- Consulting page presents a proposed assessment, not a priced product or proven client outcome. It states availability limits and no emergency response.
+- CRA content is technical readiness support only; no legal advice or compliance certification.
+- AI Engineering is framed as current exploration until public AI artifacts exist. No empty AI category was created.
+
+## Images and Social Cards
+
+- Visible images are SVG: tutorial covers, avatar, and localized German variants.
+- `ImageMod` renders `.svg` with a plain `<img>` and keeps Astro optimization for rasters.
+- Social cards remain PNG with editable SVG sources because many social crawlers do not render SVG. Branding and text are localized in `scripts/generateOgImages.mjs`.
+- Unused gradient-heavy hero/service illustrations were removed.
+
+## Worker and Contact
+
+- The Worker retains Markdown negotiation, `Link` headers, search, and corrected discovery content types.
+- `POST /api/contact` and `POST /de/api/contact` validate fields, enforce origin for browser requests, use a honeypot, and require configured delivery.
+- Delivery supports a Cloudflare `send_email` binding (`CONTACT_EMAIL`) or Resend (`RESEND_API_KEY`), plus `CONTACT_FROM`, `CONTACT_TO`, and optional `CONTACT_SUBJECT`.
+- If delivery is not configured, the Worker returns `503` and the form shows an error. No fake success path exists.
+
+## SEO and Discovery
+
+- Person-first JSON-LD graph: `WebSite`, `Person`, plus page-specific `WebPage`, `ProfilePage`, `CollectionPage`, `BlogPosting`, `SoftwareSourceCode`, `Service`, `FAQPage`, and `BreadcrumbList`.
+- Organization schema for The Weekend Projects was removed.
+- Per-build `SITE_URL` drives canonical URLs, sitemap, RSS, `llms.txt`, Open Graph, and agent discovery.
+- EN/DE `hreflang`, localized metadata, localized OG image, per-language LLM files, per-page Markdown, and combined localized search index are generated.
+
+## Verification Record
+
+- `pnpm check`: 0 errors, 0 warnings, 0 hints.
+- Production build with `SITE_URL=https://shahriarrabbani.de`: passed; 113 HTML pages, 56 Markdown alternates, 58 sitemap URLs (29 EN/29 DE), 56 search entries (28 DE).
+- Generated-output audit: no `The Weekend Projects`/`theweekendprojects`/Formspree/`YOUR_FORM_ID` strings; no dead internal links; all image references exist.
+- Worker local tests: German Markdown negotiation, search, contact 200 EN/DE with mock provider, invalid email 400, wrong origin 403, GET 405, honeypot suppressed delivery.
+- Lighthouse latest: home desktop 100 all categories; consulting desktop 100 all categories; CRA article mobile 97 performance, 100 accessibility/best practices/SEO.
+- Responsive CDP checks: no horizontal overflow at 390 px on home, projects, consulting, contact, and article EN/DE.

@@ -1,11 +1,11 @@
 ---
 title: "Datenschutzerklärung"
 meta_title: "Datenschutzerklärung"
-description: "Wie The Weekend Projects Informationen verarbeitet, die über diese Website übermittelt werden."
+description: "Wie Shahriar Robbani Informationen verarbeitet, die über diese Website übermittelt werden."
 draft: false
 ---
 
-The Weekend Projects („ich“, „mich“) betreibt diese Website. Diese Seite erklärt, welche Informationen die Website erfasst und wie sie verwendet werden.
+Shahriar Robbani („ich“, „mich“) betreibt diese Website. Diese Seite erklärt, welche Informationen die Website erfasst und wie sie verwendet werden.
 
 ## Von dir übermittelte Informationen
 
@@ -21,7 +21,7 @@ Wenn künftig Analyse- oder Tag-Management-Werkzeuge aktiviert werden, wird dies
 
 ## Dienstleister
 
-Die Website wird bei einem Drittanbieter gehostet, und Kontaktformular-Nachrichten werden über einen Drittanbieter für Formulare zugestellt. Diese Anbieter können technische Daten wie deine IP-Adresse und Browserinformationen verarbeiten, soweit dies für den Betrieb ihrer Dienste erforderlich ist.
+Die Website wird bei Cloudflare gehostet, und Kontaktformular-Nachrichten werden von einem Cloudflare Worker verarbeitet und über den konfigurierten E-Mail-Anbieter zugestellt. Diese Anbieter können technische Daten wie deine IP-Adresse und Browserinformationen verarbeiten, soweit dies für den Betrieb ihrer Dienste erforderlich ist.
 
 ## Speicherdauer
 

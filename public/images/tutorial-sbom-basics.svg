@@ -13,7 +13,7 @@
   <rect width="1200" height="630" fill="url(#bg)"/>
   <circle cx="1020" cy="90" r="210" fill="#5eead4" opacity="0.14"/>
   <circle cx="900" cy="560" r="150" fill="#99f6e4" opacity="0.1"/>
-  <text x="84" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5" fill="#99f6e4">THE WEEKEND PROJECTS</text>
+  <text x="84" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5" fill="#99f6e4">SHAHRIAR ROBBANI</text>
   <text x="84" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="86" font-weight="800" fill="#ffffff">What is an</text>
   <text x="84" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="100" font-weight="800" fill="#ccfbf1">SBOM?</text>
   <text x="84" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#d1fae5">A machine-readable inventory of your software.</text>

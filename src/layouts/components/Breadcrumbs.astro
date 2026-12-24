@@ -15,18 +15,31 @@ const paths = neutralPath.split("/").filter((x) => x);
 const sectionLabels: Record<string, string> =
   locale === "de"
     ? {
-        blog: "Tutorials",
+        blog: "Artikel",
         topics: "Themen",
         courses: "Kurse",
-        services: "Leistungen",
+        expertise: "Expertise",
+        projects: "Projekte",
+        consulting: "Beratung",
         about: "Über mich",
         contact: "Kontakt",
         "privacy-policy": "Datenschutz",
-        authors: "Autoren",
         categories: "Kategorien",
         tags: "Tags",
       }
-    : {};
+    : {
+        blog: "Articles",
+        topics: "Topics",
+        courses: "Courses",
+        expertise: "Expertise",
+        projects: "Projects",
+        consulting: "Consulting",
+        about: "About",
+        contact: "Contact",
+        "privacy-policy": "Privacy Policy",
+        categories: "Categories",
+        tags: "Tags",
+      };
 
 const parts = [
   {

@@ -5,7 +5,7 @@ description: "How to make an Astro technical blog discoverable to search engines
 date: 2026-12-22T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/tutorial-astro-seo-aeo.svg"
-categories: ["Astro"]
+categories: ["Developer Tools"]
 author: "Shahriar Robbani"
 tags: ["astro", "seo", "aeo", "llms-txt", "agent-discovery"]
 keywords:
@@ -84,7 +84,7 @@ Put title, description, canonical URL, robots directives, Open Graph, Twitter ca
 <link
   rel="alternate"
   type="application/rss+xml"
-  title="The Weekend Projects RSS feed"
+  title="Shahriar Robbani RSS feed"
   href={withBase("/rss.xml")}
 />
 <link rel="describedby" type="text/plain" href={withBase("/llms.txt")} />
@@ -232,7 +232,7 @@ After each deploy:
 - [Why I Built This Site with Astro](/blog/why-i-built-this-site-with-astro)
 - [Astro for Technical Content topic hub](/topics/astro)
 - [Astro for Technical Content course](/courses)
-- [Technical writing and developer content services](/services)
+- [Consulting and technical content support](/consulting)
 
 ## References
 

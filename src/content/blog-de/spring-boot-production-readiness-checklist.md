@@ -5,7 +5,7 @@ description: "Eine praktische Checkliste vor der Produktion für Spring-Boot-Ser
 date: 2026-12-16T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-spring-boot-production.svg"
-categories: ["Spring Boot"]
+categories: ["Java & Spring Boot"]
 author: "Shahriar Robbani"
 tags: ["spring-boot", "spring-boot-actuator", "production", "ci-cd"]
 keywords:

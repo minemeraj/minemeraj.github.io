@@ -14,23 +14,23 @@ const categoryGuides: Record<
   string,
   { title: string; metaTitle: string; description: string }
 > = {
-  "software-supply-chain": {
+  "software-supply-chain-security": {
     title: "Software Supply Chain Security",
-    metaTitle: "Software Supply Chain Security Tutorials",
+    metaTitle: "Software Supply Chain Security Articles",
     description:
-      "Hands-on tutorials on SBOMs, CycloneDX, OWASP Dependency-Track, vulnerability response, and practical software supply chain security workflows.",
+      "Hands-on articles on SBOMs, CycloneDX, OWASP Dependency-Track, vulnerability response, CRA readiness, and practical software supply chain security workflows.",
   },
-  "spring-boot": {
-    title: "Spring Boot in Production",
-    metaTitle: "Spring Boot Production Tutorials",
+  "java-spring-boot": {
+    title: "Java & Spring Boot",
+    metaTitle: "Java and Spring Boot Articles",
     description:
-      "Practical Spring Boot guides covering Actuator health checks, externalized configuration, graceful shutdown, CI/CD with GitHub Actions, and SBOM publishing.",
+      "Practical Java and Spring Boot guides covering Actuator health checks, externalized configuration, graceful shutdown, CI/CD with GitHub Actions, and SBOM publishing.",
   },
-  astro: {
-    title: "Astro",
-    metaTitle: "Astro Tutorials for Technical Publishing",
+  "developer-tools": {
+    title: "Developer Tools",
+    metaTitle: "Developer Tools Articles for Technical Publishing",
     description:
-      "Astro tutorials for building fast technical blogs with Markdown content collections, SEO metadata, RSS, llms.txt, agent skills discovery, and Cloudflare Workers.",
+      "Articles on developer tooling and Astro for building fast technical sites with Markdown content collections, SEO metadata, RSS, llms.txt, agent skills discovery, and Cloudflare Workers.",
   },
 };
 
@@ -57,7 +57,7 @@ const guide = categoryGuides[category ?? ""];
 const title = guide?.title ?? humanize(category);
 const description =
   guide?.description ??
-  `Tutorials filed under ${humanize(category)} on ${config.site.title}.`;
+  `Articles filed under ${humanize(category)} on ${config.site.title}.`;
 const path = `/categories/${category}`;
 const schema = [
   webPageSchema({

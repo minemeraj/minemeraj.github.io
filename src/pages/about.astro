@@ -28,6 +28,7 @@ const schema = [
       description,
       path: "/about",
       image,
+      locale: "en",
     }),
     mainEntity: { "@id": siteIdentity.personId },
   },
@@ -46,11 +47,12 @@ const schema = [
   keywords={[
     config.metadata.meta_author,
     "software engineer",
-    "technical writer",
+    "software architecture",
+    "Java",
+    "Spring Boot",
+    "AI engineering",
     "software supply chain security",
     "SBOM",
-    "Spring Boot",
-    "Astro",
   ]}
   schema={schema}
 >
@@ -66,7 +68,6 @@ const schema = [
                 width={1200}
                 height={600}
                 alt={title}
-                format="webp"
               />
             )
           }

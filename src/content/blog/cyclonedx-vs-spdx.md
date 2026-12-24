@@ -5,7 +5,7 @@ description: "Compare the two most common SBOM formats, CycloneDX and SPDX, incl
 date: 2026-12-17T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/tutorial-cyclonedx-vs-spdx.svg"
-categories: ["Software Supply Chain"]
+categories: ["Software Supply Chain Security"]
 author: "Shahriar Robbani"
 tags: ["sbom", "cyclonedx", "spdx"]
 keywords:

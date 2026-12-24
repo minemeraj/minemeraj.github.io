@@ -18,13 +18,11 @@ export interface BreadcrumbItem {
 const homeUrl = absoluteUrl("/");
 const websiteId = `${homeUrl}#website`;
 const personId = `${homeUrl}#person`;
-const organizationId = `${homeUrl}#organization`;
 
 export const siteIdentity = {
   homeUrl,
   websiteId,
   personId,
-  organizationId,
   name: config.site.title,
   author: config.metadata.meta_author,
   github:
@@ -47,19 +45,6 @@ export function personSchema(locale: Locale = "en"): JsonLd {
     jobTitle: t.site.authorJobTitle,
     description: t.site.authorBio,
     knowsAbout: [...t.schema.knowsAbout],
-    worksFor: { "@id": organizationId },
-  };
-}
-
-export function organizationSchema(locale: Locale = "en"): JsonLd {
-  return {
-    "@type": "Organization",
-    "@id": organizationId,
-    name: siteIdentity.name,
-    url: homeUrl,
-    description: ui[locale].site.orgDescription,
-    founder: { "@id": personId },
-    sameAs: [siteIdentity.github].filter(Boolean),
   };
 }
 
@@ -71,13 +56,18 @@ export function webSiteSchema(locale: Locale = "en"): JsonLd {
     name: siteIdentity.name,
     description: ui[locale].site.description,
     inLanguage: localeMeta[locale].htmlLang,
-    publisher: { "@id": organizationId },
+    publisher: { "@id": personId },
     author: { "@id": personId },
   };
 }
 
 export function webPageSchema(options: {
-  type?: "WebPage" | "CollectionPage" | "ProfilePage" | "ContactPage" | "AboutPage";
+  type?:
+    | "WebPage"
+    | "CollectionPage"
+    | "ProfilePage"
+    | "ContactPage"
+    | "AboutPage";
   name: string;
   description: string;
   path: string;
@@ -161,7 +151,13 @@ export function blogPostingSchema(
     description: data.description,
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
-    image: data.image ? absoluteUrl(data.image) : absoluteUrl(config.metadata.meta_image),
+    image: data.image
+      ? absoluteUrl(data.image)
+      : absoluteUrl(
+          locale === "de"
+            ? config.metadata.meta_image_de
+            : config.metadata.meta_image,
+        ),
     datePublished: data.date ? new Date(data.date).toISOString() : undefined,
     dateModified: data.updated
       ? new Date(data.updated).toISOString()
@@ -169,7 +165,7 @@ export function blogPostingSchema(
         ? new Date(data.date).toISOString()
         : undefined,
     author: { "@id": personId },
-    publisher: { "@id": organizationId },
+    publisher: { "@id": personId },
     isPartOf: { "@id": websiteId },
     articleSection: data.categories?.[0],
     keywords: data.tags?.join(", "),
@@ -204,7 +200,7 @@ export function courseListSchema(
         name: course.title,
         description: course.description,
         url: `${pageUrl}#${index + 1}`,
-        provider: { "@id": organizationId },
+        provider: { "@id": personId },
         educationalLevel: course.level,
         inLanguage: localeMeta[locale].htmlLang,
         about: course.topics.map((topic) => ({ "@type": "Thing", name: topic })),
@@ -236,7 +232,7 @@ export function serviceListSchema(
         name: service.title,
         description: service.description,
         serviceType: service.tagline,
-        provider: { "@id": organizationId },
+        provider: { "@id": personId },
         areaServed: ui[locale].schema.areaServed,
         availableLanguage: [...ui[locale].schema.availableLanguage],
         url: `${pageUrl}#service-${index + 1}`,
@@ -245,18 +241,21 @@ export function serviceListSchema(
   };
 }
 
-export function professionalServiceSchema(
-  path: string,
-  locale: Locale = "en",
-): JsonLd {
+export function consultingServiceSchema(options: {
+  name: string;
+  description: string;
+  path: string;
+  locale?: Locale;
+}): JsonLd {
+  const url = absoluteUrl(options.path);
+  const locale = options.locale ?? "en";
   return {
-    "@type": "ProfessionalService",
-    "@id": `${absoluteUrl(localePath("/services", locale))}#professional-service`,
-    name: siteIdentity.name,
-    description: ui[locale].site.professionalDescription,
-    url: absoluteUrl(path),
-    founder: { "@id": personId },
-    parentOrganization: { "@id": organizationId },
+    "@type": "Service",
+    "@id": `${url}#${options.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+    name: options.name,
+    description: options.description,
+    provider: { "@id": personId },
+    url: `${url}#service`,
     areaServed: ui[locale].schema.areaServed,
     availableLanguage: [...ui[locale].schema.availableLanguage],
     knowsAbout: [...ui[locale].schema.knowsAbout],

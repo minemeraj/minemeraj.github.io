@@ -1,42 +1,33 @@
 ---
-title: "Hallo, ich bin Shahriar Robbani."
+title: "Über Shahriar Robbani"
 meta_title: "Über Shahriar Robbani"
-description: "Shahriar Robbani ist Softwareentwickler und technischer Redakteur mit Schwerpunkt auf SBOMs, Software-Lieferkettensicherheit, Spring Boot, CI/CD und Astro. Gründer von The Weekend Projects."
+description: "Shahriar Robbani ist Softwareentwickler und technischer Redakteur mit Schwerpunkt auf Enterprise-Softwarearchitektur, Java und Spring Boot, KI-Entwicklung sowie Software-Lieferkettensicherheit."
 image: ""
 draft: false
 ---
 
-Ich bin Softwareentwickler und Gründer von [The Weekend Projects](/de). Ich schreibe Tutorials, entwickle Kurse und helfe Teams, Software auszuliefern, die leichter zu verstehen, zu betreiben und abzusichern ist.
+Ich bin Shahriar Robbani, Softwareentwickler und technischer Redakteur. Ich untersuche und entwickle praktische Lösungen für komplexe Softwareprobleme und schreibe über die Entscheidungen dahinter.
 
-Meine Arbeit liegt an der Schnittstelle von praktischer Softwareentwicklung, Zuverlässigkeit und Sicherheit: Java- und Spring-Boot-Services, CI/CD, Software-Stücklisten (SBOMs), Abhängigkeitsüberwachung und die Vorbereitung auf Schwachstellenreaktionen. Außerdem nutze ich Astro, um schnelle, content-first technische Websites wie diese zu veröffentlichen.
-
-## Worauf ich mich konzentriere
-
-- **Software-Lieferkettensicherheit**: CycloneDX-SBOMs aus echten Builds erzeugen, Komponenten mit OWASP Dependency-Track überwachen und Befunde in einen wiederholbaren Untersuchungsablauf überführen.
-- **Spring Boot in der Produktion**: Konfiguration, Actuator-Healthchecks, kontrolliertes Herunterfahren, beobachtbare Services und CI-Pipelines, die genau das testen, was ausgeliefert wird.
-- **Entwicklerinhalte und Astro**: Markdown-first Publishing-Workflows, die für Leser schnell und für Suchmaschinen und KI-Agenten verständlich bleiben.
-
-## Was ich mache
-
-- **Tutorials veröffentlichen**, die von lauffähigem Code ausgehen und die Entscheidungen dahinter erklären.
-- **Kurse erstellen**, mit denen Entwickler eine praktische Fähigkeit nach der anderen erlernen.
-- **Teams schulen und beraten**, die einen neuen Workflow lernen oder eine echte Lösung ausliefern wollen.
-- **Technische Inhalte schreiben**, die komplexe Systeme verständlicher machen.
+Meine technischen Interessen liegen an der Schnittstelle von Softwarearchitektur, Zuverlässigkeit, Automatisierung und Sicherheit: Enterprise-Anwendungsdesign, Java und Spring Boot, KI-Entwicklung, Software-Lieferkettensicherheit und technische Wissensvermittlung. Neben meiner Festanstellung biete ich fokussierte unabhängige Beratung an.
 
 ## Wie ich arbeite
 
-Ich mag Beispiele, die auf einem Laptop laufen. Kleine, reproduzierbare Schritte sind mir lieber als große Umbauten auf einmal. Und ich achte auf die operativen Details: Fehlerbilder, Übergaben und Belege dafür, dass eine Änderung tatsächlich funktioniert.
+Ich mag Beispiele, die auf einem Laptop laufen. Kleine, reproduzierbare Schritte sind mir lieber als große Umbauten auf einmal. Ich achte auf die operativen Details, die darüber entscheiden, ob ein System weiter funktioniert: klare Grenzen, Fehlerbilder, Übergaben und Belege dafür, dass eine Änderung tatsächlich funktioniert.
 
-Ich trenne Erkennung und Bewertung klar voneinander. Ein Scanner-Befund oder SBOM-Bericht ist ein Anlass zur Untersuchung. Er ist kein Urteil darüber, dass ein Produkt ausnutzbar ist, und kein Ersatz für einen Menschen, der eine dokumentierte Entscheidung trifft.
+Ich trenne Erkennung und Bewertung klar voneinander. Ein Scanner-Befund oder ein SBOM-Bericht ist ein Anlass zur Untersuchung. Er ist kein Beweis dafür, dass ein Produkt ausnutzbar ist, und kein Ersatz für eine verantwortliche Person, die eine dokumentierte Entscheidung trifft.
 
-## Redaktionelle Standards
+## Meine Schwerpunkte
 
-- Tutorials basieren auf lauffähigen Beispielen und Befehlen, die ich reproduzieren kann.
-- Wenn ein Leitfaden synthetische Daten verwendet, etwa einen Trainingsalarm, wird das ausdrücklich gesagt.
-- Quellen und Werkzeugdokumentation sind verlinkt, damit du die Details selbst prüfen kannst.
-- Wenn du einen Fehler findest, [sende eine Korrektur](/de/contact); ich prüfe sie.
-- Die Website veröffentlicht keine erfundenen Testimonials, Kundenlogos, Bewertungen oder Zertifizierungen.
+- **Enterprise-Softwareentwicklung**: Architektur, Java und Spring Boot, Anwendungsmodernisierung, Systemintegration, Wartbarkeit und Zuverlässigkeit.
+- **KI-Entwicklung und Automatisierung**: Enterprise-KI-Integration, Retrieval-Augmented Generation, Agenten und Workflow-Automatisierung sowie praktische Architektur für KI-Systeme.
+- **Software-Lieferkettensicherheit**: SBOM-Erzeugung, Schwachstellenerkennung, CVE-Untersuchungsabläufe, Überprüfung von Behebungen und technische Vorbereitung auf die Cyber Resilience Act.
 
-## Zusammenarbeiten
+## Experimente, Projekte und Artikel
 
-Wenn du Hilfe bei Entwickler-Tooling, Software-Lieferkettensicherheit, einem praktischen Workshop oder technischen Inhalten für dein Publikum brauchst, sieh dir [Leistungen](/de/services) an oder [nimm Kontakt auf](/de/contact). Du kannst auch die [SBOM-Leitfäden](/de/topics/sbom), [Spring-Boot-Leitfäden](/de/topics/spring-boot) und [Astro-Leitfäden](/de/topics/astro) durchsuchen.
+Ich veröffentliche technische Artikel und Projektnotizen auf dieser Website. Ich dokumentiere Ansätze, die von lauffähigem Code ausgehen und die Abwägungen dahinter erklären. Meine öffentlichen Projekte stehen auf der [Projektseite](/de/projects), darunter eine reproduzierbare Java-Demo für Abhängigkeitsinventar, Schwachstellen-Scans und die Überprüfung von Behebungen.
+
+Ich veröffentliche keine erfundenen Testimonials, Kundenlogos, Bewertungen oder Zertifizierungen. Wenn eine Demo synthetische Daten oder eine absichtlich verwundbare Komponente in einer isolierten Umgebung verwendet, sage ich das ausdrücklich.
+
+## Zusammenarbeit
+
+Wenn Sie Unterstützung bei einem Softwarearchitektur-Review, einer Bewertung von KI-Integrationen, Workflows für Schwachstellenmanagement oder Reviews technischer Umsetzungen brauchen, lesen Sie [Beratung](/de/consulting) oder [nehmen Sie Kontakt auf](/de/contact). Sie können auch [Expertise](/de/expertise), die [SBOM-Leitfäden](/de/topics/sbom) und die [Artikel](/de/blog) durchsuchen.

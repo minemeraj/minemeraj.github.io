@@ -1,282 +1,192 @@
-# The Weekend Projects — Portfolio
+# Shahriar Robbani — Personal Site
 
-Portfolio and technical blog for Shahriar Robbani. The site publishes hands-on tutorials, presents upcoming courses, and offers consulting, workshops, and technical content services.
+Personal website of Shahriar Robbani: software engineering, architecture, AI engineering, software supply-chain security, technical articles, and focused consulting.
 
-Built on the free MIT-licensed [Astroplate](https://github.com/zeon-studio/astroplate) template with Astro 7, Tailwind CSS v4, TypeScript, and React islands.
-
-- Live site (GitHub Pages): https://minemeraj.github.io/
-- Canonical custom domain (pending DNS delegation): https://shahriarrabbani.de
+- Canonical domain: https://shahriarrabbani.de
 - Repository: https://github.com/minemeraj/minemeraj.github.io
-- Author: https://github.com/minemeraj
+- GitHub profile: https://github.com/shahriarspace
 
-## Features
+Built on Astro 7, Tailwind CSS v4, TypeScript, and React islands. The site is bilingual: English at `/`, German at `/de`.
 
-- Homepage with hero, service pillars, featured topic hubs, latest tutorials, and visible FAQ
-- Tutorials/blog with categories, tags, pagination, related posts, search, RSS, sitemap, and dark mode
-- Topic hubs at `/topics`, `/topics/sbom`, `/topics/spring-boot`, and `/topics/astro`
-- `/courses` page with sample course cards driven by a typed data file
-- `/services` page with offers, deliverables, and a four-step process
-- `/about`, `/authors/shahriar-robbani`, and `/contact` pages with author expertise and direct answers
-- Contact form ready for a Formspree endpoint
-- Markdown-based author profile and tutorial posts
-- Offline, self-hosted fonts (Heebo and Signika via Fontsource)
-- Build-configurable canonical origin and base path via `SITE_URL` and `SITE_BASE_PATH`
-- Structured JSON-LD graphs for WebSite, Person, Organization, WebPage, BlogPosting, Course, Service, FAQPage, ItemList, and BreadcrumbList
-- Discovery outputs generated at build time: `robots.txt`, `sitemap-index.xml`, RSS (`/rss.xml`), `llms.txt`, `llms-full.txt`, per-page `.md` files, IndexNow key file, and `search-index.json`
-- Agent discovery: `/.well-known/agent-skills/index.json` with four validated `SKILL.md` files, `/.well-known/ai-catalog.json`, and `/.well-known/api-catalog`
-- Optional Cloudflare Worker runtime (`src/worker.js`) for Markdown negotiation, `Vary: Accept`, `Link` headers, and a working Search for Agents endpoint at `/.well-known/search`
-- GitHub Pages workflow, Netlify config, and Cloudflare Workers config included
+## Site Structure
 
-## Requirements
+| Route | Purpose |
+| --- | --- |
+| `/` | Personal homepage |
+| `/about` | Conservative personal profile |
+| `/expertise` | Enterprise software, AI engineering, supply-chain security |
+| `/projects` | Verified public projects; currently the CRA Vulnerability Readiness Demo |
+| `/blog` | Articles; existing article slugs preserved |
+| `/consulting` | Independent consulting and proposed vulnerability readiness assessment |
+| `/contact` | Contact form handled by the Cloudflare Worker |
+| `/courses` | Secondary page for courses and workshops |
+| `/topics/*` | Topic hubs for SBOM, Spring Boot, and Astro content |
+| `/privacy-policy` | Privacy policy |
+| `/de/*` | German mirror of every route above |
 
-- Node.js 22+
-- pnpm 11+
+The brand on this site is **Shahriar Robbani**. `theweekendprojects.com` is a separate website and is not part of this repository.
 
-## Commands
+## Stack and Deployment
+
+- Framework: Astro `7.1.4`
+- Runtime: Node `22.23.5`, pnpm `11.17.0`
+- Hosting target: Cloudflare Worker with static assets from `dist/`
+- Canonical origin: `https://shahriarrabbani.de`
+- Legacy static hosting: GitHub Pages workflow remains in `.github/workflows/`
 
 ```bash
 pnpm install
-pnpm dev                 # local dev server
-pnpm build               # production build to dist/
-pnpm preview             # preview the production build
-pnpm check               # Astro type/diagnostics check
-pnpm run preview:cf-workers  # build and preview Worker locally with Wrangler
-pnpm run deploy:cf-workers   # build and deploy Worker with Wrangler
-pnpm run generate-llms       # regenerate llms.txt and per-page Markdown from dist/
+pnpm dev
+pnpm check
+pnpm build
+pnpm run generate-images
+pnpm run preview:cf-workers
+pnpm run deploy:cf-workers
 ```
 
-### Build environment variables
-
-| Variable | Purpose | Example |
-| --- | --- | --- |
-| `SITE_URL` | Public origin used in canonical URLs, sitemap, RSS, llms files, and catalogs | `https://minemeraj.github.io` |
-| `SITE_BASE_PATH` | Public base path; use `/` for a user site, custom domain, or Worker | `/` |
-| `AGENT_RUNTIME` | Set to `worker` so build scripts align with the edge runtime | `worker` |
-| `PUBLIC_AGENT_RUNTIME` | Set to `worker` so Astro pages emit Worker-only discovery links | `worker` |
-
-PowerShell example for the current GitHub Pages deployment:
+Build for the production domain or Worker runtime:
 
 ```powershell
-$env:SITE_URL = 'https://minemeraj.github.io'
+$env:SITE_URL = 'https://shahriarrabbani.de'
 $env:SITE_BASE_PATH = '/'
 pnpm build
 ```
 
-Bash example for the custom domain behind the Cloudflare Worker:
+Worker build with runtime discovery links:
 
-```bash
-SITE_URL=https://shahriarrabbani.de \
-SITE_BASE_PATH=/ \
-AGENT_RUNTIME=worker \
-PUBLIC_AGENT_RUNTIME=worker \
+```powershell
+$env:SITE_URL = 'https://shahriarrabbani.de'
+$env:SITE_BASE_PATH = '/'
+$env:AGENT_RUNTIME = 'worker'
+$env:PUBLIC_AGENT_RUNTIME = 'worker'
 pnpm build
+pnpm exec wrangler deploy
 ```
 
-The same source builds for both hosts. Canonical URLs always match the host that serves the build.
+## Configuration
 
-## Project Structure
+Central settings live in:
 
-```text
-src/
-├─ config/
-│  ├─ config.json         # Site title, URL, SEO, verification tokens, contact form action, llms rules
-│  ├─ menu.json           # Header and footer navigation
-│  ├─ social.json         # Footer social links
-│  └─ theme.json          # Colors, fonts, type scale
-├─ content/
-│  ├─ blog/               # Tutorial posts (Markdown / MDX)
-│  ├─ authors/            # Author profiles
-│  ├─ homepage/           # Homepage hero and feature sections
-│  ├─ about/              # About page copy
-│  ├─ contact/            # Contact page metadata
-│  ├─ pages/              # Privacy policy
-│  └─ sections/           # CTA and testimonial sections
-├─ data/
-│  ├─ topics.ts           # English topic hub definitions and FAQs
-│  ├─ topics-de.ts        # German topic hub definitions and FAQs
-│  ├─ courses.ts          # English course cards on /courses
-│  ├─ courses-de.ts       # German course cards on /de/courses
-│  ├─ services.ts         # English service cards on /services
-│  ├─ services-de.ts      # German service cards on /de/services
-│  └─ ...
-├─ i18n/
-│  ├─ ui.ts               # Locale metadata, UI strings, schema copy
-│  └─ labels.ts           # Localized category/tag labels
-├─ layouts/
-│  ├─ Base.astro          # Metadata, Open Graph, JSON-LD, discovery links
-│  └─ PostSingle.astro    # Article layout, FAQ section, author box
-├─ lib/
-│  ├─ schema.ts           # Shared schema.org JSON-LD builders
-│  └─ utils/url.ts        # Base-path and canonical URL helpers
-├─ pages/
-│  ├─ index.astro         # English homepage
-│  ├─ blog/               # English tutorial listing and article routes
-│  ├─ topics/             # English topic index and hub routes
-│  ├─ courses.astro
-│  ├─ services.astro
-│  ├─ about.astro
-│  ├─ contact.astro
-│  ├─ rss.xml.ts          # English RSS 2.0 endpoint
-│  ├─ de/                 # German route tree (pages, blog, topics, RSS)
-│  └─ ...
-├─ worker.js              # Cloudflare Worker runtime
-└─ styles/                # Tailwind entry point and generated theme variables
-scripts/
-├─ siteConfig.mjs         # Reads SITE_URL, SITE_BASE_PATH, AGENT_RUNTIME
-├─ llmsGenerator.js       # Generates llms.txt, llms-full.txt, per-page .md
-├─ discoveryGenerator.js  # Generates robots.txt, catalogs, skills index, search index
-├─ generateTutorialCovers.mjs # Regenerates English tutorial cover SVGs
-├─ generateLocalizedImages.mjs # Regenerates German SVG variants from English sources
-└─ generateOgImages.mjs    # Generates editable OG SVGs plus PNG social cards
-public/
-├─ .well-known/
-│  └─ sitepins.json
-├─ favicon.svg
-├─ images/                # Editable SVG covers, avatar, hero and service art
-└─ images/de/             # German SVG variants and German OG card
-src/content/blog/         # English Markdown articles
-src/content/blog-de/      # German translated Markdown articles
-src/content/**-de/        # German homepage, pages, authors and sections
-src/content/agent-skills/  # Templated SKILL.md sources rendered into dist/.well-known/
-.agents/skills/            # Local agent skills, including self-improvement
-.learnings/                # Self-improvement logs (redacted, evidence-based)
-docs/configuration-audit.md # Configuration and readiness audit
-```
+- `src/config/config.json` — site title, canonical base URL, contact subject, metadata, author, SEO verification, IndexNow, LLM flags
+- `src/config/social.json` — profile links and schema `sameAs`
+- `src/config/menu.json` — navigation reference data
+- `src/config/theme.json` — colors, typography, generated theme CSS
+- `src/i18n/ui.ts` — English/German UI strings, navigation, footer, localized metadata and schema copy
+- `src/data/siteContent.ts` — localized copy for home, expertise, projects, consulting, and contact pages
+- `src/data/topics.ts`, `src/data/topics-de.ts` — topic hub definitions
+- `src/data/courses.ts`, `src/data/courses-de.ts` — course cards
 
-## Agent and SEO Discovery
+Canonical origin is overridden per build by `SITE_URL`; `SITE_BASE_PATH` defaults to `/`.
 
-After `pnpm build`, `scripts/llmsGenerator.js` and `scripts/discoveryGenerator.js` create:
+## Contact Form and Worker
 
-- `/robots.txt` with crawl signals (`search=yes, ai-input=yes, ai-train=no`), search/AI agent groups, and the absolute sitemap URL. No static `public/robots.txt` is tracked because it would go stale between hosts.
-- `/llms.txt` and `/llms-full.txt` for English, `/de/llms.txt` and `/de/llms-full.txt` for German, plus a `.md` version of every indexable page.
-- `hreflang` alternates (`en`, `de`, `x-default`) in the page head and language-specific RSS/canonical URLs.
-- `/.well-known/agent-skills/index.json` with SHA-256 digests of each rendered `SKILL.md` file generated from `src/content/agent-skills/`.
-- `/.well-known/ai-catalog.json` listing the agent skills.
-- `/.well-known/api-catalog` describing the real search endpoint.
-- `/search-index.json` consumed by the Worker search route.
-- `dist/<seo.indexnow_key>.txt` for IndexNow (the currently committed key is listed in `src/config/config.json`).
+The contact form posts to `/api/contact` (German: `/de/api/contact`). The Worker validates fields, rejects bad origins, uses a honeypot field, and sends through one of two configured providers:
 
-The source `SKILL.md` files are templates in:
+1. **Cloudflare `send_email` binding** named `CONTACT_EMAIL`
+2. **Resend API** with `RESEND_API_KEY`
 
-- `src/content/agent-skills/software-supply-chain-security/SKILL.md`
-- `src/content/agent-skills/spring-boot-production/SKILL.md`
-- `src/content/agent-skills/technical-blog-seo-aeo/SKILL.md`
-- `src/content/agent-skills/astro-technical-blog/SKILL.md`
+Required Worker vars in both cases:
 
-Templates may use `{{SITE_URL}}`, `{{SITE_NAME}}`, and `{{AUTHOR}}`. The discovery generator renders them using `src/config/config.json` plus `SITE_URL`/`SITE_BASE_PATH`, writes `dist/.well-known/agent-skills/<name>/SKILL.md`, and computes each index digest from the exact rendered bytes. Each skill's frontmatter `name` must match its directory name. The build fails if a token remains unresolved, a name mismatches, or a description is missing.
+- `CONTACT_FROM` — verified sender address
+- `CONTACT_TO` — recipient inbox
 
-### Cloudflare Worker runtime
+Optional:
 
-GitHub Pages serves static files only. The Cloudflare Worker in `src/worker.js` adds runtime negotiation on hosts where it is deployed:
+- `CONTACT_SUBJECT` — subject prefix
+- `RESEND_API_BASE_URL` — override API base URL for local mock testing only
 
-- `GET /page` with `Accept: text/markdown` serves the generated `/page.md` with `Content-Type: text/markdown; charset=utf-8` and `Vary: Accept`.
-- HTML responses include `Vary: Accept` and `Link` headers to discovery catalogs.
-- `GET /.well-known/search?q=...` returns ranked Markdown results by default or JSON with `Accept: application/json`; it advertises `Accept-Query: text/plain, application/json`.
-- Direct `.md` requests return the Markdown content type.
-- `/.well-known/api-catalog` is served as `application/linkset+json` and `/.well-known/ai-catalog.json` as `application/ai-catalog+json`.
+Set secrets with Wrangler. Do not commit secrets or email addresses that should stay private. Until delivery is configured, the endpoint returns `503` and the form shows an error instead of a fake success.
 
-This capability is not claimed for GitHub Pages builds. The site does not publish MCP, A2A, OAuth, payment, or authentication metadata because no such services exist.
+## Localization
 
-## Localization (English + German)
+- English root; German `/de`.
+- German content collections: `src/content/blog-de/`, `src/content/about-de/`, `src/content/pages-de/`.
+- German routes live under `src/pages/de/`.
+- Shared page components accept a `locale` prop and render both languages from `src/data/siteContent.ts`.
+- Language switch maps the current page between `/...` and `/de/...`.
+- Taxonomy identifiers stay identical across languages so URLs and language switching remain stable; visible labels are mapped in `src/i18n/ui.ts`.
+- Canonical URLs, `hreflang` alternates, RSS, Open Graph locale/image, sitemap, `llms.txt`, per-page Markdown, and search entries are generated for both languages.
 
-- English is served at the root; German is served under `/de`.
-- Shared UI strings, locale metadata, schema descriptions, and category/tag display labels live in `src/i18n/`.
-- German content lives in sibling collections: `src/content/blog-de/`, `about-de/`, `contact-de/`, `homepage-de/`, `sections-de/`, `authors-de/`, and `pages-de/`.
-- German routes live under `src/pages/de/`. The header language switch maps the current page between `/...` and `/de/...`.
-- Content taxonomy identifiers (`categories` and `tags`) stay identical across languages so URLs and filters stay stable. Visible category/tag labels come from `src/i18n/ui.ts`.
-- All visible site images are SVG; German SVGs live in `public/images/de/`. `pnpm run generate-images` rebuilds tutorial covers, localized SVGs, and OG cards. Social preview images remain PNG because most social crawlers do not render SVG; editable `og-image.svg` sources sit beside them.
+## Articles and Content
 
-## Configuration to Review Before Publishing
-
-See `docs/configuration-audit.md` for the full configuration audit and remaining manual inputs. Central settings live in `src/config/config.json`, `src/config/social.json`, `src/config/menu.json`, and `src/config/theme.json`.
-
-1. **Contact form**
-   - `params.contact_form_action` in `src/config/config.json` is still `https://formspree.io/f/YOUR_FORM_ID`.
-   - Create a Formspree form (or another POST endpoint) and replace `YOUR_FORM_ID`. The form will not deliver mail until this is set.
-2. **Custom domain**
-   - `shahriarrabbani.de` currently has no DNS delegation. Until DNS is configured, the site is served from https://minemeraj.github.io/ and the Pages workflow builds with `SITE_URL=https://minemeraj.github.io`.
-   - After nameservers point to Cloudflare and the Worker route/custom domain is attached, set the repository variable `SITE_URL` to `https://shahriarrabbani.de` or build with the Worker environment above.
-3. **Search engine verification**
-   - Add real tokens to `seo.google_site_verification` and `seo.bing_site_verification` in `src/config/config.json` after creating Search Console and Bing Webmaster Tools properties.
-   - Submit `https://<your-domain>/sitemap-index.xml` in both tools.
-4. **Social links**
-   - GitHub is set to https://github.com/minemeraj in `src/config/social.json` and `src/content/authors/shahriar-robbani.md`.
-   - Add real LinkedIn, X, or other profiles to those files when ready.
-5. **Author profile and brand**
-   - Update `site.title`, `site.language`, `site.locale`, `site.base_url`, `metadata.meta_author`, `metadata.author_*`, `metadata.meta_description`, contact subject, copyright, and SEO values in `src/config/config.json`.
-   - Review English and German prose under `src/content/about*/`, `src/content/authors*/`, and `src/content/pages*/` when changing identity.
-   - Run `pnpm run generate-images` after changing brand title, domain, or image text; it regenerates English covers, German SVG variants, and OG cards. Update the translation maps in `scripts/generateLocalizedImages.mjs` and `scripts/generateOgImages.mjs` when image wording changes.
-   - The four agent skills under `src/content/agent-skills/` use template tokens and update automatically at build time.
-6. **Courses and services**
-   - Edit `src/data/courses.ts`, `courses-de.ts`, `services.ts`, and `services-de.ts`, plus `topics.ts` and `topics-de.ts` for topic hubs. Starter entries are illustrative and marked "In development".
-7. **Testimonials**
-   - `src/content/sections/testimonial.md` is disabled by default. Add only real testimonials before enabling it.
-8. **Self-improvement workflow**
-   - Use `.agents/skills/self-improvement/SKILL.md` and `.learnings/` for failures, corrections, and validated improvements. No daemon or hook is enabled; see the skill's daemon section for the boundary a future loop must follow.
-
-## Publishing a Tutorial
-
-Create `src/content/blog/my-tutorial.md`:
+Articles live in `src/content/blog/` (English) and `src/content/blog-de/` (German). Create a matching pair with the same filename and categories/tags.
 
 ```md
 ---
-title: "My Tutorial Title"
-meta_title: "My Tutorial Title"
-description: "One or two sentences for search and cards."
-date: 2026-12-30T09:00:00Z
-updated: 2026-12-30T09:00:00Z
-image: "/images/my-cover.svg"
-categories: ["Software Supply Chain"]
+title: "Article title"
+meta_title: "SEO title"
+description: "One or two sentences."
+date: 2026-12-24T09:00:00Z
+updated: 2026-12-24T09:00:00Z
+image: "/images/tutorial-example.svg"
+categories: ["Software Supply Chain Security"]
 author: "Shahriar Robbani"
 tags: ["sbom", "security"]
 keywords:
-  - "primary search phrase"
-  - "secondary search phrase"
+  - "primary phrase"
 draft: false
-faqs:
-  - question: "A real follow-up question?"
-    answer: >-
-      A direct, accurate answer that also appears visibly on the page.
 ---
 
-Open with a short direct answer, then add steps, commands, caveats, and references.
+Body content.
 ```
 
-Guidelines:
+Current article categories:
 
-- The filename becomes the URL: `/blog/my-tutorial`.
-- Put images in `public/images/` (German versions in `public/images/de/`) and reference them as `/images/...`.
-- Root-relative links and image paths are prefixed with `site.base_path` at build time; English Markdown uses links such as `[contact](/contact)`, German Markdown uses `/de/...` links.
-- `ImageMod` serves `.svg` files directly as editable vector assets and keeps Astro image optimization for raster files. Article Markdown should use `.svg` cover paths.
-- German articles live in `src/content/blog-de/` with translated frontmatter, body, FAQs, and `/images/de/...svg` covers. Keep `categories`, `tags`, dates, and filename/slug aligned with the English article for language switching and hreflang.
-- `faqs` is optional. Each `{ question, answer }` pair renders visually on the article and is emitted as `FAQPage` structured data. Do not add FAQ schema for questions that are not visible on the page.
-- Set `draft: true` to hide a post. Use `pnpm dev` or pass `--buildDrafts` to preview drafts.
-- Categories and tags are generated automatically from frontmatter.
-- Author name in frontmatter must match an author file in `src/content/authors/`.
-- Add internal links to related tutorials and topic hubs so content clusters stay connected.
+- `Software Architecture` (only when a real article uses it)
+- `Java & Spring Boot`
+- `AI Engineering` (only when real AI content exists)
+- `Software Supply Chain Security`
+- `Developer Tools`
 
-## Deployment
+Do not create empty categories. Existing articles should link to real routes such as `/consulting`, `/projects`, `/expertise`, `/about`, and `/topics/*`.
 
-The build output is static HTML and generated discovery files in `dist/`.
+## Images
 
-- **GitHub Pages (current):** `.github/workflows/deploy-to-github-pages.yml` builds and deploys on pushes to `main`. Defaults build for `https://minemeraj.github.io` with base path `/`. Override with the repository variable `SITE_URL` when the custom domain is live. Do not reuse the old `/portfolio` project-site path.
-- **Cloudflare Workers (custom domain target):** `wrangler.jsonc` configures the `shahriarrabbani-portfolio` Worker with `dist` as static assets and `src/worker.js` as the entry point. Deploy only after the domain is an active Cloudflare zone, then attach `shahriarrabbani.de` as a custom domain. Use the Worker build environment variables so Markdown negotiation links are emitted.
-- **Netlify:** `netlify.toml` runs `pnpm build` and publishes `dist`. Set `SITE_URL` and `SITE_BASE_PATH` in the build environment for whichever host is canonical.
-- After each deploy, verify `robots.txt`, `sitemap-index.xml`, `rss.xml`, `llms.txt`, a per-page `.md`, and `.well-known` files with `curl`, then rerun Lighthouse on desktop and mobile.
+- Visible images are editable SVG files in `public/images/`; German variants live in `public/images/de/`.
+- `ImageMod` serves `.svg` directly and keeps Astro image optimization for raster files.
+- Social preview cards are PNG (`public/images/og-image.png`, `public/images/de/og-image.png`) because most social crawlers reject SVG; editable `og-image.svg` sources sit beside them.
+- Regenerate all cover SVGs, localized SVGs, and OG cards with `pnpm run generate-images`.
+- When adding a new tutorial cover, add it to the `covers` list in `scripts/generateTutorialCovers.mjs` and add its German text to `scripts/generateLocalizedImages.mjs`.
 
-### Worker smoke test
+## SEO and Discovery
+
+Generated during `pnpm build`:
+
+- Unique titles/descriptions, canonical URLs, Open Graph/Twitter metadata, EN/DE `hreflang`
+- Person-first JSON-LD: `WebSite`, `Person`, `WebPage`/`CollectionPage`/`ProfilePage`, `BlogPosting`, `BreadcrumbList`, visible `FAQPage`, `SoftwareSourceCode`, `Service` where accurate
+- `/sitemap-index.xml` and `/sitemap-0.xml`
+- `/robots.txt` with absolute sitemap URL and crawl signals
+- `/llms.txt`, `/llms-full.txt`, `/de/llms.txt`, `/de/llms-full.txt`
+- Per-page Markdown and `/search-index.json`
+- `/.well-known/agent-skills/index.json` with SHA-256 digests of rendered skill templates from `src/content/agent-skills/`
+- `/.well-known/ai-catalog.json` and `/.well-known/api-catalog`
+
+Worker runtime adds Markdown negotiation, `Vary: Accept`, `Link` headers, corrected catalog MIME types, and `/.well-known/search`. GitHub Pages serves static files only and cannot provide these runtime behaviours.
+
+## Verification
+
+Run after changes:
 
 ```bash
-curl -sI -H "Accept: text/markdown" https://shahriarrabbani.de/blog/what-is-an-sbom
-curl -sI -H "Accept: text/html, text/markdown;q=0.5" https://shahriarrabbani.de/blog/what-is-an-sbom
-curl -s -H "Accept: text/markdown" "https://shahriarrabbani.de/.well-known/search?q=cyclonedx+maven"
-curl -s -H "Accept: application/json" "https://shahriarrabbani.de/.well-known/search?q=dependency+track+upload"
+pnpm check
+SITE_URL=https://shahriarrabbani.de SITE_BASE_PATH=/ pnpm build
 ```
 
-The first request should return `200`, `Content-Type: text/markdown; charset=utf-8`, and `Vary: Accept`. The second should return HTML. Search responses include `Accept-Query: text/plain, application/json`.
+Then check:
 
-## License and Credits
+- No `The Weekend Projects`, `theweekendprojects.com`, or old placeholder strings in `dist/`
+- Every EN/DE route renders; no dead internal links; all image references exist
+- Existing article slugs preserved
+- `sitemap-0.xml`, `robots.txt`, `llms.txt`, Markdown alternates, and search index generated
+- JSON-LD parses on key pages
+- German pages use `lang="de"`, German metadata, and `/de/...` links
+- Light/dark and mobile/desktop layouts have no horizontal overflow
+- Lighthouse/axe checks on Home, About, Expertise, Projects, Consulting, Contact, and an article (EN + DE)
+- Worker local tests for contact validation, mock delivery, honeypot, German search, and Markdown negotiation
+- `wrangler deploy --dry-run`
 
-- Template: [Astroplate](https://github.com/zeon-studio/astroplate) by Zeon Studio, MIT licensed. See `LICENSE`.
-- Astroplate documentation and agent guidance remain in `.agents/` and `AGENTS.md`.
-- Template demo images were replaced with illustrations generated for this project. Editable SVG files live in `public/images/` and German variants in `public/images/de/`; OG cards keep PNG exports for social crawler compatibility.
+## History and Template
+
+Built on the MIT-licensed [Astroplate](https://github.com/zeon-studio/astroplate) template. The original template demo assets and The Weekend Projects branding have been replaced with personal Shahriar Robbani content, SVG covers, and bilingual pages.
+
+See `docs/configuration-audit.md` and `docs/architecture-decisions.md` for more detail.

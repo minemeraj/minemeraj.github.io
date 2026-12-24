@@ -5,7 +5,7 @@ description: "Füge das CycloneDX Maven Plugin zu einem Spring-Boot-Projekt hinz
 date: 2026-12-12T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-cyclonedx-maven.svg"
-categories: ["Software Supply Chain", "Spring Boot"]
+categories: ["Software Supply Chain Security", "Java & Spring Boot"]
 author: "Shahriar Robbani"
 tags: ["sbom", "cyclonedx", "spring-boot", "maven"]
 keywords:

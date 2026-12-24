@@ -1,0 +1,142 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { consultingContent } from "@/data/siteContent";
+import {
+  breadcrumbSchema,
+  consultingServiceSchema,
+  faqSchema,
+  webPageSchema,
+} from "@/lib/schema";
+import { localizeUrl } from "@/lib/utils/url";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = consultingContent[locale];
+const path = locale === "de" ? "/de/consulting" : "/consulting";
+const homePath = locale === "de" ? "/de" : "/";
+const schema = [
+  webPageSchema({
+    type: "WebPage",
+    name: t.metaTitle,
+    description: t.metaDescription,
+    path,
+    locale,
+  }),
+  breadcrumbSchema([
+    { name: locale === "de" ? "Start" : "Home", path: homePath },
+    { name: locale === "de" ? "Beratung" : "Consulting", path },
+  ]),
+  consultingServiceSchema({
+    name: t.assessmentTitle,
+    description: t.assessmentSummary,
+    path,
+    locale,
+  }),
+  faqSchema([...t.faqs], path),
+];
+---
+
+<Base
+  locale={locale}
+  title={t.title}
+  meta_title={t.metaTitle}
+  description={t.metaDescription}
+  schema={schema}
+>
+  <PageHeader title={t.title} />
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="md:col-10 lg:col-8">
+          <p class="mb-3 text-center font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
+            {t.eyebrow}
+          </p>
+          <p class="rounded-2xl bg-light p-7 text-center text-lg dark:bg-darkmode-light">
+            {t.intro}
+          </p>
+        </div>
+      </div>
+
+      <div class="row mt-14">
+        <div class="lg:col-5">
+          <h2 class="h3 mb-4">{t.engagementsTitle}</h2>
+          <p class="mb-6">{t.engagementsIntro}</p>
+          <ul class="space-y-3">
+            {t.engagements.map((item) => (
+              <li class="flex gap-3">
+                <span
+                  aria-hidden="true"
+                  class="font-semibold text-primary dark:text-darkmode-primary"
+                >
+                  +
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8 rounded-2xl border border-border p-6 dark:border-darkmode-border">
+            <h3 class="h5 mb-3">{t.availabilityTitle}</h3>
+            <p class="mb-0">{t.availabilityText}</p>
+          </div>
+        </div>
+        <div class="mt-10 lg:col-7 lg:mt-0">
+          <div class="rounded-2xl bg-light p-8 dark:bg-darkmode-light lg:p-10">
+            <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
+              {t.assessmentLabel}
+            </p>
+            <h2 class="h3 mb-4">{t.assessmentTitle}</h2>
+            <p class="mb-6">{t.assessmentSummary}</p>
+            <ol class="mb-6 space-y-3">
+              {t.assessmentSteps.map((step, index) => (
+                <li class="flex gap-3">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary font-secondary text-sm font-semibold text-white dark:bg-darkmode-primary dark:text-text-dark">
+                    {index + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="mb-0 text-sm">{t.assessmentNote}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm bg-gradient">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="md:col-10 lg:col-8">
+          <h2 class="h3 mb-6 text-center">{t.limitsTitle}</h2>
+          <p class="mb-8 text-center">{t.limitsText}</p>
+          <div class="grid gap-6 md:grid-cols-2">
+            {t.faqs.map((faq) => (
+              <div class="rounded-2xl bg-body p-7 dark:bg-darkmode-body">
+                <h3 class="h5 mb-3">{faq.question}</h3>
+                <p class="mb-0">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm pt-0">
+    <div class="container">
+      <div class="rounded-2xl bg-light px-8 py-12 text-center dark:bg-darkmode-light md:px-16">
+        <h2 class="h3 mb-4">{t.ctaTitle}</h2>
+        <p class="mx-auto mb-6 max-w-2xl">{t.ctaText}</p>
+        <a class="btn btn-primary" href={localizeUrl("/contact", locale)}>
+          {t.ctaButton}
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -5,7 +5,7 @@ description: "A complete GitHub Actions workflow that builds and tests a Spring 
 date: 2026-12-21T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/tutorial-github-actions-sbom.svg"
-categories: ["Spring Boot", "Software Supply Chain"]
+categories: ["Java & Spring Boot", "Software Supply Chain Security"]
 author: "Shahriar Robbani"
 tags: ["spring-boot", "github-actions", "sbom", "ci-cd", "cyclonedx"]
 keywords:

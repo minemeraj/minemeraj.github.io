@@ -4,7 +4,7 @@ meta_title: "Why I Built This Site with Astro"
 description: "A content-first tutorial and course site should be fast, easy to publish to, and simple to maintain. That is why I started with Astro."
 date: 2026-12-04T09:00:00Z
 image: "/images/tutorial-astro.svg"
-categories: ["Astro"]
+categories: ["Developer Tools"]
 author: "Shahriar Robbani"
 tags: ["astro", "markdown"]
 draft: false
@@ -31,7 +31,7 @@ For a tutorial site, that matters. Readers often arrive from a search result on 
 The site uses a free MIT-licensed starter, Astroplate, for the blog, tags, search, and dark mode. I added two small data-driven pages on top:
 
 - `/courses` for course offerings and interest links
-- `/services` for consulting, workshops, and technical content work
+- `/consulting` for consulting, workshops, and technical content work
 
 Both are plain Astro pages backed by small TypeScript data files. No database, no CMS, no moving parts to babysit.
 

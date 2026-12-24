@@ -363,9 +363,177 @@ async function serveMarkdown(request, env, mdPath, origin) {
   return finalize(response, { origin, vary: true, markdown: false });
 }
 
+const CONTACT_PATH = "/api/contact";
+const CONTACT_TOPICS = new Set([
+  "consulting",
+  "collaboration",
+  "speaking",
+  "questions",
+]);
+
+function contactJson(payload, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      ...extraHeaders,
+    },
+  });
+}
+
+async function readContactPayload(request) {
+  const contentType = (request.headers.get("Content-Type") || "").toLowerCase();
+  if (contentType.includes("application/json")) {
+    const data = await request.json();
+    return data && typeof data === "object" ? data : {};
+  }
+  const form = await request.formData();
+  return Object.fromEntries(form.entries());
+}
+
+async function handleContact(request, url, env) {
+  if (request.method !== "POST") {
+    return contactJson(
+      { ok: false, error: "Method not allowed." },
+      405,
+      { Allow: "POST" },
+    );
+  }
+
+  const origin = request.headers.get("Origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== url.host) {
+        return contactJson({ ok: false, error: "Forbidden origin." }, 403);
+      }
+    } catch {
+      return contactJson({ ok: false, error: "Forbidden origin." }, 403);
+    }
+  }
+
+  let data;
+  try {
+    data = await readContactPayload(request);
+  } catch {
+    return contactJson({ ok: false, error: "Invalid request body." }, 400);
+  }
+
+  const value = (key) => String(data[key] ?? "").trim();
+  const name = value("name");
+  const email = value("email");
+  const topic = value("topic");
+  const message = value("message");
+  const locale = value("locale") === "de" ? "de" : "en";
+
+  // Honeypot field: silently discard submissions from simple bots.
+  if (value("website")) {
+    return contactJson({ ok: true });
+  }
+
+  if (
+    !name ||
+    name.length > 120 ||
+    !email ||
+    email.length > 200 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !CONTACT_TOPICS.has(topic) ||
+    !message ||
+    message.length > 5000
+  ) {
+    return contactJson(
+      { ok: false, error: "Please check the required fields and try again." },
+      400,
+    );
+  }
+
+  const subject =
+    `${env.CONTACT_SUBJECT || "New enquiry via shahriarrabbani.de"} [${topic}]`;
+  const text = [
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Topic: ${topic}`,
+    `Locale: ${locale}`,
+    "",
+    message,
+  ].join("\n");
+  const accept = request.headers.get("Accept") || "";
+  const wantsHtml =
+    accept.includes("text/html") && !accept.includes("application/json");
+
+  const configuredFrom = env.CONTACT_FROM;
+  const configuredTo = env.CONTACT_TO;
+
+  try {
+    if (
+      env.CONTACT_EMAIL &&
+      typeof env.CONTACT_EMAIL.send === "function" &&
+      configuredFrom &&
+      configuredTo
+    ) {
+      await env.CONTACT_EMAIL.send({
+        from: configuredFrom,
+        to: configuredTo,
+        subject,
+        text,
+        replyTo: email,
+      });
+    } else if (
+      env.RESEND_API_KEY &&
+      configuredFrom &&
+      configuredTo
+    ) {
+      const resendBase =
+        env.RESEND_API_BASE_URL || "https://api.resend.com";
+      const response = await fetch(`${resendBase.replace(/\/+$/, "")}/emails`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: configuredFrom,
+          to: [configuredTo],
+          reply_to: email,
+          subject,
+          text,
+        }),
+      });
+      if (!response.ok) {
+        return contactJson(
+          { ok: false, error: "Contact delivery failed." },
+          502,
+        );
+      }
+    } else {
+      return contactJson(
+        { ok: false, error: "Contact delivery is not configured." },
+        503,
+      );
+    }
+  } catch {
+    return contactJson({ ok: false, error: "Contact delivery failed." }, 502);
+  }
+
+  if (wantsHtml) {
+    const target = locale === "de" ? "/de/contact" : "/contact";
+    return new Response(null, {
+      status: 303,
+      headers: { Location: `${url.origin}${target}?sent=1` },
+    });
+  }
+
+  return contactJson({ ok: true });
+}
+
 async function handleRequest(request, env) {
   const url = new URL(request.url);
   const { pathname } = url;
+
+  if (pathname === CONTACT_PATH || pathname === `/de${CONTACT_PATH}`) {
+    return handleContact(request, url, env);
+  }
 
   if (request.method !== "GET" && request.method !== "HEAD") {
     const response = await env.ASSETS.fetch(request);

@@ -5,6 +5,11 @@
   // For the production custom domain, build with:
   //   SITE_URL=https://shahriarrabbani.de SITE_BASE_PATH=/ AGENT_RUNTIME=worker PUBLIC_AGENT_RUNTIME=worker pnpm build
   // then attach the shahriarrabbani.de custom domain to this Worker.
+  //
+  // Contact form delivery (POST /api/contact):
+  // Set CONTACT_FROM and CONTACT_TO as Worker vars, then use one delivery path:
+  //   1. Add a Cloudflare send_email binding named CONTACT_EMAIL, or
+  //   2. Set RESEND_API_KEY as a Worker secret.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shahriarrabbani-portfolio",
   "main": "src/worker.js",

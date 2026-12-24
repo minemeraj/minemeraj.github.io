@@ -5,7 +5,7 @@ description: "So machst du einen technischen Astro-Blog für Suchmaschinen und K
 date: 2026-12-22T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-astro-seo-aeo.svg"
-categories: ["Astro"]
+categories: ["Developer Tools"]
 author: "Shahriar Robbani"
 tags: ["astro", "seo", "aeo", "llms-txt", "agent-discovery"]
 keywords:
@@ -89,7 +89,7 @@ Lege Titel, Beschreibung, kanonische URL, robots-Direktiven, Open Graph, Twitter
 <link
   rel="alternate"
   type="application/rss+xml"
-  title="The Weekend Projects RSS feed"
+  title="Shahriar Robbani RSS feed"
   href={withBase("/rss.xml")}
 />
 <link rel="describedby" type="text/plain" href={withBase("/llms.txt")} />
@@ -237,7 +237,7 @@ Nach jedem Deployment:
 - [Warum ich diese Website mit Astro gebaut habe](/de/blog/why-i-built-this-site-with-astro)
 - [Themen-Hub: Astro für technische Inhalte](/de/topics/astro)
 - [Kurs: Astro für technische Inhalte](/de/courses)
-- [Leistungen für technische Redaktion und Developer Content](/de/services)
+- [Beratung und Unterstützung für technische Inhalte](/de/consulting)
 
 ## Referenzen
 

@@ -1,5 +1,4 @@
 import type { FaqItem } from "@/lib/schema";
-import config from "@/config/config.json";
 
 export interface Topic {
   slug: string;
@@ -29,7 +28,7 @@ export const topics: Topic[] = [
       "This guide hub collects hands-on SBOM and software supply chain security tutorials. Start with the plain-language introduction if you need the concepts, then follow the Spring Boot and Maven tutorials to build a working workflow.",
       "The tutorials keep detection separate from judgment: a scanner match is a lead, not proof that a product is exploitable. Every investigation still needs an owner, evidence, and a documented decision.",
     ],
-    categories: ["Software Supply Chain"],
+    categories: ["Software Supply Chain Security"],
     tags: ["sbom", "cyclonedx", "dependency-track"],
     keywords: [
       "what is an sbom",
@@ -43,7 +42,7 @@ export const topics: Topic[] = [
     ],
     relatedCourse:
       "Software Supply Chain Security with CycloneDX and Dependency-Track",
-    relatedService: "Consulting & implementation",
+    relatedService: "Consulting",
     faqs: [
       {
         question: "What is an SBOM in simple terms?",
@@ -79,7 +78,7 @@ export const topics: Topic[] = [
       "These tutorials focus on the operational details that separate a demo from a service you can run with confidence. Each guide starts from a small Spring Boot project and explains what to check before production traffic arrives.",
       "The examples avoid one-size-fits-all magic. Use the checklist and workflow as a baseline, then adapt timeouts, probes, and pipeline stages to your runtime and risk.",
     ],
-    categories: ["Spring Boot"],
+    categories: ["Java & Spring Boot"],
     tags: ["spring-boot", "spring-boot-actuator", "github-actions"],
     keywords: [
       "spring boot production readiness checklist",
@@ -90,7 +89,7 @@ export const topics: Topic[] = [
       "spring boot sbom",
     ],
     relatedCourse: "Spring Boot in Production",
-    relatedService: "Workshops & team training",
+    relatedService: "Consulting",
     faqs: [
       {
         question: "Which Spring Boot Actuator endpoints are useful in production?",
@@ -119,9 +118,9 @@ export const topics: Topic[] = [
       "Astro is a strong fit for technical blogs because content stays in Markdown or MDX, pages ship as HTML and CSS by default, and SEO or agent-discovery files can be generated at build time from the same content.",
     intro: [
       "These guides cover publishing workflows built with Astro: why a content-first site is fast, how to structure Markdown tutorials, and how to add modern discovery files for search engines and AI agents.",
-      `The examples come from this site. The code and generated files described here are the ones used to publish ${config.site.title}.`,
+      "The examples come from this site. The code and generated files described here are the ones used to publish it.",
     ],
-    categories: ["Astro"],
+    categories: ["Developer Tools"],
     tags: ["astro", "seo", "aeo"],
     keywords: [
       "astro seo guide",
@@ -133,7 +132,7 @@ export const topics: Topic[] = [
       "markdown negotiation",
     ],
     relatedCourse: "Astro for Technical Content",
-    relatedService: "Technical tutorials & developer content",
+    relatedService: "Consulting",
     faqs: [
       {
         question: "Is Astro good for SEO?",

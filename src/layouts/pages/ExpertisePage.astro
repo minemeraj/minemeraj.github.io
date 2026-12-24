@@ -1,0 +1,127 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { expertiseContent } from "@/data/siteContent";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
+import { localizeUrl } from "@/lib/utils/url";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = expertiseContent[locale];
+const path = locale === "de" ? "/de/expertise" : "/expertise";
+const homePath = locale === "de" ? "/de" : "/";
+const schema = [
+  webPageSchema({
+    type: "CollectionPage",
+    name: t.metaTitle,
+    description: t.metaDescription,
+    path,
+    locale,
+  }),
+  breadcrumbSchema([
+    { name: locale === "de" ? "Start" : "Home", path: homePath },
+    { name: locale === "de" ? "Expertise" : "Expertise", path },
+  ]),
+];
+---
+
+<Base
+  locale={locale}
+  title={t.metaTitle}
+  meta_title={t.metaTitle}
+  description={t.metaDescription}
+  schema={schema}
+>
+  <PageHeader title={t.title} />
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center md:col-10 lg:col-8">
+          <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
+            {t.eyebrow}
+          </p>
+          <p class="text-lg">{t.intro}</p>
+        </div>
+      </div>
+
+      <div class="mt-14 space-y-8">
+        {
+          t.areas.map((area, index) => (
+            <article
+              id={`area-${index + 1}`}
+              class="rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body lg:p-10"
+            >
+              <div class="row gap-8">
+                <div class="lg:col-5">
+                  <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h2 class="mb-4 h3">{area.title}</h2>
+                  <p class="mb-0 text-lg">{area.summary}</p>
+                </div>
+                <div class="lg:col-7">
+                  <h3 class="h5 mb-4">
+                    {locale === "de" ? "Probleme, an denen ich arbeite" : "Problems I work on"}
+                  </h3>
+                  <ul class="mb-6 space-y-3">
+                    {area.problems.map((problem) => (
+                      <li class="flex gap-3">
+                        <span
+                          aria-hidden="true"
+                          class="font-semibold text-primary dark:text-darkmode-primary"
+                        >
+                          +
+                        </span>
+                        <span>{problem}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="flex flex-wrap gap-3">
+                    {area.links.map((link) => (
+                      <a
+                        class="btn btn-outline-primary btn-sm"
+                        href={localizeUrl(link.href, locale)}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm pt-0">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-10">
+          <div class="rounded-2xl bg-light p-8 dark:bg-darkmode-light">
+            <h2 class="h4 mb-3">{t.noteTitle}</h2>
+            <p class="mb-0">{t.note}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm pt-0">
+    <div class="container">
+      <div class="rounded-2xl bg-light px-8 py-12 text-center dark:bg-darkmode-light md:px-16">
+        <h2 class="h3 mb-4">{t.consultingTitle}</h2>
+        <p class="mx-auto mb-6 max-w-2xl">{t.consultingText}</p>
+        <a class="btn btn-primary" href={localizeUrl("/consulting", locale)}>
+          {t.consultingCta}
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
