@@ -1,7 +1,7 @@
 ---
 title: "Astro-Leitfaden zu SEO und AEO für einen technischen Blog"
 meta_title: "Astro SEO und AEO: Leitfaden für technische Blogs"
-description: "So machst du einen technischen Astro-Blog für Suchmaschinen und KI-Agenten auffindbar: umgebungsabhängige kanonische URLs, strukturierte Daten, Sitemaps, RSS, llms.txt, Markdown pro Seite und ehrliche Auffindbarkeit für Agenten."
+description: "Mach einen technischen Astro-Blog mit kanonischen URLs, strukturierten Daten, Sitemaps, Markdown und llms.txt für Suchmaschinen und KI-Agenten auffindbar."
 date: 2026-12-22T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-astro-seo-aeo.svg"
@@ -58,6 +58,8 @@ faqs:
       solange du keine echten Daten dafür hast.
 ---
 
+> **TL;DR:** Astro kann SEO und AEO gut unterstützen, wenn Seiten crawlbares HTML, einen kanonischen Ursprung, korrekte strukturierte Daten, eine Sitemap, RSS, `llms.txt` und Markdown-Alternativen ausliefern. Veröffentliche Agenten-Metadaten nur für Dienste, die es gibt, und nutze einen Edge-Worker, wenn echte Markdown-Aushandlung oder Suche nötig ist.
+
 Ein Astro-Blog ist standardmäßig schnell, aber Geschwindigkeit allein macht ihn nicht auffindbar. Suchmaschinen brauchen saubere URLs und strukturierte Bedeutung. KI-Antwortmaschinen und Agenten brauchen Inhalte, die sich leicht abrufen, unterscheiden und zitieren lassen. Dieser Leitfaden behandelt die Muster, die ich auf dieser Website nutze: Dateien zur Build-Zeit, strukturierte Daten und eine optionale Edge-Schicht für Markdown-Aushandlung.
 
 Jedes hier beschriebene Muster ist in diesem Repository umgesetzt. Ich vermeide es, eine Checklisten-Funktion als „erledigt“ aufzuführen, wenn kein echter Endpunkt oder keine Datei dahintersteht.
@@ -77,7 +79,7 @@ Verwende diese Werte dann überall: in `astro.config.mjs` (`site`, `base`), in C
 
 Derselbe Build kann mit `SITE_URL=https://minemeraj.github.io` ausgeliefert werden, solange eine eigene Domain aussteht, und später mit `SITE_URL=https://shahriarrabbani.de` neu gebaut werden, sobald das DNS live ist. Eine Regel: Kanonische URLs müssen immer zum Host passen, der die Seite tatsächlich ausliefert.
 
-## 2. Saubere Metadaten in einem Layout ausgeben
+### 2. Saubere Metadaten in einem Layout ausgeben
 
 Lege Titel, Beschreibung, kanonische URL, robots-Direktiven, Open Graph, Twitter Cards, RSS-Erkennung und JSON-LD in einem einzigen Basis-Layout ab. In Astro enthält ein typischer Head Folgendes:
 
@@ -101,7 +103,7 @@ Zwei Details werden leicht übersehen:
 - **Noindex-Seiten müssen konsistent sein.** Tags, dünne Archivseiten mit Entwürfen und die 404-Seite sollten nicht in der Sitemap oder in `llms.txt` auftauchen. Wenn eine Seite `noindex` hat, bewirb kein Markdown-Alternat, das nur für indexierten Inhalt existiert.
 - **Strukturierte Daten sollten ein Graph sein.** Ein Skript mit `@graph`, stabilen `@id`-Werten und Referenzen wie `author: { "@id": ".../#person" }` liefert Parsern ein zusammenhängendes Bild statt isolierter Fragmente.
 
-## 3. Nützliche Schema-Typen statt exotischer verwenden
+### 3. Nützliche Schema-Typen statt exotischer verwenden
 
 Für diese Website enthält der Graph:
 
@@ -144,7 +146,7 @@ Erzeuge anschließend den Rest nach `astro build`:
 
 Ein Fallstrick: Wenn ein Post-Build-Skript Dateien erzeugt, muss es dieselben Umgebungsvariablen `SITE_URL` und `SITE_BASE_PATH` lesen wie der Astro-Build. Sonst nennt das HTML eine Domain und `llms.txt` eine andere.
 
-## 5. Echte Metadaten für Agent Skills veröffentlichen
+### 5. Echte Metadaten für Agent Skills veröffentlichen
 
 Die Agent-Skills-Discovery-Konvention veröffentlicht einen Index unter `/.well-known/agent-skills/index.json`. Jeder Eintrag benötigt `name`, `type`, `description`, `url` und einen `sha256:`-Digest des tatsächlichen Artefakts. Der Index sieht so aus:
 
@@ -165,7 +167,7 @@ Die Agent-Skills-Discovery-Konvention veröffentlicht einen Index unter `/.well-
 
 Erzeuge den Digest aus den exakten Bytes jeder `SKILL.md`. Liefere die Datei mit einem Markdown-Content-Type aus. Das ist nützlich für Agenten, die eine wiederverwendbare Prozedur suchen, etwa eine Prüfung der Produktionsreife von Spring Boot oder diese SEO-Checkliste. Sie ist kein Ersatz für die Artikel selbst.
 
-## 6. Ehrliche Kataloge und Header ergänzen
+### 6. Ehrliche Kataloge und Header ergänzen
 
 Wenn du Agent Skills veröffentlichst, kann ein AI Catalog unter `/.well-known/ai-catalog.json` sie mithilfe von `specVersion` und dem Array `entries` aus der AI-Catalog-Spezifikation auflisten. Ein API-Katalog unter `/.well-known/api-catalog` kann einen echten Such-Endpunkt beschreiben. Eine Edge-Laufzeit kann außerdem `Link`-Header senden, die auf diese Kataloge verweisen.
 
@@ -189,7 +191,7 @@ curl -sI -H "Accept: text/markdown" https://shahriarrabbani.de/blog/what-is-an-s
 curl -sI -H "Accept: text/html" https://shahriarrabbani.de/blog/what-is-an-sbom
 ```
 
-## 8. Einen echten Such-Endpunkt hinzufügen, wenn du einen behauptest
+### 8. Einen echten Such-Endpunkt hinzufügen, wenn du einen behauptest
 
 Wenn der Worker `/.well-known/search` bereitstellt, sollte er nützliches Markdown für eine Abfrage zurückgeben und die unterstützten Abfrageformate bekannt geben. Eine minimale Antwort:
 
@@ -214,7 +216,7 @@ Markup ist weniger wichtig als die Frage, ob die Seite die Suchanfrage beantwort
 
 Zum Beispiel definiert [Was ist ein SBOM und warum sollte sich dein Team dafür interessieren?](/de/blog/what-is-an-sbom) den Begriff im ersten Satz, [CycloneDX vs. SPDX](/de/blog/cyclonedx-vs-spdx) beginnt mit einer direkten Empfehlung, und der [SBOM-Themen-Hub](/de/topics/sbom) bündelt den gesamten Cluster.
 
-## 10. Nach dem Deployment prüfen
+### 10. Nach dem Deployment prüfen
 
 Nach jedem Deployment:
 
@@ -224,7 +226,7 @@ Nach jedem Deployment:
 4. Reiche die Sitemap in der Google Search Console und in den Bing Webmaster Tools ein.
 5. Teste Agenten-Scanner, aber lies, was sie tatsächlich angefordert haben. Ein fehlender Punkt kann an einer eigenen Domain liegen, die noch nicht live ist, und nicht an einer fehlenden Funktion.
 
-## Was du nicht tun solltest
+### Was du nicht tun solltest
 
 - Schreibe keine statische `robots.txt` von Hand, die auf eine alte Vorschau-URL zeigt.
 - Setze keine Platzhalter-Verifizierungstokens oder erfundenes Review-Markup in die Produktion.
@@ -238,6 +240,8 @@ Nach jedem Deployment:
 - [Themen-Hub: Astro für technische Inhalte](/de/topics/astro)
 - [Kurs: Astro für technische Inhalte](/de/courses)
 - [Beratung und Unterstützung für technische Inhalte](/de/consulting)
+
+Für fokussierte Unterstützung bei der Umsetzung dieses Workflows lesen Sie [Beratung](/de/consulting).
 
 ## Referenzen
 

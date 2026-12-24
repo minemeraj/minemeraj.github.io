@@ -1,7 +1,7 @@
 ---
 title: "So erzeugst du eine CycloneDX-SBOM für eine Spring-Boot-App mit Maven"
 meta_title: "CycloneDX-SBOM für Spring Boot mit Maven"
-description: "Füge das CycloneDX Maven Plugin zu einem Spring-Boot-Projekt hinzu, erzeuge während des Builds target/bom.json und prüfe die SBOM, bevor du sie auslieferst."
+description: "Füge das CycloneDX Maven Plugin zu einem Spring-Boot-Projekt hinzu, erzeuge target/bom.json im Build und prüfe die SBOM vor der Auslieferung."
 date: 2026-12-12T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-cyclonedx-maven.svg"
@@ -38,7 +38,15 @@ faqs:
       beweist nicht, dass jede ausgelieferte Datei inventarisiert wurde oder
       dass eine aufgeführte Komponente erreichbar oder ausnutzbar ist.
       Kombiniere sie mit Schwachstellenüberwachung und menschlicher Prüfung.
+  - question: "Sollte ich die SBOM in Git committen?"
+    answer: >-
+      Normalerweise nicht. Archiviere sie als Release- oder CI-Artefakt
+      zusammen mit dem Build, den sie beschreibt. Ein Commit fügt generierte
+      Daten zur Versionsverwaltung hinzu und kann bei jeder
+      Abhängigkeitsänderung unruhige Diffs erzeugen.
 ---
+
+> **TL;DR:** Füge das CycloneDX Maven Plugin zu `pom.xml` hinzu, binde `makeAggregateBom` an die Phase `package` und führe `mvn clean verify` aus. Der Build schreibt `target/bom.json`; du kannst diese Datei prüfen, mit dem Release archivieren und an ein Überwachungstool senden. Eine SBOM ist ein Inventar, kein Sicherheitsnachweis.
 
 Um eine CycloneDX-SBOM für eine Spring-Boot-Anwendung zu erzeugen, fügst du das CycloneDX Maven Plugin zu `pom.xml` hinzu, bindest `makeAggregateBom` an die Phase `package` und führst `mvn clean verify` aus. Das Plugin schreibt `target/bom.json`; du kannst diese Datei mit dem Release archivieren und an ein Überwachungstool senden.
 
@@ -52,7 +60,9 @@ Wenn du die SBOM aus Maven erzeugst, bleibt das Inventar nah an der Instanz, die
 
 Das macht den Workflow außerdem wiederholbar. Jedes Release, jeder Branch-Build und jeder CI-Lauf erzeugt dieselbe Art von Nachweis.
 
-## Schritt 1: Plugin zu pom.xml hinzufügen
+## Schritt für Schritt: SBOM erstellen und prüfen
+
+### Schritt 1: Plugin zu pom.xml hinzufügen
 
 Dies ist der Plugin-Block aus einem Spring-Boot-4-Projekt mit dem CycloneDX Maven Plugin:
 
@@ -88,7 +98,7 @@ Einige Entscheidungen sind hier wichtig:
 - **Test-Scope ausschließen.** Wenn du `includeTestScope` auf `false` setzt, bleiben reine Testbibliotheken aus dem ausgelieferten Inventar heraus. Aktiviere die Option, wenn deine Richtlinie auch Testabhängigkeiten verlangt.
 - **Ein Format oder beide wählen.** JSON lässt sich leicht vergleichen und teilen. Manche Konsumenten bevorzugen XML.
 
-## Schritt 2: Build ausführen
+### Schritt 2: Build ausführen
 
 Vom Projektstamm aus:
 
@@ -104,7 +114,7 @@ target/bom.json
 
 Wenn die Datei fehlt, prüfe die Maven-Ausgabe auf die Plugin-Ausführung und bestätige, dass du den Abschnitt für Build-Plugins in dem Modul bearbeitet hast, das das Artefakt erzeugt.
 
-## Schritt 3: SBOM prüfen und verifizieren
+### Schritt 3: SBOM prüfen und verifizieren
 
 Bestätige zuerst, dass sich die Datei parsen lässt und Komponenten enthält:
 
@@ -145,7 +155,7 @@ Die echte Datei enthält viel mehr Metadaten und deutlich mehr Komponenten. Die 
 
 Prüfe als Nächstes stichprobenartig eine Komponente, von der du weißt, dass sie in deiner Anwendung enthalten ist, darunter auch eine transitive Bibliothek. Wenn diese Komponente fehlt, prüfe Abhängigkeitsausschlüsse, optionale Abhängigkeiten und die Test-Scope-Einstellungen, bevor du dem Inventar vertraust.
 
-## Schritt 4: SBOM mit dem Release speichern
+### Schritt 4: SBOM mit dem Release speichern
 
 Behandle die SBOM wie jedes andere Release-Artefakt:
 
@@ -156,7 +166,7 @@ Behandle die SBOM wie jedes andere Release-Artefakt:
 
 Ein typischer GitHub-Actions-Schritt verwendet `actions/upload-artifact` mit `target/bom.json`. Den vollständigen Workflow beschreibe ich in [Spring-Boot-CI mit GitHub Actions, die eine SBOM veröffentlicht](/de/blog/spring-boot-github-actions-sbom).
 
-## Schritt 5: Die SBOM an einen Ort senden, der weiter überwacht
+### Schritt 5: Die SBOM an einen Ort senden, der weiter überwacht
 
 Eine SBOM in einer Zip-Datei sagt dir nicht, wenn eine neue Sicherheitsmeldung eine Komponente betrifft. Wenn du die SBOM in eine Plattform wie OWASP Dependency-Track importierst, wird aus dem statischen Inventar etwas, das über die Zeit überwacht wird.
 
@@ -186,6 +196,8 @@ Darum ist eine SBOM ein Nachweis, kein Urteil. Eine Gegenüberstellung findest d
 - [Den vollständigen Workflow von der SBOM zur Reaktion auf Schwachstellen ansehen](/de/blog/from-sbom-to-vulnerability-response)
 - [CycloneDX vs. SPDX vergleichen](/de/blog/cyclonedx-vs-spdx)
 - [Themenhub SBOM und Sicherheit der Software-Lieferkette durchsuchen](/de/topics/sbom)
+
+Für fokussierte Unterstützung bei der Umsetzung dieses Workflows lesen Sie [Beratung](/de/consulting).
 
 ## Referenzen
 

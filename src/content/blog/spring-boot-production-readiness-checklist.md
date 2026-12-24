@@ -1,7 +1,7 @@
 ---
 title: "Spring Boot Production Readiness Checklist"
 meta_title: "Spring Boot Production Readiness Checklist"
-description: "A practical pre-production checklist for Spring Boot services: externalized configuration, Actuator health probes, graceful shutdown, logging, metrics, security, and CI/CD."
+description: "A practical Spring Boot pre-production checklist: configuration, Actuator probes, graceful shutdown, timeouts, logs, metrics, security and CI/CD."
 date: 2026-12-16T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/tutorial-spring-boot-production.svg"
@@ -16,36 +16,26 @@ keywords:
 draft: false
 faqs:
   - question: "What should every Spring Boot production service expose?"
-    answer: >-
-      Expose a health endpoint for load balancers and orchestrators, and expose
-      metrics to your monitoring system. In Kubernetes, enable liveness and
-      readiness probes so the platform can distinguish a stuck process from one
-      that is still starting. Keep other Actuator endpoints closed unless you
-      need them.
+    answer: "Expose a health endpoint for load balancers and orchestrators, and expose metrics to your monitoring system. In Kubernetes, enable liveness and readiness probes so the platform can distinguish a stuck process from one that is still starting. Keep other Actuator endpoints closed unless you need them."
   - question: "How do I enable graceful shutdown in Spring Boot?"
-    answer: >-
-      Set server.shutdown=graceful and give Spring enough time with
-      spring.lifecycle.timeout-per-shutdown-phase. Make sure the platform stops
-      routing new traffic before the process exits, which readiness probes and
-      load balancer draining normally handle.
+    answer: "Set server.shutdown=graceful and give Spring enough time with spring.lifecycle.timeout-per-shutdown-phase. Make sure the platform stops routing new traffic before the process exits, which readiness probes and load balancer draining normally handle."
   - question: "Is Spring Boot Actuator safe to expose in production?"
-    answer: >-
-      Expose only the endpoints you need, restrict access to sensitive ones, and
-      avoid publishing details such as environment variables, heap dumps, or
-      full stack traces. Many teams expose health and metrics on a separate
-      management port or behind a protected path.
+    answer: "Expose only the endpoints you need, restrict access to sensitive ones, and avoid publishing details such as environment variables, heap dumps, or full stack traces. Many teams expose health and metrics on a separate management port or behind a protected path."
   - question: "Does this checklist replace application security reviews?"
-    answer: >-
-      No. It covers operational readiness. You still need authentication and
-      authorization, dependency and vulnerability management, threat modeling
-      where appropriate, and evidence that the release artifact was tested.
+    answer: "No. It covers operational readiness. You still need authentication and authorization, dependency and vulnerability management, threat modeling where appropriate, and evidence that the release artifact was tested."
+  - question: "Should I store an SBOM with each release?"
+    answer: "Yes. Archive the SBOM as a release artifact or attachment for every shipped version. It records what that build contained and lets you check later advisories without rebuilding old source."
 ---
+
+> **TL;DR:** A production-ready Spring Boot service externalizes configuration and secrets, exposes only needed Actuator endpoints, wires liveness and readiness correctly, shuts down gracefully, and sets explicit timeouts. It also emits safe logs and usable metrics, enforces a security baseline, builds once through CI/CD, and rehearses failure before launch.
 
 A Spring Boot service is production-ready when it starts with explicit configuration, reports its health through Actuator, shuts down gracefully, emits useful logs and metrics, and is built by a repeatable pipeline that tests the exact artifact you deploy.
 
 That is the short answer. The checklist below turns it into concrete settings and questions you can review before a release.
 
-## 1. Externalize configuration and secrets
+## Configuration, health and shutdown
+
+### 1. Externalize configuration and secrets
 
 Review `application.yml` or `application.properties` with production eyes:
 
@@ -67,7 +57,7 @@ public record DatabaseProperties(
 
 Register it with `@EnableConfigurationProperties(DatabaseProperties.class)` or `@ConfigurationPropertiesScan`. The exact validation annotations you need depend on your stack, but the principle is stable: fail at startup, not in the middle of the first customer request.
 
-## 2. Enable only the Actuator endpoints you need
+### 2. Enable only the Actuator endpoints you need
 
 Add `spring-boot-starter-actuator` if it is not already present. Then expose health and the metrics endpoint your monitoring stack uses. A sensible starting point for a service scraped by Prometheus looks like this:
 
@@ -88,7 +78,7 @@ If you use Micrometer with Prometheus, add `io.micrometer:micrometer-registry-pr
 
 Read the checklist's security notes before copying this into a public service. `/actuator` should not expose environment values, configuration properties, heap dumps, or thread dumps to the internet.
 
-## 3. Wire liveness and readiness correctly
+### 3. Wire liveness and readiness correctly
 
 Platforms need two different questions answered:
 
@@ -114,7 +104,7 @@ readinessProbe:
 
 Do not put slow or flaky third-party calls in the liveness path. A temporary outage in a downstream service should usually affect readiness or an alert, not cause an endless restart loop. The dedicated guide [Spring Boot Actuator Health Checks for Production](/blog/spring-boot-actuator-health-checks) explains custom indicators and probe design.
 
-## 4. Configure graceful shutdown
+### 4. Configure graceful shutdown
 
 When a container or virtual machine receives a termination signal, in-flight requests should finish or fail cleanly. Spring Boot supports graceful shutdown at the server level:
 
@@ -130,7 +120,7 @@ Set the timeout to fit your slowest normal request, and make sure the platform d
 
 Test it: start the app, send a request that takes a few seconds, trigger a shutdown, and confirm the request completes while new requests stop being routed to the instance.
 
-## 5. Set explicit timeouts
+### 5. Set explicit timeouts
 
 Defaults are convenient in development and dangerous in production. Review:
 
@@ -141,7 +131,9 @@ Defaults are convenient in development and dangerous in production. Review:
 
 A service that waits forever on a downstream dependency consumes threads, memory, and user patience. Prefer bounded waits with clear error responses and metrics.
 
-## 6. Make logs and errors useful without leaking data
+## Observability and security
+
+### 6. Make logs and errors useful without leaking data
 
 At minimum:
 
@@ -163,7 +155,7 @@ server:
 
 If support needs more detail, put a correlation identifier in the response so an engineer can find the event in logs.
 
-## 7. Expose metrics and add alerting
+### 7. Expose metrics and add alerting
 
 Metrics are only useful if someone acts on them. A good starting set includes:
 
@@ -175,7 +167,7 @@ Metrics are only useful if someone acts on them. A good starting set includes:
 
 Alert on symptoms users feel, not on every CPU spike. Keep dashboards linked from the runbook so on-call engineers do not have to search for them.
 
-## 8. Secure the service surface
+### 8. Secure the service surface
 
 Spring Boot does not make endpoints safe by default. Check that:
 
@@ -185,7 +177,9 @@ Spring Boot does not make endpoints safe by default. Check that:
 - HTTP security headers fit your delivery setup.
 - Dependencies are scanned and tracked. Generate an SBOM as part of the build and monitor it after release.
 
-## 9. Build once and promote the same artifact
+## Delivery and failure rehearsal
+
+### 9. Build once and promote the same artifact
 
 A release is easier to trust when CI builds it once and the same jar or container image moves through environments. In the pipeline:
 
@@ -197,7 +191,7 @@ A release is easier to trust when CI builds it once and the same jar or containe
 
 The companion workflow in [Spring Boot CI with GitHub Actions That Publishes an SBOM](/blog/spring-boot-github-actions-sbom) shows the GitHub Actions version.
 
-## 10. Rehearse failure before launch
+### 10. Rehearse failure before launch
 
 Before production traffic arrives, test these scenarios in a staging environment:
 
@@ -229,6 +223,8 @@ A short game day on these scenarios teaches a team more than another dashboard.
 - [Spring Boot CI with GitHub Actions That Publishes an SBOM](/blog/spring-boot-github-actions-sbom)
 - [Spring Boot in Production topic hub](/topics/spring-boot)
 - [Spring Boot in Production course](/courses)
+
+For focused help applying this workflow, see [consulting](/consulting).
 
 ## References
 

@@ -1,7 +1,7 @@
 ---
 title: "CycloneDX vs. SPDX: Welches SBOM-Format sollten Sie nutzen?"
 meta_title: "CycloneDX vs. SPDX: SBOM-Format im Vergleich"
-description: "Vergleichen Sie die beiden gängigsten SBOM-Formate CycloneDX und SPDX, einschließlich Ursprung, Datenmodelle, Sicherheitsfunktionen, Lizenzfokus und Auswahl für ein Java- oder Maven-Team."
+description: "CycloneDX und SPDX im Vergleich: Ursprung, Datenmodelle, Sicherheits- und Lizenzfokus sowie die Auswahl für ein Java- oder Maven-Team."
 date: 2026-12-17T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-cyclonedx-vs-spdx.svg"
@@ -44,7 +44,15 @@ faqs:
       Komponenten über die Zeit zu überwachen und Funden mit Nachweisen
       nachzugehen. Eine SBOM in jedem der beiden Formate ist kein Urteil über
       Schwachstellen.
+  - question: "Kann CycloneDX Lizenzinformationen enthalten?"
+    answer: >-
+      Ja. CycloneDX kann Komponentenlizenzen aufzeichnen, während SPDX tiefere
+      Wurzeln in Lizenz- und Compliance-Workflows hat. Wählen Sie das Format,
+      das Ihre Konsumenten und Werkzeuge verlangen, statt nur nach
+      Lizenzfeldern zu urteilen.
 ---
+
+> **TL;DR:** CycloneDX und SPDX sind offene SBOM-Standards mit unterschiedlichem Ursprung: CycloneDX betont Sicherheit und Komponenteninventar, während SPDX aus Lizenz- und Compliance-Workflows entstanden ist. CycloneDX ist für Java- und Maven-Sicherheitspipelines meist die pragmatische Standardwahl; wählen Sie SPDX, wenn ein Konsument oder ein Compliance-Programm es verlangt.
 
 CycloneDX und SPDX sind die beiden Formate, die die meisten Teams prüfen, wenn sie mit der Erstellung von SBOMs beginnen. Die kurze Antwort: Wählen Sie CycloneDX, wenn Sicherheits-Workflows und die Integration in Java-Builds Priorität haben, und wählen Sie SPDX, wenn Open-Source-Lizenzcompliance oder ein bestimmter Vertrag es verlangt. Viele Organisationen unterstützen am Ende beide.
 
@@ -64,7 +72,7 @@ Der Rest dieses Leitfadens erklärt die Abwägungen, damit Sie bewusst wählen u
 
 Beide Formate sind ausgereift und offen. Die falsche Frage lautet „Welches ist offiziell?“, denn keines ist die einzig gültige Wahl. Die bessere Frage ist, was Ihre Konsumenten tatsächlich einlesen und welche Entscheidungen die SBOM unterstützen muss.
 
-## Wann CycloneDX die bessere Wahl ist
+### Wann CycloneDX die bessere Wahl ist
 
 CycloneDX wurde von Anfang an für Sicherheitsanwendungsfälle entworfen. Das zeigt sich an mehreren Stellen:
 
@@ -75,7 +83,7 @@ CycloneDX wurde von Anfang an für Sicherheitsanwendungsfälle entworfen. Das ze
 
 Wenn Ihr erstes Ziel lautet „wissen, was ausgeliefert wird, es auf Sicherheitsmeldungen überwachen und Funde untersuchen“, bringt CycloneDX Sie meist mit weniger Reibung zu einem funktionierenden Workflow.
 
-## Wann SPDX die bessere Wahl ist
+### Wann SPDX die bessere Wahl ist
 
 SPDX begann als Möglichkeit, Softwarepakete, Dateien und Lizenzen einheitlich zu beschreiben. Wenn Ihr Programm von Lizenzpflichten, Beschaffungsfragen oder einem Kunden getrieben wird, der SPDX ausdrücklich nennt, nutzen Sie SPDX.
 
@@ -146,7 +154,7 @@ SPDX beschreibt ein Dokument mit Paketen, Dateien, Beziehungen und Erstellungsin
 
 Beide Beispiele sind illustrierende Fragmente, keine vollständigen gültigen Dokumente. Beachten Sie die unterschiedlichen Denkmodelle: CycloneDX stellt das Komponentenverzeichnis und den Abhängigkeitsgraphen in den Vordergrund, während SPDX mit beschriebenen Elementen, Beziehungen und Lizenzschlüssen beginnt.
 
-## Können Sie beide unterstützen?
+### Können Sie beide unterstützen?
 
 Ja, und größere Organisationen tun das oft. Eine übliche Aufteilung ist:
 
@@ -175,6 +183,8 @@ Das Format ist der einfache Teil. Weder CycloneDX noch SPDX beweisen, dass:
 - jemand nächsten Monat eine neue Sicherheitsmeldung bemerkt.
 
 Diese Ergebnisse hängen von Build-Abdeckung, kontinuierlichem Monitoring und einem Untersuchungsprozess ab. Wenn Sie eine Grundlage brauchen, lesen Sie [Was ist eine SBOM und warum sollte sich Ihr Team dafür interessieren?](/de/blog/what-is-an-sbom) und [SBOM vs. Schwachstellenscan](/de/blog/sbom-vs-vulnerability-scan) und folgen Sie dann dem [SBOM-Themenhub](/de/topics/sbom) für den vollständigen Workflow.
+
+Für fokussierte Unterstützung bei der Umsetzung dieses Workflows lesen Sie [Beratung](/de/consulting).
 
 ## Referenzen
 

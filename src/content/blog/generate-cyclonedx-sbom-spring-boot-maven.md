@@ -16,28 +16,18 @@ keywords:
 draft: false
 faqs:
   - question: "Where does the CycloneDX Maven Plugin write the SBOM?"
-    answer: >-
-      With outputName set to bom and outputFormat set to json, the plugin writes
-      target/bom.json. If you prefer XML, change outputFormat to xml. You can
-      also configure the plugin to write both formats.
+    answer: "With outputName set to bom and outputFormat set to json, the plugin writes target/bom.json. If you prefer XML, change outputFormat to xml. You can also configure the plugin to write both formats."
   - question: "Does makeAggregateBom include transitive dependencies?"
-    answer: >-
-      Yes. The makeAggregateBom goal builds an aggregate inventory that includes
-      direct and transitive dependencies resolved by Maven. With
-      includeTestScope set to false, test-only dependencies are left out.
+    answer: "Yes. The makeAggregateBom goal builds an aggregate inventory that includes direct and transitive dependencies resolved by Maven. With includeTestScope set to false, test-only dependencies are left out."
   - question: "Should the SBOM be generated at package or verify?"
-    answer: >-
-      Bind the goal to the package phase and run mvn clean verify. The verify
-      command runs package, so the SBOM is produced during the same build that
-      runs your tests. You can bind it to verify directly if you only want it
-      after all checks pass.
+    answer: "Bind the goal to the package phase and run mvn clean verify. The verify command runs package, so the SBOM is produced during the same build that runs your tests. You can bind it to verify directly if you only want it after all checks pass."
   - question: "Does an SBOM prove my Spring Boot app is secure?"
-    answer: >-
-      No. An SBOM is an inventory of what the build recorded. It does not prove
-      that every shipped file was inventoried or that a listed component is
-      reachable or exploitable. Pair it with vulnerability monitoring and human
-      review.
+    answer: "No. An SBOM is an inventory of what the build recorded. It does not prove that every shipped file was inventoried or that a listed component is reachable or exploitable. Pair it with vulnerability monitoring and human review."
+  - question: "Should I commit the SBOM to Git?"
+    answer: "Usually no. Archive it as a release or CI artifact alongside the build it describes. Committing it adds generated data to source control and can produce noisy diffs on every dependency change."
 ---
+
+> **TL;DR:** Add the CycloneDX Maven Plugin to `pom.xml`, bind `makeAggregateBom` to the `package` phase, and run `mvn clean verify`. The build writes `target/bom.json`, which you can verify, archive with the release, and send to a monitoring tool; an SBOM is an inventory, not proof of security.
 
 To generate a CycloneDX SBOM for a Spring Boot application, add the CycloneDX Maven Plugin to `pom.xml`, bind `makeAggregateBom` to the `package` phase, and run `mvn clean verify`. The plugin writes `target/bom.json`, which you can archive with the release and send to a monitoring tool.
 
@@ -51,7 +41,9 @@ Generating the SBOM from Maven keeps the inventory close to the thing that actua
 
 It also makes the workflow repeatable. Every release, every branch build, and every CI run produces the same kind of evidence.
 
-## Step 1: Add the plugin to pom.xml
+## Step-by-step: create and verify the SBOM
+
+### Step 1: Add the plugin to pom.xml
 
 This is the plugin block from a Spring Boot 4 project using the CycloneDX Maven Plugin:
 
@@ -87,7 +79,7 @@ A few choices matter here:
 - **Exclude test scope.** Setting `includeTestScope` to `false` keeps test-only libraries out of the shipped inventory. Switch it on if your policy requires test dependencies too.
 - **Pick one format or both.** JSON is easy to diff and share. Some consumers prefer XML.
 
-## Step 2: Run the build
+### Step 2: Run the build
 
 From the project root:
 
@@ -103,7 +95,7 @@ target/bom.json
 
 If the file is missing, check the Maven output for the plugin execution and confirm that you edited the build plugins section of the module that produced the artifact.
 
-## Step 3: Inspect and verify the SBOM
+### Step 3: Inspect and verify the SBOM
 
 First, confirm the file parses and contains components:
 
@@ -144,7 +136,7 @@ The real file contains much more metadata and many more components. The spec ver
 
 Next, spot-check a component you know is in your application, including a transitive library. If that component is missing, inspect dependency exclusions, optional dependencies, and test-scope settings before trusting the inventory.
 
-## Step 4: Store the SBOM with the release
+### Step 4: Store the SBOM with the release
 
 Treat the SBOM like any other release artifact:
 
@@ -155,7 +147,7 @@ Treat the SBOM like any other release artifact:
 
 A typical GitHub Actions step uses `actions/upload-artifact` with `target/bom.json`. I walk through the full workflow in [Spring Boot CI with GitHub Actions That Publishes an SBOM](/blog/spring-boot-github-actions-sbom).
 
-## Step 5: Send the SBOM somewhere that keeps watching
+### Step 5: Send the SBOM somewhere that keeps watching
 
 An SBOM in a zip file does not tell you when a new advisory affects a component. Importing the SBOM into a platform such as OWASP Dependency-Track turns the static inventory into something monitored over time.
 
@@ -185,6 +177,8 @@ That is why an SBOM is evidence, not a verdict. For a side-by-side explanation, 
 - [See the full SBOM to vulnerability response workflow](/blog/from-sbom-to-vulnerability-response)
 - [Compare CycloneDX vs SPDX](/blog/cyclonedx-vs-spdx)
 - Browse the [SBOM and software supply chain security topic hub](/topics/sbom)
+
+For focused help applying this workflow, see [consulting](/consulting).
 
 ## References
 

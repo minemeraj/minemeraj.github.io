@@ -1,7 +1,7 @@
 ---
 title: "Astro SEO and AEO Guide for a Technical Blog"
 meta_title: "Astro SEO and AEO Guide for Technical Blogs"
-description: "How to make an Astro technical blog discoverable to search engines and AI agents: environment-aware canonical URLs, structured data, sitemaps, RSS, llms.txt, per-page Markdown, and honest agent discovery."
+description: "Make an Astro technical blog discoverable to search engines and AI agents with canonical URLs, structured data, sitemaps, Markdown and llms.txt."
 date: 2026-12-22T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/tutorial-astro-seo-aeo.svg"
@@ -18,40 +18,18 @@ keywords:
 draft: false
 faqs:
   - question: "What is the difference between SEO and AEO?"
-    answer: >-
-      SEO aims to help search engines crawl, understand, and rank pages. AEO,
-      or answer engine optimization, aims to help search engines and AI answer
-      systems find a direct, accurate answer and cite the page. The technical
-      work overlaps heavily: crawlable content, clear structure, canonical
-      URLs, and accurate structured data help both.
+    answer: "SEO aims to help search engines crawl, understand, and rank pages. AEO, or answer engine optimization, aims to help search engines and AI answer systems find a direct, accurate answer and cite the page. The technical work overlaps heavily: crawlable content, clear structure, canonical URLs, and accurate structured data help both."
   - question: "Does llms.txt improve Google rankings?"
-    answer: >-
-      There is no evidence that llms.txt directly affects Google search
-      rankings. It is a proposed convention for giving language models and
-      agents a curated index of useful content. Publish it if you want to
-      support those consumers, but treat it as an addition to solid SEO, not a
-      replacement.
+    answer: "There is no evidence that llms.txt directly affects Google search rankings. It is a proposed convention for giving language models and agents a curated index of useful content. Publish it if you want to support those consumers, but treat it as an addition to solid SEO, not a replacement."
   - question: "How can an Astro site return Markdown based on the Accept header?"
-    answer: >-
-      A purely static host cannot vary a response by Accept. You can publish
-      .md files next to pages and link them with link rel="alternate"
-      type="text/markdown". For real content negotiation, put a small edge
-      Worker in front of the static assets that checks Accept and serves the
-      .md file with Content-Type text/markdown and Vary: Accept.
+    answer: "A purely static host cannot vary a response by Accept. You can publish .md files next to pages and link them with link rel=\"alternate\" type=\"text/markdown\". For real content negotiation, put a small edge Worker in front of the static assets that checks Accept and serves the .md file with Content-Type text/markdown and Vary: Accept."
   - question: "Should I allow AI crawlers to train on my technical blog?"
-    answer: >-
-      That is a business choice. Allowing search and live AI retrieval can
-      increase citations and referral traffic while reserving model training.
-      State the preference clearly in robots.txt and Content-Signal or
-      Content-Usage directives, and remember that these are signals, not
-      technical enforcement.
+    answer: "That is a business choice. Allowing search and live AI retrieval can increase citations and referral traffic while reserving model training. State the preference clearly in robots.txt and Content-Signal or Content-Usage directives, and remember that these are signals, not technical enforcement."
   - question: "What structured data does a technical blog need?"
-    answer: >-
-      A practical baseline is WebSite, Person, Organization, BlogPosting,
-      BreadcrumbList, and WebPage or CollectionPage types. Add FAQPage only
-      when real questions and answers are visible on the page. Skip review,
-      rating, and price markup unless you have real data.
+    answer: "A practical baseline is WebSite, Person, Organization, BlogPosting, BreadcrumbList, and WebPage or CollectionPage types. Add FAQPage only when real questions and answers are visible on the page. Skip review, rating, and price markup unless you have real data."
 ---
+
+> **TL;DR:** Astro can support SEO and AEO well when pages ship crawlable HTML, one canonical origin, accurate structured data, a sitemap, RSS, `llms.txt`, and Markdown alternatives. Publish agent metadata only for services that exist, and use an edge Worker when real Markdown negotiation or search is needed.
 
 An Astro blog is fast by default, but speed alone does not make it discoverable. Search engines need clean URLs and structured meaning. AI answer engines and agents need content that is easy to retrieve, distinguish, and cite. This guide covers the patterns I use on this site: build-time files, structured data, and an optional edge layer for Markdown negotiation.
 
@@ -72,7 +50,7 @@ Then use those values everywhere: `astro.config.mjs` (`site`, `base`), layout ca
 
 The same build can be deployed with `SITE_URL=https://minemeraj.github.io` while a custom domain is pending, then rebuilt with `SITE_URL=https://shahriarrabbani.de` once DNS is live. One rule: canonical URLs must always match the host actually serving the page.
 
-## 2. Emit clean metadata in one layout
+### 2. Emit clean metadata in one layout
 
 Put title, description, canonical URL, robots directives, Open Graph, Twitter cards, RSS discovery, and JSON-LD in a single base layout. In Astro, a typical head contains:
 
@@ -96,7 +74,7 @@ Two details are easy to miss:
 - **Noindex pages must be consistent.** Tags, draft-thin archives, and the 404 page should not appear in the sitemap or `llms.txt`. If a page has `noindex`, do not advertise a Markdown alternate that only exists for indexed content.
 - **Structured data should be a graph.** One script with `@graph`, stable `@id` values, and references such as `author: { "@id": ".../#person" }` gives parsers a connected picture instead of isolated fragments.
 
-## 3. Use useful schema types, not exotic ones
+### 3. Use useful schema types, not exotic ones
 
 For this site the graph includes:
 
@@ -139,7 +117,7 @@ Then generate the rest after `astro build`:
 
 One pitfall: if a post-build script generates files, it must read the same `SITE_URL` and `SITE_BASE_PATH` environment variables as the Astro build. Otherwise the HTML says one domain and `llms.txt` says another.
 
-## 5. Publish real agent skills metadata
+### 5. Publish real agent skills metadata
 
 The Agent Skills discovery convention publishes an index at `/.well-known/agent-skills/index.json`. Each entry needs `name`, `type`, `description`, `url`, and a `sha256:` digest of the actual artifact. The index looks like this:
 
@@ -160,7 +138,7 @@ The Agent Skills discovery convention publishes an index at `/.well-known/agent-
 
 Generate the digest from the exact bytes of each `SKILL.md`. Serve the file with a Markdown content type. This is useful for agents that want a reusable procedure, such as a Spring Boot production review or this SEO checklist. It is not a substitute for the articles themselves.
 
-## 6. Add honest catalogs and headers
+### 6. Add honest catalogs and headers
 
 If you publish agent skills, an AI Catalog at `/.well-known/ai-catalog.json` can list them using the AI Catalog specification's `specVersion` and `entries` array. An API catalog at `/.well-known/api-catalog` can describe a real search endpoint. An edge runtime can also send `Link` headers pointing to those catalogs.
 
@@ -184,7 +162,7 @@ curl -sI -H "Accept: text/markdown" https://shahriarrabbani.de/blog/what-is-an-s
 curl -sI -H "Accept: text/html" https://shahriarrabbani.de/blog/what-is-an-sbom
 ```
 
-## 8. Add a real search endpoint if you claim one
+### 8. Add a real search endpoint if you claim one
 
 If the Worker exposes `/.well-known/search`, it should return useful Markdown for a query and advertise the supported query formats. A minimal response:
 
@@ -209,7 +187,7 @@ Markup matters less than whether the page answers the query. For every tutorial 
 
 For example, [What Is an SBOM and Why Should Your Team Care?](/blog/what-is-an-sbom) defines the term in the first sentence, [CycloneDX vs SPDX](/blog/cyclonedx-vs-spdx) starts with a direct recommendation, and the [SBOM topic hub](/topics/sbom) gathers the whole cluster.
 
-## 10. Verify after deployment
+### 10. Verify after deployment
 
 After each deploy:
 
@@ -219,7 +197,7 @@ After each deploy:
 4. Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 5. Test agent scanners, but read what they actually requested. A missing score may reflect a custom domain that is not live yet, not a missing feature.
 
-## What not to do
+### What not to do
 
 - Do not hand-write a static `robots.txt` that points at an old preview URL.
 - Do not put placeholder verification tokens or fabricated review markup in production.
@@ -233,6 +211,8 @@ After each deploy:
 - [Astro for Technical Content topic hub](/topics/astro)
 - [Astro for Technical Content course](/courses)
 - [Consulting and technical content support](/consulting)
+
+For focused help applying this workflow, see [consulting](/consulting).
 
 ## References
 

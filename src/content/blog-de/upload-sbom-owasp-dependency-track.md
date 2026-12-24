@@ -1,7 +1,7 @@
 ---
 title: "So lädst du eine SBOM in OWASP Dependency-Track hoch (UI und API)"
 meta_title: "SBOM in OWASP Dependency-Track hochladen"
-description: "Erstelle ein Projekt und lade eine CycloneDX-SBOM über die UI oder die REST-API in OWASP Dependency-Track hoch. Prüfe danach die Verarbeitung und verstehe, was als Nächstes passiert."
+description: "Erstelle ein Projekt und lade eine CycloneDX-SBOM per UI oder REST-API in OWASP Dependency-Track hoch. Prüfe die Verarbeitung und verstehe, was danach passiert."
 date: 2026-12-14T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-dependency-track.svg"
@@ -39,7 +39,15 @@ faqs:
       BOMs hochzuladen, und, falls du autoCreate=true nutzt, Projekte anzulegen.
       Sende ihn im Anfrage-Header X-Api-Key und bewahre ihn in einem Secret
       Store auf.
+  - question: "Welche Berechtigungen sollte ein Dependency-Track-API-Schlüssel haben?"
+    answer: >-
+      Erteile nur die Berechtigungen, die der Workflow braucht, üblicherweise
+      BOM-Upload und Projekterstellung bei autoCreate=true. Vermeide einen
+      Administratorschlüssel, bewahre den Schlüssel sicher auf und rotiere ihn,
+      wenn sich der Zugriff ändert.
 ---
+
+> **TL;DR:** Um eine SBOM in OWASP Dependency-Track hochzuladen, erstellst oder wählst du ein Projekt und nutzt dann die UI oder sendest eine Multipart-POST-Anfrage an `/api/v1/bom` mit einem API-Schlüssel. Der Upload ist asynchron: Bestätige, dass das BOM verarbeitet wurde, bevor du Befunde prüfst, und bewahre den API-Schlüssel in einem Secret Store auf.
 
 Um eine SBOM in OWASP Dependency-Track hochzuladen, erstellst oder wählst du ein Projekt und nutzt dann entweder die Aktion „BOM hochladen“ in der UI oder sendest eine Multipart-`POST`-Anfrage an `/api/v1/bom` mit deinem API-Schlüssel und der SBOM-Datei. Der Upload wird asynchron verarbeitet; eine erfolgreiche Anfrage bedeutet also nur, dass Dependency-Track die Datei angenommen hat.
 
@@ -56,7 +64,9 @@ Dependency-Track speichert die Komponenten aus deiner SBOM und bewertet sie fort
 
 Ein nützliches Denkmodell: Dein Build erzeugt das Inventar, und Dependency-Track behält es im Blick. Es beweist nicht, dass eine verwundbare Komponente in deiner Anwendung erreichbar oder ausnutzbar ist. Dieses Urteil braucht weiterhin eine Entwicklerin oder einen Entwickler mit Nachweisen.
 
-## Option 1: Über die UI hochladen
+## Upload-Methoden und Prüfung
+
+### Option 1: Über die UI hochladen
 
 Das ist der schnellste Weg, den Workflow auf einer lokalen Instanz kennenzulernen.
 
@@ -69,7 +79,7 @@ Das ist der schnellste Weg, den Workflow auf einer lokalen Instanz kennenzulerne
 
 Wenn die UI die Datei ablehnt, prüfe, ob die SBOM gültiges XML oder JSON ist und ob du das richtige Projekt ausgewählt hast. Eine Datei, die für ein anderes Projekt erzeugt wurde, kann technisch erfolgreich sein und trotzdem am falschen Produkt landen; wähle Namen und Versionen daher mit Bedacht.
 
-## Option 2: Über die REST-API hochladen
+### Option 2: Über die REST-API hochladen
 
 Für CI-Pipelines nutzt du die API. Du brauchst die Basis-URL deiner Dependency-Track-Instanz und einen API-Schlüssel.
 
@@ -78,8 +88,8 @@ Erstelle einen API-Schlüssel in der Dependency-Track-UI. Stelle sicher, dass se
 Setze die Werte als Umgebungsvariablen, damit der Schlüssel nicht in der Shell-Historie oder in committeten Dateien landet:
 
 ```bash
-export DT_URL=http://localhost:8080
-export DT_API_KEY=YOUR_API_KEY
+export DT_URL="http://localhost:8080"
+export DT_API_KEY="<your-api-key>"
 ```
 
 Dann lädst du die SBOM hoch:
@@ -110,7 +120,7 @@ Die Multipart-Felder sind der Teil, den es zu verstehen gilt:
 
 Eine Antwort im `200`-Bereich bedeutet, dass die Anfrage zur Verarbeitung angenommen wurde. Sie bedeutet nicht, dass bereits jede Komponente analysiert wurde. Gib dem Server Zeit und prüfe das Projekt dann in der UI oder über die API.
 
-## Prüfen, ob der Upload funktioniert hat
+### Prüfen, ob der Upload funktioniert hat
 
 Prüfe nach dem ersten Upload drei Dinge:
 
@@ -120,7 +130,9 @@ Prüfe nach dem ersten Upload drei Dinge:
 
 Wenn du eine Trainings- oder Testumgebung betreibst, lösche Testprojekte, wenn du fertig bist. Lege für die Produktion vorab fest, welches Team für welches Projekt und welche Version verantwortlich ist.
 
-## Den Upload in die CI einbinden
+## Automatisieren und Fehlerbehebung
+
+### Den Upload in die CI einbinden
 
 Manuelle Uploads sind zum Lernen in Ordnung. Eine Pipeline sollte die SBOM automatisch veröffentlichen. Zwei Regeln halten das sicher:
 
@@ -129,7 +141,7 @@ Manuelle Uploads sind zum Lernen in Ordnung. Eine Pipeline sollte die SBOM autom
 
 Ein vollständiges GitHub-Actions-Beispiel steht in [Spring-Boot-CI mit GitHub Actions, die eine SBOM veröffentlicht](/de/blog/spring-boot-github-actions-sbom).
 
-## Nach dem Upload: vom Befund zur Entscheidung
+### Nach dem Upload: vom Befund zur Entscheidung
 
 Sobald Dependency-Track einen Befund meldet, widerstehe der Versuchung, die Warnung als Schlussfolgerung zu behandeln. Eine praktische Untersuchung fragt:
 
@@ -141,7 +153,7 @@ Sobald Dependency-Track einen Befund meldet, widerstehe der Versuchung, die Warn
 
 Halte Verantwortliche, Nachweise, Entscheidung und Korrekturversion schriftlich fest. Der Trainings-Workflow in [Von der SBOM zur Reaktion auf Schwachstellen](/de/blog/from-sbom-to-vulnerability-response) zeigt, wie man Erkennung und Beurteilung getrennt hält.
 
-## Häufige Upload-Fehler beheben
+### Häufige Upload-Fehler beheben
 
 - **`401` oder `403`:** Der API-Schlüssel fehlt, wurde widerrufen oder hat keine Berechtigung für den BOM-Upload oder das Anlegen von Projekten.
 - **`400` oder Formatfehler:** Die Datei ist keine gültige SBOM oder das Upload-Feld ist falsch. Prüfe die Datei erneut mit einem JSON-Parser oder einem CycloneDX-Validierungswerkzeug.
@@ -155,6 +167,8 @@ Halte Verantwortliche, Nachweise, Entscheidung und Korrekturversion schriftlich 
 - [So erzeugst du eine CycloneDX-SBOM für eine Spring-Boot-App mit Maven](/de/blog/generate-cyclonedx-sbom-spring-boot-maven)
 - [Dependency-Track vs. Dependency-Check](/de/blog/dependency-track-vs-dependency-check)
 - [Themenhub SBOM und Sicherheit der Software-Lieferkette](/de/topics/sbom)
+
+Für fokussierte Unterstützung bei der Umsetzung dieses Workflows lesen Sie [Beratung](/de/consulting).
 
 ## Referenzen
 

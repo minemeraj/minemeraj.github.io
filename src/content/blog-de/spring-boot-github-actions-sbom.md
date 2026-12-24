@@ -1,7 +1,7 @@
 ---
 title: "Spring-Boot-CI mit GitHub Actions: SBOM veröffentlichen"
 meta_title: "Spring Boot GitHub Actions CI mit SBOM"
-description: "Ein vollständiger GitHub-Actions-Workflow, der ein Spring-Boot-Maven-Projekt baut und testet, das CycloneDX-SBOM archiviert und es von vertrauenswürdigen Branches aus in OWASP Dependency-Track hochlädt."
+description: "GitHub Actions baut und testet ein Spring-Boot-Maven-Projekt, archiviert ein CycloneDX-SBOM, lädt es von vertrauenswürdigen Branches in Dependency-Track hoch."
 date: 2026-12-21T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-github-actions-sbom.svg"
@@ -41,7 +41,15 @@ faqs:
       Wenn du ein Gate möchtest, lege fest, welche Policy oder welcher
       Schweregrad ein Release blockiert und wie mit False Positives oder nicht
       anwendbaren Funden umgegangen wird.
+  - question: "Enthält das SBOM-Artefakt Testabhängigkeiten?"
+    answer: >-
+      Nur, wenn das Plugin dafür konfiguriert ist, sie einzubeziehen. Das
+      Beispiel erzeugt ein SBOM aus dem Produktions-Build; setze
+      includeTestScope bewusst, wenn du Testabhängigkeiten brauchst, und
+      dokumentiere, was das SBOM abdeckt.
 ---
+
+> **TL;DR:** Ein GitHub-Actions-Workflow kann ein Spring-Boot-Maven-Projekt bauen und testen, im selben Build ein CycloneDX-SBOM erzeugen, es als Artefakt archivieren und nur von vertrauenswürdigen Branches aus in Dependency-Track hochladen. Bewahre URLs und API-Schlüssel in Secrets auf und lege eine Triage-Policy fest, bevor Builds bei Funden fehlschlagen.
 
 Eine nützliche CI-Pipeline für einen Spring-Boot-Service baut und testet die Anwendung, erzeugt ein CycloneDX-SBOM aus demselben Build, bewahrt das SBOM mit den Release-Nachweisen auf und sendet es an OWASP Dependency-Track, wenn der Commit auf einem vertrauenswürdigen Branch liegt. GitHub Actions kann all das in einem kleinen Workflow erledigen.
 
@@ -107,19 +115,21 @@ jobs:
 
 Das ist der Kern. Die folgenden Details erklären, warum jeder Baustein vorhanden ist und wo du ihn anpassen kannst.
 
-## Warum `mvn -B clean verify`?
+## Entscheidungen zum Workflow-Design
+
+### Warum `mvn -B clean verify`?
 
 `verify` durchläuft den vollständigen Maven-Lebenszyklus bis zu den Integrationsprüfungen und schließt die Phase `package` ein. Da das CycloneDX-Maven-Plugin an `package` gebunden ist, entsteht das SBOM in demselben Build, der das Artefakt kompiliert und testet. `clean` verhindert, dass eine alte `target/bom.json` nach einem fehlgeschlagenen oder geänderten Build hochgeladen wird. Wenn du jeden Upload des erzeugten Artefakts mit `if-no-files-found: error` versiehst, erkennst du ein fehlendes SBOM sofort, statt es erst Wochen später zu bemerken.
 
 Verwende die Java-Version, auf die dein Service tatsächlich abzielt. `21` ist eine konservative LTS-Wahl für aktuelle Spring-Boot-Projekte; passe den Wert an deine Build-Konfiguration an.
 
-## Warum das SBOM als Artefakt hochladen?
+### Warum das SBOM als Artefakt hochladen?
 
 Der Upload zu Dependency-Track kann wegen Netzwerkproblemen fehlschlagen oder bei Pull Requests übersprungen werden. Durch den Artefakt-Schritt bleibt das SBOM dennoch für Audits und Fehlersuche jedem Workflow-Lauf zugeordnet. Die Aufbewahrungsdauer ist auf 90 Tage gesetzt. Dein Release-Prozess kann einen längeren Zeitraum oder die Speicherung zusammen mit dem Release in einem Objektspeicher erfordern.
 
 Wenn du Releases veröffentlichst, kannst du `target/bom.json` auch an ein GitHub-Release anhängen oder in eine Artefakt-Registry pushen. Die wichtige Regel lautet: SBOM und JAR müssen aus demselben Commit und demselben Build stammen.
 
-## Warum nur von main hochladen?
+### Warum nur von main hochladen?
 
 Zwei Gründe:
 
@@ -139,7 +149,7 @@ Der Workflow übergibt die Secrets über `env` an den Job. Die `if`-Bedingung pr
 
 Wenn du eine selbst gehostete Dependency-Track-Instanz hinter einem privaten Netzwerk nutzt, kann ein gehosteter GitHub-Runner sie nicht erreichen. Verwende einen selbst gehosteten Runner oder einen sicheren Tunnel mit eigenen Zugriffskontrollen.
 
-## Prüfen, ob Uploads funktioniert haben
+### Prüfen, ob Uploads funktioniert haben
 
 Ein erfolgreicher curl-Aufruf bedeutet nur, dass Dependency-Track das SBOM zur Verarbeitung angenommen hat. Verarbeitung und Schwachstellenanalyse laufen asynchron. Stelle sicher, dass:
 
@@ -169,12 +179,14 @@ Bevor du dich in einer Umgebung mit hohen Sicherheitsanforderungen darauf verlä
 - Lade SBOMs sowohl von Release-Branches als auch von main hoch.
 - Baue Container-Images aus demselben Commit und erzeuge ein separates SBOM für das Image, einschließlich Betriebssystempaketen.
 
-## Verwandte Anleitungen
+### Verwandte Anleitungen
 
 - [So erzeugst du mit Maven ein CycloneDX-SBOM für eine Spring-Boot-App](/de/blog/generate-cyclonedx-sbom-spring-boot-maven)
 - [Checkliste für die Produktionsreife von Spring Boot](/de/blog/spring-boot-production-readiness-checklist)
 - [Vom SBOM zur Reaktion auf Schwachstellen](/de/blog/from-sbom-to-vulnerability-response)
 - [Themen-Hub Software Supply Chain Security](/de/topics/sbom)
+
+Für fokussierte Unterstützung bei der Umsetzung dieses Workflows lesen Sie [Beratung](/de/consulting).
 
 ## Referenzen
 

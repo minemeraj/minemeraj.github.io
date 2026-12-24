@@ -27,16 +27,20 @@ No daemon or automatic hook is configured yet.
 
 <!-- BEGIN:article-writing-rules -->
 
-# Technical articles: ALWAYS use both writing skills
+# Technical articles: ALWAYS use writing skills
 
 Before writing, rewriting, or expanding any technical article, especially Java,
 Spring Boot, SBOM, vulnerability-management, AI-engineering, or consulting
-articles, read and use both local skills:
+articles, read `.agents/skills/seo-aeo-blog-writer/SKILL.md` and use this order:
 
 1. `.agents/skills/technical-writing/SKILL.md` — technical accuracy, audience,
    structure, runnable code, verification, and review.
 2. `.agents/skills/seo-aeo-blog-writer/SKILL.md` — search intent, answer-first
    structure, head metadata, internal links, FAQ coverage, and conversion path.
+3. `.agents/skills/avoid-ai-writing/SKILL.md` — final prose pass for AI-writing
+   tells. Optional `content-humanizer` only when voice/rhythm is still weak.
+
+Full repeatable workflow: `docs/article-workflow.md`.
 
 Use them in this order:
 
@@ -45,12 +49,16 @@ Use them in this order:
 2. Shape the technical content with `technical-writing`: complete runnable
    examples, prerequisites, expected output, limitations, and references.
 3. Apply `seo-aeo-blog-writer` for the final page: title/meta description,
-   direct-answer TL;DR, scannable H2/H3 structure, FAQ, internal links, and a
-   restrained next step. Keep technical accuracy above template rules.
-4. Keep honesty constraints: no fake statistics, clients, testimonials,
+   direct-answer TL;DR, 4–6 H2 sections, H3 only inside H2, 5 genuine FAQs,
+   internal links, and a restrained next step. Astro layout owns the H1; never
+   add an H1 inside Markdown. Keep technical accuracy above template rules.
+4. Run `avoid-ai-writing` as the last prose pass. Remove filler, hedging, hype,
+   and generic conclusions. Never change code, commands, facts, versions, or
+   citations in this pass.
+5. Keep honesty constraints: no fake statistics, clients, testimonials,
    certifications, benchmark results, or universal security claims. Do not add
    a CTA or FAQ just to satisfy a template if it would be misleading.
-5. For this site's bilingual setup, update both the English and German article
+6. For this site's bilingual setup, update both the English and German article
    pairs under `src/content/blog/` and `src/content/blog-de/` with matching slug,
    categories, tags, dates, and localized SVG cover. Then run `pnpm check` and
    `SITE_URL=https://shahriarrabbani.de SITE_BASE_PATH=/ pnpm build`.

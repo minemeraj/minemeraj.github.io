@@ -17,27 +17,18 @@ keywords:
 draft: false
 faqs:
   - question: "What is OWASP Dependency-Track?"
-    answer: >-
-      OWASP Dependency-Track is an open-source platform that ingests software
-      bills of materials, tracks the components they contain, and monitors those
-      components for new vulnerability intelligence. It is designed for
-      continuous component analysis rather than one-time project scans.
+    answer: "OWASP Dependency-Track is an open-source platform that ingests software bills of materials, tracks the components they contain, and monitors those components for new vulnerability intelligence. It is designed for continuous component analysis rather than one-time project scans."
   - question: "Which SBOM formats can Dependency-Track ingest?"
-    answer: >-
-      Dependency-Track supports CycloneDX and SPDX formats. CycloneDX JSON is the
-      most common choice for teams already using the CycloneDX Maven Plugin or
-      other CycloneDX generators.
+    answer: "Dependency-Track supports CycloneDX and SPDX formats. CycloneDX JSON is the most common choice for teams already using the CycloneDX Maven Plugin or other CycloneDX generators."
   - question: "Does a successful upload mean the SBOM has been analyzed?"
-    answer: >-
-      Not immediately. The API accepts the SBOM for processing and analysis runs
-      asynchronously. Check the project in the UI, or query it through the API,
-      after giving the server time to process the file.
+    answer: "Not immediately. The API accepts the SBOM for processing and analysis runs asynchronously. Check the project in the UI, or query it through the API, after giving the server time to process the file."
   - question: "Do I need an API key to upload an SBOM by API?"
-    answer: >-
-      Yes. Create an API key in Dependency-Track with permission to upload BOMs
-      and, if you use autoCreate=true, create projects. Send it in the X-Api-Key
-      request header and keep it in a secret store.
+    answer: "Yes. Create an API key in Dependency-Track with permission to upload BOMs and, if you use autoCreate=true, create projects. Send it in the X-Api-Key request header and keep it in a secret store."
+  - question: "Which permissions should a Dependency-Track API key have?"
+    answer: "Grant only the permissions the workflow needs, usually BOM upload and project creation when using autoCreate=true. Avoid using an administrator key, store the key securely, and rotate it when access changes."
 ---
+
+> **TL;DR:** To upload an SBOM to OWASP Dependency-Track, create or select a project, then use the UI or send a multipart POST to `/api/v1/bom` with an API key. Upload is asynchronous: confirm the BOM was processed before reviewing findings, and keep the API key in a secret store.
 
 To upload an SBOM to OWASP Dependency-Track, create or select a project, then either use the Upload BOM action in the UI or send a multipart `POST` request to `/api/v1/bom` with your API key and the SBOM file. The upload is processed asynchronously, so a successful request only means Dependency-Track accepted the file.
 
@@ -54,7 +45,9 @@ Dependency-Track stores the components from your SBOM and continuously evaluates
 
 A useful mental model: your build produces the inventory, and Dependency-Track keeps watch over it. It does not prove that a vulnerable component is reachable or exploitable in your application. That judgment still needs an engineer with evidence.
 
-## Option 1: Upload through the UI
+## Upload methods and verification
+
+### Option 1: Upload through the UI
 
 This is the fastest way to see the workflow on a local instance.
 
@@ -67,7 +60,7 @@ This is the fastest way to see the workflow on a local instance.
 
 If the UI rejects the file, check that the SBOM is valid XML or JSON and that you selected the correct project. A file generated for a different project can succeed technically while attaching to the wrong product, so keep names and versions deliberate.
 
-## Option 2: Upload through the REST API
+### Option 2: Upload through the REST API
 
 For CI pipelines, use the API. You need the base URL of your Dependency-Track instance and an API key.
 
@@ -76,8 +69,8 @@ Create an API key in the Dependency-Track UI. Make sure its team has permission 
 Set the values as environment variables so the key does not end up in shell history or committed files:
 
 ```bash
-export DT_URL=http://localhost:8080
-export DT_API_KEY=YOUR_API_KEY
+export DT_URL="http://localhost:8080"
+export DT_API_KEY="<your-api-key>"
 ```
 
 Then upload the SBOM:
@@ -108,7 +101,7 @@ The multipart fields are the part worth understanding:
 
 A `200`-range response means the request was accepted for processing. It does not mean every component has been analyzed already. Give the server time, then inspect the project in the UI or through the API.
 
-## Verify that the upload worked
+### Verify that the upload worked
 
 Check three things after the first upload:
 
@@ -118,7 +111,9 @@ Check three things after the first upload:
 
 If you are running a training or test environment, delete test projects when you are done. For production, decide upfront which team owns each project and version.
 
-## Put the upload in CI
+## Automate and troubleshoot
+
+### Put the upload in CI
 
 Manual uploads are fine for learning. A pipeline should publish the SBOM automatically. Two rules keep this safe:
 
@@ -127,7 +122,7 @@ Manual uploads are fine for learning. A pipeline should publish the SBOM automat
 
 A complete GitHub Actions example is in [Spring Boot CI with GitHub Actions That Publishes an SBOM](/blog/spring-boot-github-actions-sbom).
 
-## After the upload: from finding to decision
+### After the upload: from finding to decision
 
 Once Dependency-Track reports a finding, resist the urge to treat the alert as a conclusion. A practical investigation asks:
 
@@ -139,7 +134,7 @@ Once Dependency-Track reports a finding, resist the urge to treat the alert as a
 
 Write down the owner, evidence, decision, and remediation version. The training workflow in [From SBOM to Vulnerability Response](/blog/from-sbom-to-vulnerability-response) shows how to keep detection and judgment separate.
 
-## Troubleshooting common upload errors
+### Troubleshooting common upload errors
 
 - **`401` or `403`:** the API key is missing, revoked, or lacks permission for BOM upload or project creation.
 - **`400` or format errors:** the file is not a valid SBOM, or the upload field is wrong. Re-check the file with a JSON parser or CycloneDX validation tool.
@@ -153,6 +148,8 @@ Write down the owner, evidence, decision, and remediation version. The training 
 - [How to Generate a CycloneDX SBOM for a Spring Boot App with Maven](/blog/generate-cyclonedx-sbom-spring-boot-maven)
 - [Dependency-Track vs Dependency-Check](/blog/dependency-track-vs-dependency-check)
 - [SBOM and Software Supply Chain Security topic hub](/topics/sbom)
+
+For focused help applying this workflow, see [consulting](/consulting).
 
 ## References
 

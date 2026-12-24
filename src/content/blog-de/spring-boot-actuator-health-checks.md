@@ -1,7 +1,7 @@
 ---
 title: "Spring Boot Actuator Health Checks für die Produktion"
 meta_title: "Spring Boot Actuator Health Checks: Leitfaden"
-description: "Liveness- und Readiness-Probes aktivieren, Actuator-Health sicher exponieren und verstehen, was Health-Indikatoren in einem Spring-Boot-Service aussagen – und was nicht."
+description: "Liveness- und Readiness-Probes aktivieren, Actuator-Health sicher exponieren und erfahren, was Health-Indikatoren in Spring Boot aussagen – und was nicht."
 date: 2026-12-15T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-actuator-health.svg"
@@ -42,7 +42,16 @@ faqs:
       sichern Sie den Endpunkt ab. Für öffentliche oder nicht authentifizierte
       Probe-Aufrufer geben Sie nur den aggregierten Status zurück, nicht
       Komponentennamen oder Fehlerdetails.
+  - question: "Kann Readiness fehlschlagen, während Liveness gesund bleibt?"
+    answer: >-
+      Ja. Ein vorübergehendes Abhängigkeitsproblem sollte normalerweise
+      Readiness fehlschlagen lassen, damit die Instanz keinen Traffic mehr
+      erhält, während Liveness gesund bleibt. Wenn auch Liveness fehlschlägt,
+      startet der Orchestrator gesunde Prozesse neu, ohne die Abhängigkeit zu
+      beheben.
 ---
+
+> **TL;DR:** Spring Boot Actuator Health Checks exponieren einen Standard-Endpunkt für Liveness- und Readiness-Entscheidungen. Liveness fragt, ob ein Prozess neu gestartet werden sollte; Readiness fragt, ob eine Instanz Traffic erhalten soll. Exponiere nur die benötigten Endpunkte, beschränke den Detailzugriff und teste Probes vor der Produktion.
 
 Spring Boot Actuator Health Checks geben Ihrer Plattform einen Standardweg, um zu fragen, ob ein Service lebt und ob er Traffic erhalten soll. Fügen Sie `spring-boot-starter-actuator` hinzu, aktivieren Sie Probes, exponieren Sie den Health-Endpunkt und halten Sie detaillierte Health-Informationen von anonymen Aufrufern fern.
 
@@ -104,7 +113,9 @@ Readiness kann vorübergehend fehlschlagen, ohne dass etwas neu gestartet wird. 
 
 Deshalb sind Liveness-Prüfungen bewusst knapp gehalten. Die Standard-Liveness-Gruppe spiegelt in erster Linie den internen Liveness-Zustand der Anwendung wider. Readiness kann zusätzliche Health-Beiträge enthalten, je nachdem, wie Sie Gruppen konfigurieren.
 
-## Ein sicherer eigener Health-Indikator
+## Health-Checks entwerfen und exponieren
+
+### Ein sicherer eigener Health-Indikator
 
 Manchmal möchten Sie doch eine Abhängigkeitsprüfung in Readiness. Eine Anwendung, die ohne ein lokales Modell oder einen benötigten internen Service keine Anfragen bedienen kann, könnte sich beispielsweise als nicht bereit markieren, wenn diese Abhängigkeit nicht verfügbar ist.
 
@@ -162,7 +173,7 @@ management:
 
 Prüfen Sie die Eigenschaftsnamen anhand der Spring-Boot-Version, die Sie verwenden, und testen Sie dann beide Endpunkte, während Sie die Abhängigkeit stoppen und starten. Ein Readiness-Endpunkt, der sich nie ändert, tut nichts Nützliches.
 
-## Nicht jede Abhängigkeit in Liveness aufnehmen
+### Nicht jede Abhängigkeit in Liveness aufnehmen
 
 Ein typischer Produktionsfehler sieht so aus:
 
@@ -180,7 +191,7 @@ Vermeiden Sie außerdem:
 - **Secret-Lecks:** detaillierte Fehlermeldungen oder Verbindungszeichenfolgen in einer anonymen Antwort.
 - **Unbegrenzte Prüfungen:** Health-Prüfungen ohne Timeouts, die sich unter Last aufstauen.
 
-## Zugriff auf Health-Details einschränken
+### Zugriff auf Health-Details einschränken
 
 `show-details: when-authorized` liefert Details nur an Aufrufer, die Spring Security als autorisiert betrachtet. Ohne konfigurierte Sicherheit behandeln Sie den Endpunkt als öffentlich und halten Details verborgen. Wenn nur ein Load Balancer den Endpunkt aufrufen soll, schränken Sie ihn per Netzwerkrichtlinie ein oder exponieren Sie Actuator auf einem separaten Management-Port:
 
@@ -192,7 +203,7 @@ management:
 
 Das ist ein nützlicher Standard auf virtuellen Maschinen und in Containernetzwerken, in denen der Management-Port nicht öffentlich erreichbar gemacht wird. In Kubernetes binden Sie den Management-Port an den Pod und prüfen ihn lokal.
 
-## Was Actuator Health Ihnen nicht sagt
+### Was Actuator Health Ihnen nicht sagt
 
 Actuator Health ist ein Liveness- und Readiness-Signal für die Infrastruktur. Es ist keine vollständige Observability-Strategie:
 
@@ -220,7 +231,9 @@ Wenn Sie Kubernetes verwenden, prüfen Sie, ob `initialDelaySeconds`, `periodSec
 - [Spring Boot CI mit GitHub Actions inklusive SBOM-Veröffentlichung](/de/blog/spring-boot-github-actions-sbom)
 - [Themenportal Spring Boot in der Produktion](/de/topics/spring-boot)
 
-## Weiterführende Quellen
+Für fokussierte Unterstützung bei der Umsetzung dieses Workflows lesen Sie [Beratung](/de/consulting).
+
+## Referenzen
 
 - [Spring Boot Actuator Endpunkte](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html)
 - [Spring Boot Health-Gruppen und Probes](https://docs.spring.io/spring-boot/reference/actuator/observability.html)

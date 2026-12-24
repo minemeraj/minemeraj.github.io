@@ -1,7 +1,7 @@
 ---
 title: "Dependency-Track vs Dependency-Check: Continuous or Build-Time?"
 meta_title: "Dependency-Track vs Dependency-Check"
-description: "Compare OWASP Dependency-Track and OWASP Dependency-Check: when a continuous SBOM monitoring platform fits, when a build-time scanner fits, and how to use them together."
+description: "Compare OWASP Dependency-Track and Dependency-Check: when continuous SBOM monitoring fits, when a build-time scanner fits, and how to use them together."
 date: 2026-12-19T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/tutorial-dependency-track-vs-check.svg"
@@ -16,38 +16,26 @@ keywords:
 draft: false
 faqs:
   - question: "What is the difference between Dependency-Track and Dependency-Check?"
-    answer: >-
-      OWASP Dependency-Check is a scanner that analyzes dependencies during a
-      build or scheduled run and reports known vulnerable components.
-      OWASP Dependency-Track is a server platform that ingests SBOMs, stores
-      component inventories for many projects and versions, and continuously
-      monitors them for new advisories.
+    answer: "OWASP Dependency-Check is a scanner that analyzes dependencies during a build or scheduled run and reports known vulnerable components. OWASP Dependency-Track is a server platform that ingests SBOMs, stores component inventories for many projects and versions, and continuously monitors them for new advisories."
   - question: "Is Dependency-Track a replacement for Dependency-Check?"
-    answer: >-
-      Not exactly. They solve different problems. Dependency-Track fits
-      portfolio-level continuous monitoring from SBOMs. Dependency-Check fits
-      a self-contained check inside a build or on a machine without a
-      platform. Some teams use one, and some combine scanners with
-      Dependency-Track.
+    answer: "Not exactly. They solve different problems. Dependency-Track fits portfolio-level continuous monitoring from SBOMs. Dependency-Check fits a self-contained check inside a build or on a machine without a platform. Some teams use one, and some combine scanners with Dependency-Track."
   - question: "Does OWASP Dependency-Track scan source code?"
-    answer: >-
-      Dependency-Track analyzes the components declared in uploaded SBOMs; it
-      is not a source-code vulnerability scanner or a reachability analyzer.
-      It answers which known vulnerabilities and policy violations apply to
-      the components you told it about.
+    answer: "Dependency-Track analyzes the components declared in uploaded SBOMs; it is not a source-code vulnerability scanner or a reachability analyzer. It answers which known vulnerabilities and policy violations apply to the components you told it about."
   - question: "Which one should a small team start with?"
-    answer: >-
-      If you already generate SBOMs and need to keep watching releases for new
-      advisories, Dependency-Track gives the most value over time. If you only
-      need a quick build-time check and cannot operate a server, start with a
-      scanner, and keep the generated SBOM archived for later monitoring.
+    answer: "If you already generate SBOMs and need to keep watching releases for new advisories, Dependency-Track gives the most value over time. If you only need a quick build-time check and cannot operate a server, start with a scanner, and keep the generated SBOM archived for later monitoring."
+  - question: "Can Dependency-Track ingest SBOMs from other generators?"
+    answer: "Yes. Dependency-Track ingests supported SBOM formats such as CycloneDX and SPDX, regardless of which build plugin or generator produced the file. The SBOM still needs to describe components accurately."
 ---
+
+> **TL;DR:** Dependency-Check is a scanner that analyzes dependencies during a build or scheduled run. Dependency-Track ingests SBOMs and monitors component inventories continuously across projects and versions. They solve different problems and often work well together.
 
 OWASP Dependency-Track and OWASP Dependency-Check sound similar, belong to the same foundation, and are often mentioned together. They are not competitors in the simple sense: one is primarily a continuous SBOM monitoring platform, and the other is primarily a dependency scanner.
 
 The short answer: use Dependency-Check when you need a scan inside a build or on a standalone machine; use Dependency-Track when you want to upload SBOMs and keep monitoring every project version for new advisories over time. Many mature teams do the second and keep fast checks in CI.
 
-## What OWASP Dependency-Check does
+## What each tool does
+
+### What OWASP Dependency-Check does
 
 Dependency-Check is a software composition analysis tool. It examines project dependencies and identifies components with known, published vulnerabilities. It is commonly run as a command-line tool, a Maven or Gradle step, or a CI job. It can fail builds when a configured severity threshold is exceeded and produce reports for engineers.
 
@@ -64,7 +52,7 @@ Its limits come from the same design:
 - Data sources and suppression files need configuration and maintenance.
 - Running scans for many branches and many released versions produces results, not necessarily a portfolio view.
 
-## What OWASP Dependency-Track does
+### What OWASP Dependency-Track does
 
 Dependency-Track is a platform that ingests SBOMs, usually CycloneDX or SPDX, and associates them with projects and versions. It stores the component inventory and continuously evaluates it against vulnerability intelligence and configurable policies.
 
@@ -97,7 +85,7 @@ If you need the upload path, [How to Upload an SBOM to OWASP Dependency-Track](/
 | Needs a server? | No | Yes |
 | Historical advisory coverage | Results reflect the scan time | Re-evaluates stored components over time |
 
-## Do they replace each other?
+### Do they replace each other?
 
 Not really. A scanner can fail a pull request quickly; a monitoring platform tells you which released products are affected when a new CVE appears. Teams that replace both with the other usually notice the gap:
 
@@ -111,7 +99,7 @@ A common setup is:
 3. Optionally run a fast scanner check in pull requests.
 4. Review new Dependency-Track findings, investigate, and document decisions.
 
-## Where do dependency-exclusion lists fit?
+### Where do dependency-exclusion lists fit?
 
 Suppression files are useful when a finding is verified as a false positive or not applicable. They are dangerous as a permanent silencer. A suppression should have an owner, a reason, and ideally a review date. On a monitoring platform, prefer documented triage with supporting evidence so the next engineer understands why a finding was closed.
 
@@ -125,6 +113,8 @@ If your team releases one internal application and has no platform yet:
 4. When the number of releases or projects grows, import those SBOMs into Dependency-Track and continuously monitor them.
 
 The [Spring Boot CI workflow](/blog/spring-boot-github-actions-sbom) shows SBOM generation and upload in GitHub Actions. The [SBOM topic hub](/topics/sbom) collects the full set of guides.
+
+For focused help applying this workflow, see [consulting](/consulting).
 
 ## References
 

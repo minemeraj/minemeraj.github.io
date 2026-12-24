@@ -16,30 +16,18 @@ keywords:
 draft: false
 faqs:
   - question: "What is the Spring Boot Actuator health endpoint?"
-    answer: >-
-      It is an HTTP endpoint exposed by Spring Boot Actuator, usually at
-      /actuator/health, that aggregates the status of registered health
-      indicators. With probes enabled, /actuator/health/liveness and
-      /actuator/health/readiness provide separate answers for restart and
-      traffic-routing decisions.
+    answer: "It is an HTTP endpoint exposed by Spring Boot Actuator, usually at /actuator/health, that aggregates the status of registered health indicators. With probes enabled, /actuator/health/liveness and /actuator/health/readiness provide separate answers for restart and traffic-routing decisions."
   - question: "What is the difference between liveness and readiness?"
-    answer: >-
-      Liveness answers whether the process should be restarted. Readiness
-      answers whether the instance should receive traffic. A temporary
-      downstream outage should normally make an instance not ready, while a
-      deadlocked process should fail liveness.
+    answer: "Liveness answers whether the process should be restarted. Readiness answers whether the instance should receive traffic. A temporary downstream outage should normally make an instance not ready, while a deadlocked process should fail liveness."
   - question: "Should I include database checks in the liveness probe?"
-    answer: >-
-      Usually no. If every instance fails liveness when the database is down,
-      the orchestrator restarts all instances without fixing the database. Put
-      shared dependency problems in readiness, alerting, or a dedicated
-      indicator that matches your operational design.
+    answer: "Usually no. If every instance fails liveness when the database is down, the orchestrator restarts all instances without fixing the database. Put shared dependency problems in readiness, alerting, or a dedicated indicator that matches your operational design."
   - question: "How do I hide health details in production?"
-    answer: >-
-      Set management.endpoint.health.show-details=when-authorized and secure the
-      endpoint. For public or unauthenticated probe callers, return only the
-      aggregate status rather than component names and error details.
+    answer: "Set management.endpoint.health.show-details=when-authorized and secure the endpoint. For public or unauthenticated probe callers, return only the aggregate status rather than component names and error details."
+  - question: "Can readiness fail while liveness stays healthy?"
+    answer: "Yes. A temporary dependency problem should normally fail readiness so the instance stops receiving traffic while liveness stays healthy. If liveness fails too, the orchestrator restarts healthy processes without fixing the dependency."
 ---
+
+> **TL;DR:** Spring Boot Actuator health checks expose a standard endpoint for liveness and readiness decisions. Liveness asks whether a process should be restarted; readiness asks whether an instance should receive traffic. Expose only the endpoints you need, restrict detail access, and test probes before production.
 
 Spring Boot Actuator health checks give your platform a standard way to ask whether a service is alive and whether it should receive traffic. Add `spring-boot-starter-actuator`, enable probes, expose the health endpoint, and keep detailed health information away from anonymous callers.
 
@@ -101,7 +89,9 @@ Readiness can fail temporarily without restarting anything. Liveness should fail
 
 That is why liveness checks are deliberately small. The default liveness group primarily reflects the application's internal liveness state. Readiness can include additional health contributors, depending on how you configure groups.
 
-## A safe custom health indicator
+## Designing and exposing health checks
+
+### A safe custom health indicator
 
 Sometimes you do want a dependency check in readiness. For example, an application that cannot serve requests without a local model or a required internal service might mark itself not ready when that dependency is unavailable.
 
@@ -159,7 +149,7 @@ management:
 
 Confirm the property names against the Spring Boot version you use, then test both endpoints while stopping and starting the dependency. A readiness endpoint that never changes is not doing anything useful.
 
-## Don't put every dependency in liveness
+### Don't put every dependency in liveness
 
 A common production failure looks like this:
 
@@ -177,7 +167,7 @@ Also avoid:
 - **Secret leakage:** detailed error messages or connection strings in an anonymous response.
 - **Unbounded work:** health checks without timeouts that pile up under load.
 
-## Restrict access to health details
+### Restrict access to health details
 
 `show-details: when-authorized` returns details only to callers Spring Security considers authorized. Without security configured, treat the endpoint as public and keep details hidden. If only a load balancer should call the endpoint, restrict it with network policy or expose Actuator on a separate management port:
 
@@ -189,7 +179,7 @@ management:
 
 That is a useful default on virtual machines and container networks where the management port is not published publicly. In Kubernetes, bind the management port to the pod and probe it locally.
 
-## What Actuator health does not tell you
+### What Actuator health does not tell you
 
 Actuator health is a liveness and readiness signal for infrastructure. It is not a full observability strategy:
 
@@ -216,6 +206,8 @@ If you use Kubernetes, check that `initialDelaySeconds`, `periodSeconds`, `timeo
 - [Spring Boot Production Readiness Checklist](/blog/spring-boot-production-readiness-checklist)
 - [Spring Boot CI with GitHub Actions That Publishes an SBOM](/blog/spring-boot-github-actions-sbom)
 - [Spring Boot in Production topic hub](/topics/spring-boot)
+
+For focused help applying this workflow, see [consulting](/consulting).
 
 ## References
 

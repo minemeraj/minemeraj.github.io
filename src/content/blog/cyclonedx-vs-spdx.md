@@ -1,7 +1,7 @@
 ---
 title: "CycloneDX vs SPDX: Which SBOM Format Should You Use?"
 meta_title: "CycloneDX vs SPDX: SBOM Format Comparison"
-description: "Compare the two most common SBOM formats, CycloneDX and SPDX, including their origins, data models, security features, license focus, and how to choose for a Java or Maven team."
+description: "Compare CycloneDX and SPDX SBOM formats: origins, data models, security and license focus, and how to choose one for a Java or Maven team."
 date: 2026-12-17T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/tutorial-cyclonedx-vs-spdx.svg"
@@ -16,33 +16,18 @@ keywords:
 draft: false
 faqs:
   - question: "What is the main difference between CycloneDX and SPDX?"
-    answer: >-
-      CycloneDX is designed around software security and component inventory,
-      including vulnerability, VEX, and threat modeling use cases. SPDX began
-      as a license and compliance format and has grown into a full SBOM
-      standard covering packages, files, relationships, and licenses. Both
-      are open standards and both are accepted by common SBOM tools.
+    answer: "CycloneDX is designed around software security and component inventory, including vulnerability, VEX, and threat modeling use cases. SPDX began as a license and compliance format and has grown into a full SBOM standard covering packages, files, relationships, and licenses. Both are open standards and both are accepted by common SBOM tools."
   - question: "Which SBOM format is better for Java and Maven projects?"
-    answer: >-
-      CycloneDX is a pragmatic default for Maven and Spring Boot teams because
-      the CycloneDX Maven Plugin binds directly to the build and emits JSON or
-      XML that tools such as OWASP Dependency-Track ingest. Choose SPDX when
-      your customer, regulator, or open source compliance program specifically
-      requires it.
+    answer: "CycloneDX is a pragmatic default for Maven and Spring Boot teams because the CycloneDX Maven Plugin binds directly to the build and emits JSON or XML that tools such as OWASP Dependency-Track ingest. Choose SPDX when your customer, regulator, or open source compliance program specifically requires it."
   - question: "Can I convert an SBOM from CycloneDX to SPDX?"
-    answer: >-
-      Conversion tools such as cyclonedx-cli can translate between formats,
-      but the mapping is not always lossless. Security-focused fields,
-      extensions, and license details may be dropped or represented
-      differently. Validate the converted document with its consumers before
-      relying on it.
+    answer: "Conversion tools such as cyclonedx-cli can translate between formats, but the mapping is not always lossless. Security-focused fields, extensions, and license details may be dropped or represented differently. Validate the converted document with its consumers before relying on it."
   - question: "Does using CycloneDX or SPDX make my software more secure?"
-    answer: >-
-      No. A format only decides how inventory data is recorded. Security
-      depends on generating an accurate SBOM, monitoring components over time,
-      and investigating findings with evidence. An SBOM in either format is not
-      a vulnerability verdict.
+    answer: "No. A format only decides how inventory data is recorded. Security depends on generating an accurate SBOM, monitoring components over time, and investigating findings with evidence. An SBOM in either format is not a vulnerability verdict."
+  - question: "Can CycloneDX include license information?"
+    answer: "Yes. CycloneDX can record component licenses, while SPDX has deeper roots in license and compliance workflows. Pick the format your consumers and tooling require rather than judging only by license fields."
 ---
+
+> **TL;DR:** CycloneDX and SPDX are open SBOM standards with different primary origins: CycloneDX emphasizes security and component inventory, while SPDX grew from license and compliance workflows. CycloneDX is usually the pragmatic default for Java and Maven security pipelines; choose SPDX when a consumer or compliance program requires it.
 
 CycloneDX and SPDX are the two formats most teams evaluate when they start producing SBOMs. The short answer: choose CycloneDX when security workflows and Java build integration are the priority, and choose SPDX when open-source license compliance or a specific contract requires it. Many organizations end up supporting both.
 
@@ -62,7 +47,7 @@ The rest of this guide explains the trade-offs so you can pick deliberately and 
 
 Both formats are mature and open. The wrong question is "which one is official?" because neither is the only valid choice. The better question is what your consumers actually ingest and what decisions the SBOM needs to support.
 
-## When CycloneDX is the better fit
+### When CycloneDX is the better fit
 
 CycloneDX was designed with security use cases from the start. That shows up in several places:
 
@@ -73,7 +58,7 @@ CycloneDX was designed with security use cases from the start. That shows up in 
 
 If your first goal is "know what ships, monitor it for advisories, and investigate findings," CycloneDX usually gets you to a working workflow with less friction.
 
-## When SPDX is the better fit
+### When SPDX is the better fit
 
 SPDX started as a way to describe software packages, files, and licenses consistently. If your program is driven by license obligations, procurement questions, or a customer that names SPDX explicitly, use SPDX.
 
@@ -144,7 +129,7 @@ SPDX describes a document with packages, files, relationships, and creation info
 
 Both examples are illustrative fragments, not complete valid documents. Notice the different mental models: CycloneDX leads with the component inventory and dependency graph, while SPDX leads with described elements, relationships, and license conclusions.
 
-## Can you support both?
+### Can you support both?
 
 Yes, and larger organizations often do. A common split is:
 
@@ -173,6 +158,8 @@ The format is the easy part. Neither CycloneDX nor SPDX proves that:
 - someone will notice a new advisory next month.
 
 Those outcomes depend on build coverage, continuous monitoring, and an investigation process. If you need a baseline, read [What Is an SBOM and Why Should Your Team Care?](/blog/what-is-an-sbom) and [SBOM vs Vulnerability Scan](/blog/sbom-vs-vulnerability-scan), then follow the [SBOM topic hub](/topics/sbom) for the full workflow.
+
+For focused help applying this workflow, see [consulting](/consulting).
 
 ## References
 

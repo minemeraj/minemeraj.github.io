@@ -1,7 +1,7 @@
 ---
 title: "Checkliste für die Produktionsreife von Spring Boot"
 meta_title: "Checkliste für die Produktionsreife von Spring Boot"
-description: "Eine praktische Checkliste vor der Produktion für Spring-Boot-Services: externalisierte Konfiguration, Actuator-Health-Probes, geordnetes Herunterfahren, Logging, Metriken, Sicherheit und CI/CD."
+description: "Praktische Spring-Boot-Checkliste vor der Produktion: Konfiguration, Actuator-Probes, geordnetes Herunterfahren, Timeouts, Logs, Metriken, Sicherheit und CI/CD."
 date: 2026-12-16T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-spring-boot-production.svg"
@@ -42,13 +42,22 @@ faqs:
       Authentifizierung und Autorisierung, Abhängigkeits- und
       Schwachstellenmanagement, Threat Modeling, wo es angebracht ist, und
       Belege dafür, dass das Release-Artefakt getestet wurde.
+  - question: "Sollte ich mit jedem Release ein SBOM aufbewahren?"
+    answer: >-
+      Ja. Archive das SBOM als Release-Artefakt oder Anhang für jede
+      ausgelieferte Version. Es dokumentiert, was dieser Build enthielt, und du
+      kannst spätere Advisories prüfen, ohne alten Quellcode neu zu bauen.
 ---
+
+> **TL;DR:** Ein produktionsreifer Spring-Boot-Service externalisiert Konfiguration und Secrets, exponiert nur die benötigten Actuator-Endpunkte, verbindet Liveness und Readiness korrekt, fährt geordnet herunter und setzt explizite Timeouts. Er gibt außerdem sichere Logs und nutzbare Metriken aus, erzwingt eine Sicherheitsbasis, baut einmal über CI/CD und probt Ausfälle vor dem Start.
 
 Ein Spring-Boot-Service ist produktionsreif, wenn er mit expliziter Konfiguration startet, seinen Health-Status über Actuator meldet, geordnet herunterfährt, nützliche Logs und Metriken ausgibt und von einer wiederholbaren Pipeline gebaut wird, die genau das Artefakt testet, das Sie deployen.
 
 Das ist die kurze Antwort. Die Checkliste unten macht daraus konkrete Einstellungen und Fragen, die Sie vor einem Release prüfen können.
 
-## 1. Konfiguration und Secrets externalisieren
+## Konfiguration, Health und Herunterfahren
+
+### 1. Konfiguration und Secrets externalisieren
 
 Prüfen Sie `application.yml` oder `application.properties` mit Blick auf die Produktion:
 
@@ -70,7 +79,7 @@ public record DatabaseProperties(
 
 Registrieren Sie sie mit `@EnableConfigurationProperties(DatabaseProperties.class)` oder `@ConfigurationPropertiesScan`. Die genauen Validierungsannotationen, die Sie brauchen, hängen von Ihrem Stack ab, aber das Prinzip ist stabil: beim Start fehlschlagen, nicht mitten in der ersten Kundenanfrage.
 
-## 2. Nur die Actuator-Endpunkte aktivieren, die Sie brauchen
+### 2. Nur die Actuator-Endpunkte aktivieren, die Sie brauchen
 
 Fügen Sie `spring-boot-starter-actuator` hinzu, falls es noch nicht vorhanden ist. Exponieren Sie dann Health und den Metrik-Endpunkt, den Ihr Monitoring-Stack nutzt. Ein vernünftiger Ausgangspunkt für einen von Prometheus gescrapten Service sieht so aus:
 
@@ -91,7 +100,7 @@ Wenn Sie Micrometer mit Prometheus verwenden, fügen Sie `io.micrometer:micromet
 
 Lesen Sie die Sicherheitshinweise der Checkliste, bevor Sie dies in einen öffentlichen Service kopieren. `/actuator` sollte keine Umgebungswerte, Konfigurationseigenschaften, Heap-Dumps oder Thread-Dumps ins Internet exponieren.
 
-## 3. Liveness und Readiness richtig verbinden
+### 3. Liveness und Readiness richtig verbinden
 
 Plattformen brauchen Antworten auf zwei verschiedene Fragen:
 
@@ -117,7 +126,7 @@ readinessProbe:
 
 Legen Sie keine langsamen oder unzuverlässigen Aufrufe an Drittsysteme in den Liveness-Pfad. Ein vorübergehender Ausfall eines nachgelagerten Dienstes sollte normalerweise Readiness oder einen Alarm betreffen, nicht eine endlose Neustartschleife verursachen. Der ausführliche Leitfaden [Spring Boot Actuator Health Checks für die Produktion](/de/blog/spring-boot-actuator-health-checks) erklärt eigene Indikatoren und Probe-Design.
 
-## 4. Geordnetes Herunterfahren konfigurieren
+### 4. Geordnetes Herunterfahren konfigurieren
 
 Wenn ein Container oder eine virtuelle Maschine ein Beendigungssignal erhält, sollten laufende Anfragen sauber abgeschlossen oder fehlschlagen. Spring Boot unterstützt geordnetes Herunterfahren auf Serverebene:
 
@@ -133,7 +142,7 @@ Setzen Sie das Timeout so, dass es zu Ihrer langsamsten normalen Anfrage passt, 
 
 Testen Sie es: Starten Sie die App, senden Sie eine Anfrage, die ein paar Sekunden dauert, lösen Sie ein Herunterfahren aus und bestätigen Sie, dass die Anfrage abgeschlossen wird, während neue Anfragen nicht mehr an die Instanz geleitet werden.
 
-## 5. Explizite Timeouts setzen
+### 5. Explizite Timeouts setzen
 
 Standardwerte sind in der Entwicklung praktisch und in der Produktion gefährlich. Prüfen Sie:
 
@@ -144,7 +153,9 @@ Standardwerte sind in der Entwicklung praktisch und in der Produktion gefährlic
 
 Ein Service, der unendlich auf eine nachgelagerte Abhängigkeit wartet, verbraucht Threads, Speicher und Geduld der Nutzer. Bevorzugen Sie begrenzte Wartezeiten mit klaren Fehlerantworten und Metriken.
 
-## 6. Logs und Fehler nützlich machen, ohne Daten preiszugeben
+## Observability und Sicherheit
+
+### 6. Logs und Fehler nützlich machen, ohne Daten preiszugeben
 
 Mindestens:
 
@@ -166,7 +177,7 @@ server:
 
 Wenn der Support mehr Details braucht, setzen Sie eine Korrelations-ID in die Antwort, damit ein Entwickler das Ereignis in den Logs finden kann.
 
-## 7. Metriken exponieren und Alerting ergänzen
+### 7. Metriken exponieren und Alerting ergänzen
 
 Metriken sind nur nützlich, wenn jemand darauf reagiert. Ein guter Ausgangssatz umfasst:
 
@@ -178,7 +189,7 @@ Metriken sind nur nützlich, wenn jemand darauf reagiert. Ein guter Ausgangssatz
 
 Alarmieren Sie bei Symptomen, die Nutzer spüren, nicht bei jedem CPU-Spitzenwert. Verlinken Sie Dashboards aus dem Runbook, damit Ingenieure im Bereitschaftsdienst nicht danach suchen müssen.
 
-## 8. Service-Oberfläche absichern
+### 8. Service-Oberfläche absichern
 
 Spring Boot macht Endpunkte nicht standardmäßig sicher. Prüfen Sie, dass:
 
@@ -188,7 +199,9 @@ Spring Boot macht Endpunkte nicht standardmäßig sicher. Prüfen Sie, dass:
 - HTTP-Sicherheitsheader passen zu Ihrer Bereitstellung.
 - Abhängigkeiten gescannt und nachverfolgt werden. Erzeugen Sie ein SBOM als Teil des Builds und überwachen Sie es nach dem Release.
 
-## 9. Einmal bauen und dasselbe Artefakt weiterreichen
+## Bereitstellung und Ausfalltraining
+
+### 9. Einmal bauen und dasselbe Artefakt weiterreichen
 
 Ein Release ist leichter zu vertrauen, wenn CI es einmal baut und dasselbe JAR oder Container-Image durch die Umgebungen wandert. In der Pipeline:
 
@@ -200,7 +213,7 @@ Ein Release ist leichter zu vertrauen, wenn CI es einmal baut und dasselbe JAR o
 
 Der begleitende Workflow in [Spring Boot CI mit GitHub Actions inklusive SBOM-Veröffentlichung](/de/blog/spring-boot-github-actions-sbom) zeigt die GitHub-Actions-Variante.
 
-## 10. Ausfälle vor dem Start proben
+### 10. Ausfälle vor dem Start proben
 
 Bevor Produktionstraffic ankommt, testen Sie diese Szenarien in einer Staging-Umgebung:
 
@@ -232,6 +245,8 @@ Ein kurzer Game Day zu diesen Szenarien lehrt ein Team mehr als ein weiteres Das
 - [Spring Boot CI mit GitHub Actions inklusive SBOM-Veröffentlichung](/de/blog/spring-boot-github-actions-sbom)
 - [Themenportal Spring Boot in der Produktion](/de/topics/spring-boot)
 - [Kurs Spring Boot in der Produktion](/de/courses)
+
+Für fokussierte Unterstützung bei der Umsetzung dieses Workflows lesen Sie [Beratung](/de/consulting).
 
 ## Weiterführende Quellen
 

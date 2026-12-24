@@ -1,7 +1,7 @@
 ---
 title: "Dependency-Track vs. Dependency-Check: kontinuierlich oder zur Build-Zeit?"
 meta_title: "Dependency-Track vs. Dependency-Check"
-description: "OWASP Dependency-Track und OWASP Dependency-Check vergleichen: Wann eine kontinuierliche SBOM-Monitoring-Plattform passt, wann ein Build-Time-Scanner passt und wie Sie sie zusammen einsetzen."
+description: "OWASP Dependency-Track und Dependency-Check: wann kontinuierliches SBOM-Monitoring und wann ein Build-Time-Scanner passt – und wie beides zusammenspielt."
 date: 2026-12-19T09:00:00Z
 updated: 2026-12-24T09:00:00Z
 image: "/images/de/tutorial-dependency-track-vs-check.svg"
@@ -43,13 +43,23 @@ faqs:
       größten Nutzen. Wenn Sie nur eine schnelle Prüfung zur Build-Zeit
       brauchen und keinen Server betreiben können, starten Sie mit einem
       Scanner und archivieren das erzeugte SBOM für späteres Monitoring.
+  - question: "Kann Dependency-Track SBOMs von anderen Generatoren einlesen?"
+    answer: >-
+      Ja. Dependency-Track liest unterstützte SBOM-Formate wie CycloneDX und
+      SPDX ein, unabhängig davon, welches Build-Plugin oder welcher Generator
+      die Datei erzeugt hat. Die SBOM muss die Komponenten trotzdem korrekt
+      beschreiben.
 ---
+
+> **TL;DR:** Dependency-Check ist ein Scanner, der Abhängigkeiten während eines Builds oder eines geplanten Laufs analysiert. Dependency-Track liest SBOMs ein und überwacht Komponenteninventare kontinuierlich über Projekte und Versionen hinweg. Sie lösen unterschiedliche Probleme und arbeiten oft gut zusammen.
 
 OWASP Dependency-Track und OWASP Dependency-Check klingen ähnlich, gehören zur selben Stiftung und werden oft zusammen genannt. Sie sind keine Konkurrenten im einfachen Sinn: Das eine ist in erster Linie eine Plattform für kontinuierliches SBOM-Monitoring, das andere ein Abhängigkeitsscanner.
 
 Die kurze Antwort: Nutzen Sie Dependency-Check, wenn Sie einen Scan innerhalb eines Builds oder auf einer eigenständigen Maschine brauchen; nutzen Sie Dependency-Track, wenn Sie SBOMs hochladen und jede Projektversion kontinuierlich auf neue Advisories überwachen möchten. Viele reife Teams machen das Zweite und behalten schnelle Prüfungen in CI bei.
 
-## Was OWASP Dependency-Check macht
+## Was jedes Werkzeug macht
+
+### Was OWASP Dependency-Check macht
 
 Dependency-Check ist ein Werkzeug für Software Composition Analysis. Es untersucht Projektabhängigkeiten und identifiziert Komponenten mit bekannten, veröffentlichten Schwachstellen. Es wird üblicherweise als Kommandozeilenwerkzeug, als Maven- oder Gradle-Schritt oder als CI-Job ausgeführt. Es kann Builds fehlschlagen lassen, wenn eine konfigurierte Schweregradschwelle überschritten wird, und Berichte für Entwickler erzeugen.
 
@@ -66,7 +76,7 @@ Die Grenzen folgen aus demselben Design:
 - Datenquellen und Suppression-Dateien müssen konfiguriert und gepflegt werden.
 - Scans für viele Branches und viele veröffentlichte Versionen erzeugen Ergebnisse, aber nicht unbedingt eine Portfolio-Sicht.
 
-## Was OWASP Dependency-Track macht
+### Was OWASP Dependency-Track macht
 
 Dependency-Track ist eine Plattform, die SBOMs einliest, üblicherweise CycloneDX oder SPDX, und sie Projekten und Versionen zuordnet. Sie speichert das Komponenteninventar und bewertet es kontinuierlich gegen Vulnerability Intelligence und konfigurierbare Richtlinien.
 
@@ -99,7 +109,7 @@ Wenn Sie SBOMs per Upload einspielen möchten, deckt [Wie man ein SBOM in OWASP 
 | Braucht einen Server? | Nein | Ja |
 | Historische Abdeckung von Advisories | Ergebnisse spiegeln den Scan-Zeitpunkt wider | Bewertet gespeicherte Komponenten im Laufe der Zeit neu |
 
-## Ersetzen sie einander?
+### Ersetzen sie einander?
 
 Eher nicht. Ein Scanner kann einen Pull Request schnell fehlschlagen lassen; eine Monitoring-Plattform sagt Ihnen, welche veröffentlichten Produkte betroffen sind, wenn ein neues CVE auftaucht. Teams, die eines durch das andere ersetzen, bemerken meist die Lücke:
 
@@ -113,7 +123,7 @@ Ein übliches Setup ist:
 3. Optional eine schnelle Prüfung mit einem Scanner in Pull Requests ausführen.
 4. Neue Dependency-Track-Funde prüfen, untersuchen und Entscheidungen dokumentieren.
 
-## Wohin passen Ausschlusslisten für Abhängigkeiten?
+### Wohin passen Ausschlusslisten für Abhängigkeiten?
 
 Suppression-Dateien sind nützlich, wenn ein Fund als False Positive oder nicht anwendbar bestätigt wurde. Als dauerhafter Stummschalter sind sie gefährlich. Eine Suppression sollte einen Verantwortlichen, einen Grund und idealerweise ein Prüfdatum haben. Auf einer Monitoring-Plattform sind dokumentierte Triage mit Belegen vorzuziehen, damit der nächste Entwickler versteht, warum ein Fund geschlossen wurde.
 
@@ -127,6 +137,8 @@ Wenn Ihr Team eine interne Anwendung veröffentlicht und noch keine Plattform ha
 4. Wenn die Zahl der Releases oder Projekte wächst, diese SBOMs in Dependency-Track importieren und kontinuierlich überwachen.
 
 Der [Spring-Boot-CI-Workflow](/de/blog/spring-boot-github-actions-sbom) zeigt SBOM-Erzeugung und Upload in GitHub Actions. Das [SBOM-Themenportal](/de/topics/sbom) sammelt alle Anleitungen.
+
+Für fokussierte Unterstützung bei der Umsetzung dieses Workflows lesen Sie [Beratung](/de/consulting).
 
 ## Weiterführende Quellen
 
