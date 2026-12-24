@@ -27,11 +27,11 @@ const { title, image, date, author, categories } = data.data;
       />
     )
   }
-  <h4 class="mb-3">
+  <h3 class="h4 mb-3">
     <a href={withBase(`/${blog_folder}/${data.id}`)}>
       {title}
     </a>
-  </h4>
+  </h3>
   <ul class="mb-4">
     <li class="mr-4 inline-block">
       <a href={withBase(`/authors/${slugify(author)}`)}>
@@ -54,6 +54,6 @@ const { title, image, date, author, categories } = data.data;
   </ul>
   <p class="mb-6">{plainify(data.body?.slice(0, Number(summary_length)))}</p>
   <a class="btn btn-outline-primary btn-sm" href={withBase(`/${blog_folder}/${data.id}`)}>
-    read more
+    Read tutorial<span class="sr-only">: {title}</span>
   </a>
 </div>

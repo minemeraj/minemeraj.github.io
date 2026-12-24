@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Disallow: /api/*
+
+Sitemap: https://minemeraj.github.io/portfolio/sitemap-index.xml

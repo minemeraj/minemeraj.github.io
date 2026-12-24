@@ -626,6 +626,7 @@ async function generateLlmsFiles() {
   const basePath = (config.site.base_path || "/").replace(/\/$/, "") || "/";
   const siteName = config.site.title;
   const siteDescription = config.metadata?.meta_description || "";
+  const publicSiteUrl = `${siteUrl}${basePath === "/" ? "" : basePath}`;
 
   // ── Step 1: Discover pre-rendered HTML files ────────────────────────────
   console.log("\n🔍 Discovering pre-rendered HTML files...");
@@ -789,7 +790,7 @@ async function generateLlmsFiles() {
         page.urlPath === "/" ? "index" : page.urlPath.replace(/^\//, "");
       const mdPath = path.join(clientDir, mdRelative + ".md");
 
-      const mdContent = generateMarkdownFile(page, siteUrl);
+      const mdContent = generateMarkdownFile(page, publicSiteUrl);
 
       const mdDir = path.dirname(mdPath);
       if (!fs.existsSync(mdDir)) {
@@ -809,7 +810,7 @@ async function generateLlmsFiles() {
 
     const llmsTxtContent = generateLlmsTxtContent(
       pages,
-      siteUrl,
+      publicSiteUrl,
       siteName,
       siteDescription,
       llms.generate_individual_md,
@@ -826,7 +827,7 @@ async function generateLlmsFiles() {
 
     const llmsFullContent = generateLlmsFullTxtContent(
       pages,
-      siteUrl,
+      publicSiteUrl,
       siteName,
     );
     const llmsFullPath = path.join(clientDir, "llms-full.txt");
