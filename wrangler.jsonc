@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers — Static Assets deployment
+  // Deploy:  pnpm run deploy:cf-workers
+  // Preview: pnpm run preview:cf-workers
+  "name": "the-weekend-projects-portfolio",
+  "compatibility_date": "2026-03-02",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

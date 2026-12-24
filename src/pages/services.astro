@@ -1,0 +1,134 @@
+---
+import Base from "@/layouts/Base.astro";
+import PageHeader from "@/partials/PageHeader.astro";
+import { services } from "@/data/services";
+import { withBase } from "@/lib/utils/url";
+
+const title = "Services";
+const description =
+  "Work with Shahriar Robbani on technical tutorials, developer content, team workshops, and consulting for secure software delivery.";
+
+const process = [
+  {
+    title: "Intro call",
+    text: "A short conversation about your goal, constraints, and timeline.",
+  },
+  {
+    title: "Short proposal",
+    text: "A clear scope, deliverables, and schedule. No surprises.",
+  },
+  {
+    title: "Build or teach",
+    text: "Hands-on delivery with regular checkpoints and working artifacts.",
+  },
+  {
+    title: "Handover",
+    text: "Documentation, source files, and a walkthrough so your team can keep going.",
+  },
+];
+---
+
+<Base title={title} meta_title={title} description={description}>
+  <PageHeader title={title} />
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center md:col-10 lg:col-8">
+          <p class="text-lg">
+            I help teams explain complex technology, train their developers, and
+            ship practical workflows. Choose a starting point below, or tell me
+            what you are trying to solve.
+          </p>
+        </div>
+      </div>
+
+      <div class="row mt-14">
+        {
+          services.map((service) => (
+            <div class="mb-8 lg:col-4">
+              <article class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body">
+                <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.14em] text-text-light dark:text-darkmode-text-light">
+                  {service.tagline}
+                </p>
+                <h2 class="h4 mb-4">{service.title}</h2>
+                <p class="mb-6">{service.description}</p>
+
+                <p class="mb-3 font-secondary font-semibold text-text-dark dark:text-darkmode-text-dark">
+                  What you get
+                </p>
+                <ul class="mb-8 space-y-3">
+                  {service.deliverables.map((item) => (
+                    <li class="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        class="font-semibold text-primary dark:text-darkmode-primary"
+                      >
+                        +
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-auto border-t border-border pt-6 dark:border-darkmode-border">
+                  <p class="mb-4 text-sm text-text-light dark:text-darkmode-text-light">
+                    {service.engagement}
+                  </p>
+                  <a
+                    class="btn btn-primary block w-full text-center"
+                    href={withBase(service.ctaLink)}
+                  >
+                    {service.ctaLabel}
+                  </a>
+                </div>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gradient">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="text-center md:col-10 lg:col-8">
+          <h2 class="mb-4">How working together works</h2>
+          <p class="text-lg">
+            A simple, predictable process from first message to handover.
+          </p>
+        </div>
+      </div>
+
+      <div class="row mt-12">
+        {
+          process.map((step, index) => (
+            <div class="mb-8 md:col-6 lg:col-3">
+              <div class="h-full rounded-2xl bg-body p-7 dark:bg-darkmode-body">
+                <span class="mb-5 flex h-10 w-10 items-center justify-center rounded-full bg-primary font-secondary font-semibold text-white dark:bg-darkmode-primary dark:text-text-dark">
+                  {index + 1}
+                </span>
+                <h3 class="h5 mb-3">{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="rounded-2xl bg-light px-8 py-12 text-center dark:bg-darkmode-light md:px-16">
+        <h2 class="h3 mb-4">Let's see if I can help.</h2>
+        <p class="mx-auto mb-6 max-w-2xl">
+          Tell me what you are building, what is getting in the way, and what a
+          good outcome looks like. I will reply with honest next steps.
+        </p>
+        <a class="btn btn-primary" href={withBase("/contact")}>Start a conversation</a>
+      </div>
+    </div>
+  </section>
+</Base>
