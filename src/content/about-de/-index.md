@@ -1,12 +1,12 @@
 ---
 title: "Über Shahriar Robbani"
-meta_title: "Über Shahriar Robbani"
-description: "Shahriar Robbani ist Softwareentwickler und technischer Redakteur mit Schwerpunkt auf Enterprise-Softwarearchitektur, Java und Spring Boot, KI-Entwicklung sowie Software-Lieferkettensicherheit."
+meta_title: "Über Shahriar Robbani | Software- und Technologieberater"
+description: "Shahriar Robbani ist unabhängiger Berater für Software Engineering und Technologie sowie technischer Redakteur mit Schwerpunkt auf Enterprise-Softwarearchitektur, Java und Spring Boot, KI-Entwicklung und Software-Lieferkettensicherheit."
 image: ""
 draft: false
 ---
 
-Ich bin Shahriar Robbani, Softwareentwickler und technischer Redakteur. Ich untersuche und entwickle praktische Lösungen für komplexe Softwareprobleme und schreibe über die Entscheidungen dahinter.
+Ich bin Shahriar Robbani, unabhängiger Berater für Software Engineering und Technologie sowie technischer Redakteur. Ich untersuche und entwickle praktische Lösungen für komplexe Softwareprobleme und schreibe über die Entscheidungen dahinter.
 
 Meine technischen Interessen liegen an der Schnittstelle von Softwarearchitektur, Zuverlässigkeit, Automatisierung und Sicherheit: Enterprise-Anwendungsdesign, Java und Spring Boot, KI-Entwicklung, Software-Lieferkettensicherheit und technische Wissensvermittlung. Neben meiner Festanstellung biete ich fokussierte unabhängige Beratung an.
 

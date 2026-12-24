@@ -45,6 +45,7 @@ export function personSchema(locale: Locale = "en"): JsonLd {
     jobTitle: t.site.authorJobTitle,
     description: t.site.authorBio,
     knowsAbout: [...t.schema.knowsAbout],
+    knowsLanguage: ["English", "German"],
   };
 }
 

@@ -34,9 +34,9 @@ export interface HomeContent {
 
 export const homeContent: Localized<HomeContent> = {
   en: {
-    metaTitle: "Shahriar Robbani | Software Architecture, AI Engineering & Secure Delivery",
+    metaTitle: "Shahriar Robbani | Software Engineering Consultant",
     metaDescription:
-      "Personal site of Shahriar Robbani: practical work and articles on enterprise software architecture, Java and Spring Boot, AI engineering, and software supply chain security.",
+      "Independent software engineering and technology consulting by Shahriar Robbani: architecture reviews, Java and Spring Boot, AI integration assessments, and software supply chain security. Practical articles and public projects.",
     heroKicker: "Independent Software Engineering & Technology Consultant",
     heroSubtitle: "Software Architecture, AI Engineering & Secure Software Delivery",
     heroText:
@@ -70,10 +70,10 @@ export const homeContent: Localized<HomeContent> = {
     consultingCta: "Explore consulting",
   },
   de: {
-    metaTitle: "Shahriar Robbani | Softwarearchitektur, KI-Entwicklung & sichere Softwareauslieferung",
+    metaTitle: "Shahriar Robbani | Software- und Technologieberatung",
     metaDescription:
-      "Persönliche Website von Shahriar Robbani: praktische Arbeiten und Artikel zu Enterprise-Softwarearchitektur, Java und Spring Boot, KI-Entwicklung und Software-Lieferkettensicherheit.",
-    heroKicker: "Independent Software Engineering & Technology Consultant",
+      "Unabhängige Software- und Technologieberatung von Shahriar Robbani: Architektur-Reviews, Java und Spring Boot, Bewertung von KI-Integrationen und Software-Lieferkettensicherheit. Praxisnahe Artikel und öffentliche Projekte.",
+    heroKicker: "Unabhängiger Berater für Software Engineering & Technologie",
     heroSubtitle: "Softwarearchitektur, KI-Entwicklung & sichere Softwareauslieferung",
     heroText:
       "Ich untersuche und entwickle praktische Lösungen für komplexe Herausforderungen in der Softwareentwicklung – von Enterprise-Anwendungsarchitektur und KI-Integration bis zu Software-Lieferkettensicherheit und Automatisierung.",
@@ -130,7 +130,7 @@ export interface ExpertiseContent {
 
 export const expertiseContent: Localized<ExpertiseContent> = {
   en: {
-    metaTitle: "Expertise | Shahriar Robbani",
+    metaTitle: "Software Architecture, AI Engineering & Supply Chain Security | Shahriar Robbani",
     metaDescription:
       "Technical focus areas: enterprise software architecture with Java and Spring Boot, AI engineering and automation, and software supply chain security with SBOMs and vulnerability management.",
     eyebrow: "Expertise",
@@ -193,7 +193,7 @@ export const expertiseContent: Localized<ExpertiseContent> = {
     consultingCta: "View consulting",
   },
   de: {
-    metaTitle: "Expertise | Shahriar Robbani",
+    metaTitle: "Softwarearchitektur, KI-Entwicklung & Lieferkettensicherheit | Shahriar Robbani",
     metaDescription:
       "Fachliche Schwerpunkte: Enterprise-Softwarearchitektur mit Java und Spring Boot, KI-Entwicklung und Automatisierung sowie Software-Lieferkettensicherheit mit SBOMs und Schwachstellenmanagement.",
     eyebrow: "Expertise",
@@ -286,7 +286,7 @@ export interface ProjectContent {
 
 export const projectContent: Localized<ProjectContent> = {
   en: {
-    metaTitle: "Projects | Shahriar Robbani",
+    metaTitle: "Projects | CRA Readiness Demo | Shahriar Robbani",
     metaDescription:
       "Featured engineering project: CRA Vulnerability Readiness Demo with Java 27, Spring Boot, CycloneDX, OSV-Scanner, a Java CVE Reporter and GitHub Actions.",
     eyebrow: "Projects",
@@ -324,7 +324,7 @@ export const projectContent: Localized<ProjectContent> = {
       "Additional projects will be added only when they have public source code and useful evidence to inspect.",
   },
   de: {
-    metaTitle: "Projekte | Shahriar Robbani",
+    metaTitle: "Projekte | CRA-Readiness-Demo | Shahriar Robbani",
     metaDescription:
       "Ausgewähltes Engineering-Projekt: CRA Vulnerability Readiness Demo mit JDK 27, Spring Boot, CycloneDX, OSV-Scanner, Java CVE Reporter und GitHub Actions.",
     eyebrow: "Projekte",
@@ -395,7 +395,7 @@ export interface ConsultingContent {
 
 export const consultingContent: Localized<ConsultingContent> = {
   en: {
-    metaTitle: "Consulting | Shahriar Robbani",
+    metaTitle: "Software Engineering Consulting | Shahriar Robbani",
     metaDescription:
       "Independent software engineering consulting for architecture reviews, AI integration assessments, vulnerability-management workflows, SBOM and CI/CD automation, and implementation reviews.",
     eyebrow: "Consulting",
@@ -461,7 +461,7 @@ export const consultingContent: Localized<ConsultingContent> = {
     ctaButton: "Start a conversation",
   },
   de: {
-    metaTitle: "Beratung | Shahriar Robbani",
+    metaTitle: "Software- und Technologieberatung | Shahriar Robbani",
     metaDescription:
       "Unabhängige Software-Engineering-Beratung für Architektur-Reviews, Bewertungen von KI-Integrationen, Workflows für Schwachstellenmanagement, SBOM- und CI/CD-Automatisierung sowie Umsetzungs-Reviews.",
     eyebrow: "Beratung",
@@ -541,7 +541,7 @@ export const contactPageContent: Localized<{
   privacyNote: string;
 }> = {
   en: {
-    metaTitle: "Contact | Shahriar Robbani",
+    metaTitle: "Contact | Shahriar Robbani — Consulting & Collaboration",
     metaDescription:
       "Contact Shahriar Robbani about consulting inquiries, technical collaboration, speaking or workshops, or questions about published work.",
     eyebrow: "Contact",
@@ -574,7 +574,7 @@ export const contactPageContent: Localized<{
       "Your details are used only to respond to your inquiry. Do not include confidential information, customer data or active vulnerability details.",
   },
   de: {
-    metaTitle: "Kontakt | Shahriar Robbani",
+    metaTitle: "Kontakt | Shahriar Robbani — Beratung & Zusammenarbeit",
     metaDescription:
       "Kontakt zu Shahriar Robbani: Beratungsanfragen, technische Zusammenarbeit, Vorträge oder Workshops sowie Fragen zu veröffentlichten Arbeiten.",
     eyebrow: "Kontakt",

@@ -130,10 +130,10 @@ export const ui = {
   de: {
     site: {
       description:
-        "Persönliche Website von Shahriar Robbani: praktische Arbeiten und Artikel zu Enterprise-Softwarearchitektur, Java und Spring Boot, KI-Entwicklung und Software-Lieferkettensicherheit.",
+        "Unabhängige Software- und Technologieberatung von Shahriar Robbani: Architektur-Reviews, Java und Spring Boot, Bewertung von KI-Integrationen und Software-Lieferkettensicherheit. Praxisnahe Artikel und öffentliche Projekte.",
       authorBio:
         "Softwareentwickler und technischer Redakteur mit Schwerpunkt auf Softwarearchitektur, Java und Spring Boot, KI-Entwicklung sowie Software-Lieferkettensicherheit.",
-      authorJobTitle: "Independent Software Engineering & Technology Consultant",
+      authorJobTitle: "Unabhängiger Berater für Software Engineering & Technologie",
       professionalDescription:
         "Unabhängige Software-Engineering- und Technologieberatung für Architektur, KI-Integration, Schwachstellenmanagement und sichere Softwareauslieferung.",
       copyright: "© 2026 Shahriar Robbani. Alle Rechte vorbehalten.",

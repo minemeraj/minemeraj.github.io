@@ -644,7 +644,7 @@ async function generateLlmsFiles() {
   const siteName = config.site.title;
   const siteDescription = config.metadata?.meta_description || "";
   const uiDeDescription =
-    "Persönliche Website von Shahriar Robbani: praktische Arbeiten und Artikel zu Enterprise-Softwarearchitektur, Java und Spring Boot, KI-Entwicklung und Software-Lieferkettensicherheit.";
+    "Unabhängige Software- und Technologieberatung von Shahriar Robbani: Architektur-Reviews, Java und Spring Boot, Bewertung von KI-Integrationen und Software-Lieferkettensicherheit. Praxisnahe Artikel und öffentliche Projekte.";
   const publicSiteUrl = siteUrl;
 
   // ── Step 1: Discover pre-rendered HTML files ────────────────────────────

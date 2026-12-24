@@ -1,12 +1,12 @@
 ---
 title: "About Shahriar Robbani"
-meta_title: "About Shahriar Robbani"
-description: "Shahriar Robbani is a software engineer and technical writer focused on enterprise software architecture, Java and Spring Boot, AI engineering, and software supply chain security."
+meta_title: "About Shahriar Robbani | Software Engineering Consultant"
+description: "Shahriar Robbani is an independent software engineering and technology consultant and technical writer focused on enterprise software architecture, Java and Spring Boot, AI engineering, and software supply chain security."
 image: ""
 draft: false
 ---
 
-I am Shahriar Robbani, a software engineer and technical writer. I explore and build practical solutions for complex software problems, and I write about the decisions behind them.
+I am Shahriar Robbani, an independent software engineering and technology consultant and technical writer. I explore and build practical solutions for complex software problems, and I write about the decisions behind them.
 
 My technical interests sit where software architecture meets reliability, automation and security: enterprise application design, Java and Spring Boot, AI engineering, software supply-chain security, and technical education. I also offer focused independent consulting alongside my full-time work.
 
