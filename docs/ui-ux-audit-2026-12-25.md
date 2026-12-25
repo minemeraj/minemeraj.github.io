@@ -529,7 +529,8 @@ Deep browser pass across 28 EN/DE routes at 320, 390, 768, 1024, and 1440px
   needed two rows. Under 640px the header now shows brand, theme switch, and
   menu toggle on one row; Search and language switch moved into the mobile
   menu, while 640px and wider keeps the full utility row. The 1024px header
-  stays on one row with the 5-link nav.
+  stays on one row with the 5-link nav. Brand text now centers with the utility
+  icons, and the open/close menu icons use clean 24px stroke SVGs.
 - **German long words overflowed headings and grids** at 320-390px
   (`Softwarearchitektur`, `Datenschutzerklärung`, `Praktische
   Engineering-Unterstützung`). Headings now hyphenate and break long words;
