@@ -1,7 +1,7 @@
 {
-  "name": "the-weekend-projects-portfolio",
+  "name": "shahriarrobbani-portfolio",
   "version": "0.1.0",
-  "description": "Portfolio, tutorials, courses, and services site for The Weekend Projects",
+  "description": "Personal site, technical articles, projects, and consulting for Shahriar Robbani",
   "author": "Shahriar Robbani",
   "license": "MIT",
   "packageManager": "pnpm@11.17.0",
