@@ -171,6 +171,24 @@
   @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px] dark:prose-td:text-darkmode-text;
 }
 
+/* TL;DR callout: the template's blockquote treatment stays for real quotes. */
+.content > blockquote:first-child {
+  @apply mt-0 mb-10 rounded-xl border border-border border-l-4 border-l-primary bg-light px-5 py-5 font-primary text-base not-italic text-text dark:border-darkmode-border dark:border-l-darkmode-primary dark:bg-darkmode-light dark:text-darkmode-text sm:px-6;
+}
+
+.content > blockquote:first-child p {
+  @apply my-0 text-base leading-relaxed text-text dark:text-darkmode-text;
+}
+
+.content > blockquote:first-child p::before,
+.content > blockquote:first-child p::after {
+  content: none;
+}
+
+.content > blockquote:first-child p > strong:first-child {
+  @apply font-secondary font-bold text-text-dark dark:text-darkmode-text-dark;
+}
+
 /* Raise Shiki one-dark-pro comment and red token colors to WCAG AA on #282c34. */
 .content pre.astro-code span[style*="#7F848E" i] {
   color: #a6adc8 !important;
