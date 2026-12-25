@@ -81,6 +81,48 @@ const covers = [
     subtitle: "SBOM, OSV-Scanner and remediation evidence",
     colors: ["#0f172a", "#155e75", "#0e7490"],
   },
+  {
+    slug: "tutorial-spring-boot-4-migration",
+    kicker: "SPRING BOOT 4",
+    lines: ["Spring Boot 4", "Migration Checklist"],
+    subtitle: "From 3.5 to 4.x with verified gates",
+    colors: ["#0f172a", "#1e3a8a", "#2563eb"],
+  },
+  {
+    slug: "tutorial-spring-boot-2-7-eol",
+    kicker: "SPRING BOOT 2.7",
+    lines: ["From 2.7", "to 3.5 and 4.x"],
+    subtitle: "A realistic path after OSS support",
+    colors: ["#1f2937", "#7c2d12", "#ea580c"],
+  },
+  {
+    slug: "tutorial-openrewrite-ai-upgrade",
+    kicker: "UPGRADE AUTOMATION",
+    lines: ["OpenRewrite", "and AI Review"],
+    subtitle: "Automate mechanics, verify every change",
+    colors: ["#0b132b", "#4338ca", "#818cf8"],
+  },
+  {
+    slug: "tutorial-cra-sbom-intake",
+    kicker: "CYBER RESILIENCE ACT",
+    lines: ["CRA Readiness", "SBOM & Intake"],
+    subtitle: "Technical evidence, intake and 24-hour runbook",
+    colors: ["#0f172a", "#155e75", "#0e7490"],
+  },
+  {
+    slug: "tutorial-llm-existing-app",
+    kicker: "AI ENGINEERING",
+    lines: ["LLM Integration", "for Existing Apps"],
+    subtitle: "Architecture before the demo",
+    colors: ["#1e1b4b", "#6d28d9", "#a78bfa"],
+  },
+  {
+    slug: "tutorial-spring-ai-mcp",
+    kicker: "SPRING AI + MCP",
+    lines: ["MCP Server", "and Client"],
+    subtitle: "A narrow example with read-only tools",
+    colors: ["#052e16", "#065f46", "#10b981"],
+  },
 ];
 
 function escapeXml(value) {

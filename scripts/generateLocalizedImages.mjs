@@ -136,6 +136,71 @@ const translationsByFile = {
         "SBOM, OSV-Scanner und Behebungsevidenz",
     },
   },
+  "tutorial-spring-boot-4-migration.svg": {
+    aria: {
+      "Spring Boot 4 Migration Checklist":
+        "Spring Boot 4 Migrations-Checkliste",
+    },
+    text: {
+      "Migration Checklist": "Migrations-Checkliste",
+      "From 3.5 to 4.x with verified gates":
+        "Von 3.5 auf 4.x mit verifizierten Gates",
+    },
+  },
+  "tutorial-spring-boot-2-7-eol.svg": {
+    aria: {
+      "From 2.7 to 3.5 and 4.x": "Von 2.7 auf 3.5 und 4.x",
+    },
+    text: {
+      "From 2.7": "Von 2.7",
+      "to 3.5 and 4.x": "auf 3.5 und 4.x",
+      "A realistic path after OSS support":
+        "Ein realistischer Pfad nach dem OSS-Support",
+    },
+  },
+  "tutorial-openrewrite-ai-upgrade.svg": {
+    aria: {
+      "OpenRewrite and AI Review": "OpenRewrite und KI-Review",
+    },
+    text: {
+      "UPGRADE AUTOMATION": "UPGRADE-AUTOMATISIERUNG",
+      "and AI Review": "und KI-Review",
+      "Automate mechanics, verify every change":
+        "Mechanik automatisieren, jede Änderung prüfen",
+    },
+  },
+  "tutorial-cra-sbom-intake.svg": {
+    aria: {
+      "CRA Readiness SBOM & Intake": "CRA-Readiness SBOM & Intake",
+    },
+    text: {
+      "CRA Readiness": "CRA-Readiness",
+      "Technical evidence, intake and 24-hour runbook":
+        "Technische Nachweise, Intake und 24-Stunden-Runbook",
+    },
+  },
+  "tutorial-llm-existing-app.svg": {
+    aria: {
+      "LLM Integration for Existing Apps":
+        "LLM-Integration in bestehende Apps",
+    },
+    text: {
+      "AI ENGINEERING": "KI-ENTWICKLUNG",
+      "LLM Integration": "LLM-Integration",
+      "for Existing Apps": "in bestehende Apps",
+      "Architecture before the demo": "Architektur vor der Demo",
+    },
+  },
+  "tutorial-spring-ai-mcp.svg": {
+    aria: {
+      "MCP Server and Client": "MCP-Server und Client",
+    },
+    text: {
+      "and Client": "und Client",
+      "A narrow example with read-only tools":
+        "Ein schmales Beispiel mit Read-only-Tools",
+    },
+  },
 };
 
 function escapeXml(value) {

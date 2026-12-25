@@ -189,6 +189,16 @@
   @apply font-secondary font-bold text-text-dark dark:text-darkmode-text-dark;
 }
 
+/* Mermaid diagrams: render as responsive SVG inside the article column. */
+.content pre.mermaid {
+  @apply overflow-x-auto rounded-xl border border-border bg-light p-4 text-left font-primary text-sm text-text-dark dark:border-darkmode-border dark:bg-darkmode-light dark:text-darkmode-text-light;
+  white-space: pre;
+}
+
+.content pre.mermaid svg {
+  @apply mx-auto h-auto max-w-full;
+}
+
 /* Raise Shiki one-dark-pro comment and red token colors to WCAG AA on #282c34. */
 .content pre.astro-code span[style*="#7F848E" i] {
   color: #a6adc8 !important;

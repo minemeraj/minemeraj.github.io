@@ -316,5 +316,31 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     </main>
     <Footer locale={locale} />
     <TwSizeIndicator />
+    <script>
+      const renderMermaid = async () => {
+        const nodes = [
+          ...document.querySelectorAll<HTMLElement>(
+            "pre.mermaid:not([data-processed='true'])",
+          ),
+        ];
+        if (!nodes.length) return;
+
+        try {
+          const { default: mermaid } = await import("mermaid");
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: "strict",
+            theme: "neutral",
+            flowchart: { useMaxWidth: true },
+          });
+          await mermaid.run({ nodes });
+        } catch (error) {
+          console.error("Mermaid rendering failed:", error);
+        }
+      };
+
+      renderMermaid();
+      document.addEventListener("astro:page-load", renderMermaid);
+    </script>
   </body>
 </html>

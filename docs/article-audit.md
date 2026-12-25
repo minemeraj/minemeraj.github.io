@@ -102,6 +102,22 @@ CRA pages render 12 syntax-highlighted code blocks in both languages.
   AI-writing cleanup. Live domain cutover, Worker deployment, search console
   verification and external authority remain separate operational tasks.
 
+## Added After This Audit (2026-12-25)
+
+Six new EN/DE article pairs were added from `docs/keyword-research.md`:
+
+- `spring-boot-4-migration-checklist`
+- `spring-boot-2-7-end-of-oss-support`
+- `openrewrite-ai-spring-boot-upgrade`
+- `cra-sbom-vulnerability-intake-spring-boot`
+- `llm-integration-existing-spring-boot-application`
+- `spring-ai-mcp-server-client-example`
+
+These add Mermaid diagrams (`remarkMermaid` + client Mermaid renderer), local
+cover SVGs, and the `AI Engineering` category guide. The checklist in this
+report still describes the original remediation scope; the newer articles were
+validated separately with the same structural rules.
+
 ## Next Step
 
 Use `docs/article-workflow.md` for new articles. Before publishing any future

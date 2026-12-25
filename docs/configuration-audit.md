@@ -61,7 +61,7 @@ pnpm run generate-images
 Verified:
 
 - `pnpm check`: 0 errors, 0 warnings, 0 hints.
-- Build: 113 HTML pages (56 DE), 58 Markdown alternates (29 DE), 58 sitemap URLs (29 DE), 58 search-index entries (29 DE), 26 client-search article entries (13 DE).
+- Build: 155 HTML pages (77 DE), 72 Markdown alternates (36 DE), 72 sitemap URLs (36 DE), 72 search-index entries (36 DE), 38 client-search article entries (19 DE).
 - Generated output contains no `The Weekend Projects`, `theweekendprojects`, `YOUR_FORM_ID`, or `Formspree` strings.
 - No retired `/services` or `/authors` pages generated; no dead internal links or missing images.
 - New routes exist in EN and DE: `/expertise`, `/projects`, `/consulting`, `/contact`, `/courses`, `/privacy-policy`, plus new CRA article.

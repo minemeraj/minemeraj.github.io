@@ -60,7 +60,7 @@ Date: 2026-12-24
 ## Verification Record
 
 - `pnpm check`: 0 errors, 0 warnings, 0 hints.
-- Production build with `SITE_URL=https://shahriarrobbani.com`: passed; 113 HTML pages, 58 Markdown alternates (29 DE), 58 sitemap URLs (29 EN/29 DE), 58 search entries (29 DE).
+- Production build with `SITE_URL=https://shahriarrobbani.com`: passed; 155 HTML pages (77 DE), 72 Markdown alternates (36 DE), 72 sitemap URLs (36 EN/36 DE), 72 search entries (36 DE).
 - Copy as Markdown button appears on all 58 indexable EN/DE pages; every linked Markdown URL exists. Excluded from tags and paginated archives.
 - Generated-output audit: no `The Weekend Projects`/`theweekendprojects`/Formspree/`YOUR_FORM_ID` strings; no dead internal links; all image references exist.
 - Worker local tests: German Markdown negotiation, search, contact 200 EN/DE with mock provider, invalid email 400, wrong origin 403, GET 405, honeypot suppressed delivery.

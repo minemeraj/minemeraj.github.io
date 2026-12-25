@@ -8,6 +8,7 @@ import { defineConfig } from "astro/config";
 import remarkCollapse from "remark-collapse";
 import remarkToc from "remark-toc";
 import sharp from "sharp";
+import remarkMermaid from "./scripts/remarkMermaid.mjs";
 import { getSiteConfig } from "./scripts/siteConfig.mjs";
 
 const { siteUrl, basePath: configuredBasePath } = getSiteConfig();
@@ -98,6 +99,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [
+        remarkMermaid,
         remarkToc,
         [remarkCollapse, { test: "Table of contents" }],
       ],

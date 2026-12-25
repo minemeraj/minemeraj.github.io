@@ -148,6 +148,19 @@ Current article categories:
 
 Do not create empty categories. Existing articles should link to real routes such as `/consulting`, `/projects`, `/expertise`, `/about`, and `/topics/*`.
 
+Diagram fences use:
+
+````markdown
+```mermaid
+flowchart TD
+  A[Build] --> B[Verify]
+```
+````
+
+`scripts/remarkMermaid.mjs` emits a `pre.mermaid` block before Shiki. The Mermaid
+renderer loads only on pages that contain a diagram and renders it as responsive
+SVG in light and dark themes.
+
 ## Images
 
 - Visible images are editable SVG files in `public/images/`; German variants live in `public/images/de/`.

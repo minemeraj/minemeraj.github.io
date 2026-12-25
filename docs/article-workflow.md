@@ -48,6 +48,9 @@ This site uses Astro frontmatter for the visible H1 and FAQ section.
   - Practical how-to articles include numbered steps and complete, fenced code
     examples with language tags, prerequisites, expected output, and limits.
   - At least two sections use bullet or numbered lists.
+  - Diagrams use a fenced `mermaid` block. Keep node labels short, quote labels
+    that contain spaces or punctuation, and avoid HTML in labels. Mermaid is
+    rendered client-side from `pre.mermaid`; code fences stay out of Shiki.
   - Every claim that can be checked links to an authoritative source.
   - Internal links: at least one foundational page (topic/project/article) and
     one relevant next step (for example consulting or another article).
