@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-meta_title: "Datenschutzerklärung"
+meta_title: "Datenschutzerklärung | Shahriar Robbani"
 description: "Wie Shahriar Robbani Informationen verarbeitet, die über diese Website übermittelt werden."
 draft: false
 ---

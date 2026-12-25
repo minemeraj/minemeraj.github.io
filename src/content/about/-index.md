@@ -1,7 +1,7 @@
 ---
 title: "About Shahriar Robbani"
 meta_title: "About Shahriar Robbani | Software Engineering Consultant"
-description: "Shahriar Robbani is an independent software engineering and technology consultant and technical writer focused on enterprise software architecture, Java and Spring Boot, AI engineering, and software supply chain security."
+description: "Shahriar Robbani is an independent software engineering consultant and technical writer focused on enterprise architecture, Java, AI and supply chain security."
 image: ""
 draft: false
 ---

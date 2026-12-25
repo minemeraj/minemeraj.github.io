@@ -42,11 +42,11 @@ const isActive = (url: string) =>
   neutralCurrentPath === url ||
   (url !== "/" && neutralCurrentPath.startsWith(`${url}/`));
 const utilityLinkClass =
-  "inline-flex h-11 min-w-11 items-center justify-center rounded-lg px-2 text-text-dark transition hover:bg-light hover:text-primary dark:text-darkmode-text-dark dark:hover:bg-darkmode-light dark:hover:text-darkmode-primary";
+  "h-11 min-w-11 items-center justify-center rounded-lg px-2 text-text-dark transition hover:bg-light hover:text-primary dark:text-darkmode-text-dark dark:hover:bg-darkmode-light dark:hover:text-darkmode-primary";
 ---
 
 <header class={`header z-30 ${settings.sticky_header && "sticky top-0"}`}>
-  <nav class="navbar container" aria-label={locale === "de" ? "Hauptnavigation" : "Main navigation"}>
+  <nav class="navbar container gap-x-2 sm:gap-x-4" aria-label={locale === "de" ? "Hauptnavigation" : "Main navigation"}>
     <!-- logo -->
     <div class="order-0">
       <Logo locale={locale} />
@@ -129,6 +129,25 @@ const utilityLinkClass =
         ))
       }
       {
+        settings.search && (
+          <li class="mt-4 sm:hidden">
+            <button
+              type="button"
+              class="btn btn-outline-primary w-full"
+              data-search-trigger
+            >
+              <IoSearch className="text-xl" aria-hidden="true" />
+              {t.common.search}
+            </button>
+          </li>
+        )
+      }
+      <li class="mt-3 sm:hidden">
+        <a class="btn btn-outline-primary w-full" href={languageHref}>
+          {t.common.switchLanguage}
+        </a>
+      </li>
+      {
         config.navigation_button.enable && (
           <li class="mt-4 lg:hidden">
             <a
@@ -145,11 +164,11 @@ const utilityLinkClass =
         )
       }
     </ul>
-    <div class="order-1 ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap md:order-2 lg:order-2 lg:ml-auto">
+    <div class="order-1 ml-auto flex shrink-0 items-center gap-0 whitespace-nowrap sm:gap-1 md:order-2 lg:order-2 lg:ml-auto">
       {
         settings.search && (
           <button
-            class={utilityLinkClass}
+            class={`${utilityLinkClass} hidden sm:inline-flex`}
             type="button"
             aria-label={t.common.search}
             aria-haspopup="dialog"
@@ -162,7 +181,7 @@ const utilityLinkClass =
       <a
         href={languageHref}
         aria-label={t.common.switchLanguageAria}
-        class={`${utilityLinkClass} text-sm font-semibold`}
+        class={`${utilityLinkClass} hidden text-sm font-semibold sm:inline-flex`}
       >
         {t.common.switchLanguage}
       </a>

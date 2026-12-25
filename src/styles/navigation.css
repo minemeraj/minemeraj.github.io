@@ -8,7 +8,7 @@
 }
 
 .navbar-brand {
-  @apply text-text-dark dark:text-darkmode-text-dark inline-flex min-h-11 items-center whitespace-nowrap text-xl font-semibold;
+  @apply text-text-dark dark:text-darkmode-text-dark inline-flex min-h-11 items-center whitespace-nowrap text-base font-semibold sm:text-xl;
   image {
     @apply max-h-full max-w-full;
   }
@@ -19,7 +19,7 @@
 }
 
 .nav-link {
-  @apply text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary block min-h-11 cursor-pointer p-3 font-semibold transition lg:inline-flex lg:items-center lg:px-2 lg:py-3;
+  @apply text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary block min-h-11 min-w-11 cursor-pointer p-3 text-center font-semibold transition lg:inline-flex lg:items-center lg:justify-center lg:px-2 lg:py-3;
 }
 
 .nav-link.active {

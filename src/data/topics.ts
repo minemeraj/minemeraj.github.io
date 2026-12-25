@@ -21,7 +21,7 @@ export const topics: Topic[] = [
     name: "SBOM & Software Supply Chain Security",
     metaTitle: "SBOM Tutorials and Software Supply Chain Security Guides",
     description:
-      "Learn what an SBOM is, how to generate CycloneDX SBOMs for Spring Boot with Maven, upload them to OWASP Dependency-Track, and investigate vulnerability findings.",
+      "Learn what an SBOM is, how to generate CycloneDX SBOMs for Spring Boot with Maven, upload them to OWASP Dependency-Track, and investigate findings.",
     directAnswer:
       "An SBOM is a machine-readable inventory of the components in a software release. A practical SBOM workflow generates the inventory during the build, stores it with the release, monitors it for new advisories, and gives an engineer a repeatable way to investigate and document findings.",
     intro: [
@@ -71,7 +71,7 @@ export const topics: Topic[] = [
     name: "Spring Boot in Production",
     metaTitle: "Spring Boot Production Guides and CI/CD Tutorials",
     description:
-      "Practical Spring Boot production readiness guides: Actuator health checks, externalized configuration, graceful shutdown, metrics, GitHub Actions CI, and SBOM publishing.",
+      "Practical Spring Boot production guides: Actuator health checks, externalized configuration, graceful shutdown, metrics, GitHub Actions CI, and SBOM publishing.",
     directAnswer:
       "Spring Boot production readiness means the service starts with explicit configuration, reports its health through Actuator, shuts down gracefully, emits useful logs and metrics, and is built by a repeatable CI pipeline that tests the artifact and records its dependencies.",
     intro: [
@@ -113,7 +113,7 @@ export const topics: Topic[] = [
     name: "Astro for Technical Content",
     metaTitle: "Astro SEO, AEO, and Technical Blog Tutorials",
     description:
-      "Learn how to build a fast technical blog with Astro, Markdown content collections, RSS, SEO metadata, llms.txt, agent skills discovery, and Cloudflare Workers Markdown negotiation.",
+      "Learn how to build a fast technical blog with Astro: Markdown content collections, RSS, SEO metadata, llms.txt, agent skills discovery, and Markdown negotiation.",
     directAnswer:
       "Astro is a strong fit for technical blogs because content stays in Markdown or MDX, pages ship as HTML and CSS by default, and SEO or agent-discovery files can be generated at build time from the same content.",
     intro: [

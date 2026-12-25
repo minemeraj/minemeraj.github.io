@@ -15,6 +15,7 @@ html {
 
 body {
   @apply bg-body text-base dark:bg-darkmode-body font-primary font-normal leading-relaxed text-text dark:text-darkmode-text;
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -24,6 +25,8 @@ h4,
 h5,
 h6 {
   @apply font-secondary font-bold leading-tight text-text-dark dark:text-darkmode-text-dark;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 h1,

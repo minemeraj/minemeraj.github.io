@@ -36,7 +36,7 @@ export const homeContent: Localized<HomeContent> = {
   en: {
     metaTitle: "Shahriar Robbani | Software Engineering Consultant",
     metaDescription:
-      "Independent software engineering and technology consulting by Shahriar Robbani: architecture reviews, Java and Spring Boot, AI integration assessments, and software supply chain security. Practical articles and public projects.",
+      "Independent software engineering consulting by Shahriar Robbani: architecture reviews, Java, Spring Boot, AI integration, and software supply chain security.",
     heroTitle:
       "Software architecture and secure delivery for Java and Spring Boot teams",
     heroStandfirst:
@@ -74,7 +74,7 @@ export const homeContent: Localized<HomeContent> = {
   de: {
     metaTitle: "Shahriar Robbani | Software- und Technologieberatung",
     metaDescription:
-      "Unabhängige Software- und Technologieberatung von Shahriar Robbani: Architektur-Reviews, Java und Spring Boot, Bewertung von KI-Integrationen und Software-Lieferkettensicherheit. Praxisnahe Artikel und öffentliche Projekte.",
+      "Unabhängige Software- und Technologieberatung von Shahriar Robbani: Architektur-Reviews, Java, Spring Boot, KI-Integration und Software-Lieferkettensicherheit.",
     heroTitle:
       "Softwarearchitektur und sichere Auslieferung für Java- und Spring-Boot-Teams",
     heroStandfirst:
@@ -134,9 +134,9 @@ export interface ExpertiseContent {
 
 export const expertiseContent: Localized<ExpertiseContent> = {
   en: {
-    metaTitle: "Software Architecture, AI Engineering & Supply Chain Security | Shahriar Robbani",
+    metaTitle: "Software Architecture, AI & Supply Chain | Shahriar Robbani",
     metaDescription:
-      "Technical focus areas: enterprise software architecture with Java and Spring Boot, AI engineering and automation, and software supply chain security with SBOMs and vulnerability management.",
+      "Technical focus: enterprise software architecture with Java and Spring Boot, AI engineering and automation, and software supply chain security with SBOMs.",
     title: "Engineering focus",
     intro:
       "I work at the intersection of application architecture, automation and software supply-chain security. Each area below describes the problems I focus on and the practical evidence behind my work.",
@@ -197,9 +197,9 @@ export const expertiseContent: Localized<ExpertiseContent> = {
     consultingCta: "View consulting",
   },
   de: {
-    metaTitle: "Softwarearchitektur, KI-Entwicklung & Lieferkettensicherheit | Shahriar Robbani",
+    metaTitle: "Softwarearchitektur, KI & Lieferkette | Shahriar Robbani",
     metaDescription:
-      "Fachliche Schwerpunkte: Enterprise-Softwarearchitektur mit Java und Spring Boot, KI-Entwicklung und Automatisierung sowie Software-Lieferkettensicherheit mit SBOMs und Schwachstellenmanagement.",
+      "Fachliche Schwerpunkte: Enterprise-Softwarearchitektur mit Java und Spring Boot, KI-Entwicklung und Automatisierung sowie Software-Lieferkettensicherheit.",
     title: "Fachlicher Fokus",
     intro:
       "Ich arbeite an der Schnittstelle von Anwendungsarchitektur, Automatisierung und Software-Lieferkettensicherheit. Die folgenden Bereiche beschreiben die Probleme, auf die ich mich konzentriere, und die praktische Grundlage meiner Arbeit.",
@@ -395,7 +395,7 @@ export const consultingContent: Localized<ConsultingContent> = {
   en: {
     metaTitle: "Software Engineering Consulting | Shahriar Robbani",
     metaDescription:
-      "Independent software engineering consulting for architecture reviews, AI integration assessments, vulnerability-management workflows, SBOM and CI/CD automation, and implementation reviews.",
+      "Independent software engineering consulting for architecture reviews, AI integration assessments, vulnerability-management workflows, SBOM and CI/CD automation.",
     title: "Practical Engineering Support for Complex Software Problems",
     intro:
       "I am Shahriar Robbani, an independent software engineering and technology consultant. I help teams reason about complex software systems and turn unclear engineering problems into concrete, workable next steps.",
@@ -458,7 +458,7 @@ export const consultingContent: Localized<ConsultingContent> = {
   de: {
     metaTitle: "Software- und Technologieberatung | Shahriar Robbani",
     metaDescription:
-      "Unabhängige Software-Engineering-Beratung für Architektur-Reviews, Bewertungen von KI-Integrationen, Workflows für Schwachstellenmanagement, SBOM- und CI/CD-Automatisierung sowie Umsetzungs-Reviews.",
+      "Unabhängige Software-Engineering-Beratung für Architektur-Reviews, Bewertung von KI-Integrationen, Schwachstellenmanagement, SBOM und CI/CD.",
     title: "Praktische Engineering-Unterstützung für komplexe Softwareprobleme",
     intro:
       "Ich bin Shahriar Robbani, unabhängiger Berater für Software Engineering und Technologie. Ich helfe Teams, komplexe Softwaresysteme zu durchdenken und unklare Engineering-Probleme in konkrete, umsetzbare nächste Schritte zu überführen.",

@@ -1,7 +1,7 @@
 ---
 title: "Über Shahriar Robbani"
 meta_title: "Über Shahriar Robbani | Software- und Technologieberater"
-description: "Shahriar Robbani ist unabhängiger Berater für Software Engineering und Technologie sowie technischer Redakteur mit Schwerpunkt auf Enterprise-Softwarearchitektur, Java und Spring Boot, KI-Entwicklung und Software-Lieferkettensicherheit."
+description: "Shahriar Robbani ist unabhängiger Software- und Technologieberater mit Fokus auf Enterprise-Architektur, Java, KI und Software-Lieferkettensicherheit."
 image: ""
 draft: false
 ---

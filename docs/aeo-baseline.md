@@ -157,7 +157,29 @@ Browser and Search Console checks after publishing the six new article pairs:
   migration article and the `/blog` hub. Google also sees the new article as
   discovered through both sitemaps and an internal referring page.
 
-Next check: verify Google and Bing crawl/index status after 48 to 72 hours. Do
+Next check: verify Google and Bing crawl/index status after 48 to 72 hours.
+
+## Technical smoke check: 2026-12-25 after responsive and metadata deploy
+
+- Sitemap `sitemap-0.xml`: 72 URLs; all 72 return HTTP 200 on the live domain.
+- Slash URL `/blog/cyclonedx-vs-spdx/` returns 307 to `/blog/cyclonedx-vs-spdx`;
+  live canonical equals the no-slash URL.
+- `robots.txt` lists `sitemap-index.xml`; `llms.txt`, `llms-full.txt`,
+  `de/llms.txt`, `de/llms-full.txt`, `rss.xml`, and `de/rss.xml` return 200.
+- `/.well-known/ai-catalog.json`, `/.well-known/api-catalog`,
+  `/.well-known/agent-skills/index.json`, and `/.well-known/search?q=sbom`
+  return 200 with their declared content types.
+- Markdown negotiation (`Accept: text/markdown`) on an article returns 200
+  `text/markdown`; `/blog/cyclonedx-vs-spdx.md`, `/de/blog/cyclonedx-vs-spdx.md`,
+  `/contact.md`, and `/de/contact.md` return 200.
+- All 36 Markdown URLs in `llms.txt` return 200.
+- Static metadata audit across 154 built HTML files: 0 missing or duplicate
+  titles, descriptions, canonicals; every indexable page has og/twitter tags,
+  hreflang en/de/x-default, valid JSON-LD, and one H1.
+- 404 route returns HTTP 404 with `noindex,follow`.
+
+This records technical discoverability only, not indexing. Recheck Google and
+Bing index status after 48 to 72 hours. Do
 not treat discovery as indexing.
 
 ## First review checklist

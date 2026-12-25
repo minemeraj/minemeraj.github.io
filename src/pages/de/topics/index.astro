@@ -23,7 +23,13 @@ const schema = [
 ];
 ---
 
-<Base locale="de" title={title} description={description} schema={schema}>
+<Base
+  locale="de"
+  title={title}
+  meta_title="Themen: SBOM, Spring Boot & Astro | Shahriar Robbani"
+  description={description}
+  schema={schema}
+>
   <PageHeader title={title} />
   <section class="section-sm">
     <div class="container">
@@ -39,7 +45,7 @@ const schema = [
               <article class="flex h-full flex-col border-t border-border pt-6 dark:border-darkmode-border">
                 <h2 class="h4 mb-3">
                   <a
-                    class="decoration-2 underline-offset-4 transition hover:text-primary hover:underline dark:hover:text-darkmode-primary"
+                    class="inline-flex min-h-11 items-center decoration-2 underline-offset-4 transition hover:text-primary hover:underline dark:hover:text-darkmode-primary"
                     href={localizeUrl(`/topics/${topic.slug}`, "de")}
                   >
                     {topic.name}

@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-meta_title: "Privacy Policy"
+meta_title: "Privacy Policy | Shahriar Robbani"
 description: "How Shahriar Robbani handles information submitted through this website."
 draft: false
 ---

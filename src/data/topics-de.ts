@@ -6,7 +6,7 @@ export const topicsDe: Topic[] = [
     name: "SBOM & Software-Lieferkettensicherheit",
     metaTitle: "SBOM-Tutorials und Leitfäden zur Software-Lieferkettensicherheit",
     description:
-      "Lerne, was ein SBOM ist, wie du CycloneDX-SBOMs für Spring Boot mit Maven erzeugst, sie in OWASP Dependency-Track hochlädst und Schwachstellenbefunde untersuchst.",
+      "Lerne, was ein SBOM ist, wie du CycloneDX-SBOMs für Spring Boot mit Maven erzeugst, sie in OWASP Dependency-Track hochlädst und Befunde untersuchst.",
     directAnswer:
       "Ein SBOM ist eine maschinenlesbare Inventur der Komponenten einer Softwareversion. Ein praktischer SBOM-Workflow erzeugt die Inventur während des Builds, bewahrt sie mit dem Release auf, überwacht sie auf neue Sicherheitshinweise und gibt Entwicklern einen wiederholbaren Weg, Befunde zu untersuchen und zu dokumentieren.",
     intro: [
@@ -56,7 +56,7 @@ export const topicsDe: Topic[] = [
     name: "Spring Boot in Produktion",
     metaTitle: "Spring-Boot-Produktionsleitfäden und CI/CD-Tutorials",
     description:
-      "Praxisnahe Leitfäden für Spring-Boot-Produktionsreife: Actuator-Healthchecks, externe Konfiguration, kontrolliertes Herunterfahren, Metriken, GitHub Actions CI und SBOM-Publishing.",
+      "Praxisnahe Leitfäden für Spring-Boot-Produktionsreife: Actuator-Healthchecks, externe Konfiguration, Graceful Shutdown, Metriken, GitHub Actions CI und SBOM.",
     directAnswer:
       "Produktionsreife bei Spring Boot bedeutet: Der Service startet mit expliziter Konfiguration, meldet seinen Zustand über Actuator, fährt kontrolliert herunter, erzeugt aussagekräftige Logs und Metriken und wird von einer wiederholbaren CI-Pipeline gebaut, die das Artefakt testet und seine Abhängigkeiten erfasst.",
     intro: [
@@ -98,7 +98,7 @@ export const topicsDe: Topic[] = [
     name: "Astro für technische Inhalte",
     metaTitle: "Astro SEO, AEO und Tutorials für technische Blogs",
     description:
-      "Lerne, wie du mit Astro einen schnellen technischen Blog aufbaust: Markdown Content Collections, RSS, SEO-Metadaten, llms.txt, Agent-Skills-Discovery und Cloudflare-Worker-Markdown-Aushandlung.",
+      "Lerne, wie du mit Astro einen schnellen technischen Blog aufbaust: Markdown Collections, RSS, SEO-Metadaten, llms.txt, Agent-Skills und Markdown-Aushandlung.",
     directAnswer:
       "Astro eignet sich gut für technische Blogs, weil Inhalte in Markdown oder MDX bleiben, Seiten standardmäßig als HTML und CSS ausgeliefert werden und SEO- oder Agent-Discovery-Dateien zur Build-Zeit aus denselben Inhalten erzeugt werden können.",
     intro: [

@@ -28,6 +28,7 @@ const currentPage = slug && !isNaN(Number(slug)) ? Number(slug) : 1;
 const indexOfLastPost = currentPage * config.settings.pagination;
 const indexOfFirstPost = indexOfLastPost - config.settings.pagination;
 const currentPosts = sortedPosts.slice(indexOfFirstPost, indexOfLastPost);
+const pageLabel = `${postIndex.data.title} – Seite ${currentPage} von ${totalPages}`;
 
 export async function getStaticPaths() {
   const posts = await getSinglePage("blogDe");
@@ -46,9 +47,9 @@ export async function getStaticPaths() {
 <Base
   locale="de"
   title={postIndex.data.title}
-  meta_title={postIndex.data.meta_title}
+  meta_title={pageLabel}
   image={postIndex.data.image}
-  description={postIndex.data.description}
+  description={`${postIndex.data.description} Seite ${currentPage} von ${totalPages}.`}
 >
   <PageHeader title={postIndex.data.title} />
   <section class="section">

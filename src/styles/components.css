@@ -41,6 +41,7 @@
 /* editorial typesetting */
 .lead {
   @apply text-lg leading-relaxed text-text dark:text-darkmode-text sm:text-xl;
+  overflow-wrap: break-word;
 }
 
 .page-title {
@@ -76,7 +77,11 @@
 }
 
 .editorial-row {
-  @apply grid gap-4 py-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] md:gap-10 md:py-10;
+  @apply grid grid-cols-1 gap-4 py-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] md:gap-10 md:py-10;
+}
+
+.editorial-row > * {
+  min-width: 0;
 }
 
 .editorial-index {
@@ -215,11 +220,6 @@
   @apply absolute right-3 top-3 h-8 w-8 rounded-full bg-light text-center leading-8 text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark;
 }
 
-/* article measure and hierarchy */
-.article-prose {
-  @apply mx-auto w-full max-w-[75ch];
-}
-
 .article-meta a {
   @apply inline-flex min-h-11 items-center;
 }
@@ -266,13 +266,18 @@
   @apply prose-strong:text-text-dark dark:prose-strong:text-darkmode-text;
   @apply prose-hr:border-border dark:prose-hr:border-darkmode-border;
   @apply prose-pre:max-w-full prose-pre:overflow-x-auto prose-pre:rounded-xl prose-pre:bg-light dark:prose-pre:bg-darkmode-light;
-  @apply prose-code:text-darkmode-text-dark;
+  @apply prose-code:text-text-dark dark:prose-code:text-darkmode-text-dark;
   @apply prose-li:text-text dark:prose-li:text-darkmode-text;
   @apply prose-blockquote:rounded-xl prose-blockquote:border prose-blockquote:border-border prose-blockquote:bg-light prose-blockquote:px-6 prose-blockquote:py-6 prose-blockquote:font-secondary prose-blockquote:text-xl prose-blockquote:not-italic prose-blockquote:text-text-dark dark:prose-blockquote:border-darkmode-border dark:prose-blockquote:bg-darkmode-light dark:prose-blockquote:text-darkmode-text-light;
   @apply prose-thead:border-border prose-thead:bg-light dark:prose-thead:border-darkmode-border dark:prose-thead:bg-darkmode-light;
   @apply prose-th:px-4 prose-th:py-3 prose-th:text-text-dark dark:prose-th:text-darkmode-text;
   @apply prose-tr:border-border dark:prose-tr:border-darkmode-border;
   @apply prose-td:px-4 prose-td:py-3 dark:prose-td:text-darkmode-text;
+}
+
+/* article measure and hierarchy: kept after .content so max-w-none does not win */
+.article-prose {
+  @apply mx-auto w-full max-w-[58ch];
 }
 
 .content table {
