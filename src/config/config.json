@@ -25,6 +25,10 @@
     "blog_folder": "blog"
   },
 
+  "analytics": {
+    "cloudflare_web_analytics_token": "5408d21689314bab9988727e99df9f2b"
+  },
+
   "params": {
     "contact_form_action": "/api/contact",
     "contact_form_subject": "New enquiry via shahriarrobbani.com",

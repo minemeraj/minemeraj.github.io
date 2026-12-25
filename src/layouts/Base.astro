@@ -138,6 +138,19 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
         <GoogleTagmanager id={config.google_tag_manager.gtm_id} />
       )
     }
+    <!-- Cloudflare Web Analytics -->
+    {
+      config.analytics?.cloudflare_web_analytics_token && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({
+            token: config.analytics.cloudflare_web_analytics_token,
+          })}
+        />
+      )
+    }
     <!-- favicon -->
     <link rel="icon" href={withBase(config.site.favicon)} type="image/svg+xml" />
     <link rel="shortcut icon" href={withBase(config.site.favicon)} />

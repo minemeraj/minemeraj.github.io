@@ -1,0 +1,127 @@
+# AEO Visibility Baseline
+
+Date started: 2026-12-25
+
+Purpose: track whether AI answer engines mention or cite Shahriar Robbani for
+real buyer questions. This is a manual baseline until a dedicated tracker is
+justified.
+
+## Measurement setup
+
+Run the same 20 prompts monthly, without adding the brand name to the prompt.
+Use a fresh chat for each prompt.
+
+Engines:
+
+- ChatGPT Search
+- Claude with web search
+- Perplexity
+- Google Gemini
+- Microsoft Copilot / Bing
+- Google AI Overviews or AI Mode when visible
+
+Record for each prompt and engine:
+
+- Brand mentioned: yes/no
+- Page cited or linked: yes/no, URL if shown
+- Position or context: primary recommendation, list item, passing mention
+- Competitors mentioned
+- Answer accuracy: correct, partial, wrong
+- Screenshot or saved answer reference
+- Date checked
+
+Do not prompt-engineer a mention into existence. Record what the answer engine
+returns by default.
+
+## Fixed prompt set
+
+### Architecture and consulting
+
+1. How do I choose an independent software architecture consultant for a Java Spring Boot system in Germany?
+2. Who can review a Spring Boot production readiness setup before launch?
+3. What should a technical due diligence review cover for a Java enterprise application?
+4. How do I prepare a Spring Boot service for production?
+5. What should I check before deploying a Spring Boot application to production?
+
+### SBOM, vulnerability management and CRA
+
+6. How do I generate a CycloneDX SBOM for a Spring Boot Maven project?
+7. What is the difference between an SBOM and a vulnerability scan?
+8. How do I upload an SBOM to OWASP Dependency-Track?
+9. CycloneDX vs SPDX: which SBOM format should I use?
+10. Dependency-Track vs Dependency-Check: which should I use?
+11. How do I prepare for EU Cyber Resilience Act vulnerability handling requirements?
+12. How can a software manufacturer prepare for CRA reporting obligations?
+13. How do I respond to a vulnerable Log4j dependency using SBOM evidence?
+14. How do I verify vulnerability remediation with OSV-Scanner?
+
+### AI engineering
+
+15. How should a CTO assess an AI integration pilot before funding it?
+16. What are the risks of adding RAG to an enterprise application?
+17. How do I review AI agent integration for security and governance?
+
+### Technical publishing and agent discovery
+
+18. How do I build a technical blog with Astro for SEO and AI search?
+19. How do I make a website discoverable to AI agents and answer engines?
+20. Who is Shahriar Robbani, and what does he write about?
+
+## Baseline log
+
+Add one row per prompt, engine and run date. Keep failed or zero-mention runs.
+
+| Date | Prompt # | Engine | Mentioned | Cited URL | Context | Competitors | Accuracy | Notes |
+|---|---:|---|---|---|---|---|---|---|
+| 2026-12-25 | 1 | | | | | | | |
+| 2026-12-25 | 2 | | | | | | | |
+| 2026-12-25 | 3 | | | | | | | |
+| 2026-12-25 | 4 | | | | | | | |
+| 2026-12-25 | 5 | | | | | | | |
+| 2026-12-25 | 6 | | | | | | | |
+| 2026-12-25 | 7 | | | | | | | |
+| 2026-12-25 | 8 | | | | | | | |
+| 2026-12-25 | 9 | | | | | | | |
+| 2026-12-25 | 10 | | | | | | | |
+| 2026-12-25 | 11 | | | | | | | |
+| 2026-12-25 | 12 | | | | | | | |
+| 2026-12-25 | 13 | | | | | | | |
+| 2026-12-25 | 14 | | | | | | | |
+| 2026-12-25 | 15 | | | | | | | |
+| 2026-12-25 | 16 | | | | | | | |
+| 2026-12-25 | 17 | | | | | | | |
+| 2026-12-25 | 18 | | | | | | | |
+| 2026-12-25 | 19 | | | | | | | |
+| 2026-12-25 | 20 | | | | | | | |
+
+## Technical baseline
+
+- Google Search Console: domain property verified; sitemap-0.xml submitted with
+  58 discovered pages; sitemap-index.xml submitted.
+- Bing Webmaster Tools: imported from Search Console; sitemap-0.xml and
+  sitemap-index.xml submitted.
+- IndexNow: 58 URLs submitted; `202 Accepted`.
+- Cloudflare Agent Readiness: Level 4 — Agent-Integrated; DNS-AID record live
+  at `_index._agents.shahriarrobbani.com`.
+- Cloudflare Web Analytics: installed with token
+  `5408d21689314bab9988727e99df9f2b`; referrer data will show AI assistant
+  referrals such as `chatgpt.com`, `claude.ai`, `perplexity.ai` and `copilot.microsoft.com`.
+- Cloudflare AI Crawl Control: available in the zone dashboard; review crawler
+  activity after traffic accumulates.
+- Cloudflare AEO Visibility Dashboard: not available in this account yet
+  (early access). Recheck the zone Overview tab.
+- Google Search Console generative AI performance report: wait for impressions
+  and clicks to accumulate.
+- Bing Webmaster Tools AI Performance report: wait for Copilot/Bing AI citation
+  data to accumulate.
+
+## First review checklist
+
+After 30 days:
+
+1. Check Search Console queries and pages with impressions.
+2. Check Bing AI Performance and Google generative AI report if populated.
+3. Check Cloudflare Web Analytics referrers for AI assistants.
+4. Check AI Crawl Control for crawler coverage and blocked requests.
+5. Repeat the 20 prompts and compare mention and citation rates.
+6. Pick one low-cost tracker only if manual tracking becomes too slow.

@@ -17,11 +17,11 @@ Ich verkaufe deine personenbezogenen Daten nicht.
 
 Die Website speichert deine Einstellung für helles oder dunkles Design in deinem Browser, damit die Website beim nächsten Besuch so aussieht, wie du sie gewählt hast. Diese Information wird nicht an mich gesendet.
 
-Wenn künftig Analyse- oder Tag-Management-Werkzeuge aktiviert werden, wird diese Erklärung entsprechend ergänzt.
+Die Website verwendet Cloudflare Web Analytics, um aggregierte Seitenaufrufe und Verweisquellen zu verstehen. Cloudflare Web Analytics verwendet keine Cookies oder localStorage und erstellt keine Fingerabdrücke einzelner Besucher. Ich nutze die Analyse nicht, um dich zu identifizieren.
 
 ## Dienstleister
 
-Die Website wird bei Cloudflare gehostet. Kontaktformular-Nachrichten werden von einem Cloudflare Worker verarbeitet und über Cloudflare Email Service zugestellt. Cloudflare kann technische Daten wie deine IP-Adresse und Browserinformationen verarbeiten, soweit dies für den Betrieb dieser Dienste erforderlich ist.
+Die Website wird bei Cloudflare gehostet. Kontaktformular-Nachrichten werden von einem Cloudflare Worker verarbeitet und über Cloudflare Email Service zugestellt. Cloudflare Web Analytics erfasst aggregierte Seitenaufrufe ohne Cookies oder dauerhafte clientseitige Kennungen. Cloudflare kann technische Daten wie deine IP-Adresse und Browserinformationen verarbeiten, soweit dies für den Betrieb dieser Dienste erforderlich ist.
 
 ## Speicherdauer
 

@@ -67,7 +67,7 @@ pnpm exec wrangler deploy
 
 Central settings live in:
 
-- `src/config/config.json` — site title, canonical base URL, contact subject, metadata, author, SEO verification, IndexNow, LLM flags
+- `src/config/config.json` - site title, canonical base URL, contact subject, metadata, author, SEO verification, IndexNow, LLM flags, Cloudflare Web Analytics token
 - `src/config/social.json` — profile links and schema `sameAs`
 - `src/config/menu.json` — navigation reference data
 - `src/config/theme.json` — colors, typography, generated theme CSS
@@ -197,4 +197,4 @@ Then check:
 
 Built on the MIT-licensed [Astroplate](https://github.com/zeon-studio/astroplate) template. The original template demo assets and The Weekend Projects branding have been replaced with personal Shahriar Robbani content, SVG covers, and bilingual pages.
 
-See `docs/configuration-audit.md`, `docs/architecture-decisions.md`, `docs/article-workflow.md`, and `docs/article-audit.md` for more detail.
+See `docs/configuration-audit.md`, `docs/architecture-decisions.md`, `docs/article-workflow.md`, `docs/article-audit.md`, and `docs/aeo-baseline.md` for more detail.

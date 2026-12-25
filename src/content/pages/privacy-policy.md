@@ -17,11 +17,11 @@ I do not sell your personal information.
 
 The site stores your light or dark theme preference in your browser so the site looks the way you chose on your next visit. This is not sent to me.
 
-If analytics or tag management tools are enabled in the future, this policy will be updated to describe them.
+The site uses Cloudflare Web Analytics to understand aggregate page traffic and referring sources. Cloudflare Web Analytics does not use cookies or localStorage and does not fingerprint individual visitors. I do not use analytics to identify you.
 
 ## Service providers
 
-The site is hosted on Cloudflare. Contact form submissions are processed by a Cloudflare Worker and delivered through Cloudflare Email Service. Cloudflare may process technical data such as your IP address and browser information as needed to run these services.
+The site is hosted on Cloudflare. Contact form submissions are processed by a Cloudflare Worker and delivered through Cloudflare Email Service. Cloudflare Web Analytics records aggregate page views without cookies or persistent client-side identifiers. Cloudflare may process technical data such as your IP address and browser information as needed to run these services.
 
 ## Retention
 
