@@ -1,0 +1,497 @@
+# UI/UX Audit: Consultancy Site
+
+Date: 2026-12-25
+Target: live site `https://shahriarrobbani.com`
+Pages reviewed: `/`, `/consulting`, `/expertise`, `/projects`, `/blog`,
+`/blog/spring-boot-4-migration-checklist`, `/contact`.
+Viewports: 1440x900, 1024x768, 768x1024, 390x844, 320x700. Dark default and
+light-mode spot check.
+
+## Skills applied
+
+- **UI/UX Pro Max**: priority checklist, UX guideline searches
+  (`keyboard focus mobile menu`, `form error summary validation`,
+  `touch target size spacing`), and a design-system search for a developer
+  consultancy. The design-system search returned a docs/FAQ landing pattern,
+  dark OLED tokens, and JetBrains Mono/IBM Plex Sans. That pattern was not
+  applied literally because this is a consultancy home and service site, not a
+  documentation portal. The priority rules were applied.
+- **Taste Skill 2.5.1**: `consistency.mjs`, `copy-lint.mjs`, `perf.mjs`,
+  `shoot.mjs`, and the house rules in `SKILL.md`, `layout-v4.md`, `system.md`,
+  `copy.md`, and `copy-voice.md`.
+- **Impeccable 4.12.1**: `detect --json` on several pages and viewports,
+  plus the `audit`, `critique-rubric`, and `craft-floor` references.
+
+Limits:
+
+- This was not a full dual-agent Impeccable critique. It is a single-context
+  audit using the three skill rubrics and their scripts.
+- The repo has no `PRODUCT.md` or `DESIGN.md` for Impeccable to load. That is
+  itself a finding: there is no durable written product or design contract.
+- Lighthouse was unavailable in the browser tool. Performance evidence comes
+  from Taste `perf.mjs` (single run, CPU-rendered) and page timing checks.
+- Taste `consistency.mjs` is intentionally strict and house-specific. The
+  86 FAIL / 43 WARN count is useful as a structural signal, not a universal
+  WCAG score. Some rules, such as one full section per screen, do not need to
+  be followed literally on a text-led consultancy site.
+- No physical device testing. Responsive evidence is from emulated viewports
+  and Chrome-based scripts.
+
+## Verdict
+
+**Audit score: 11/20, Acceptable. Significant work needed.**
+
+The site is fast, honest, readable in structure, and technically credible. The
+strongest page is `/projects`, where real evidence, dates, commands, live
+demo, source, and limits are visible.
+
+The main weakness is **design specificity and conversion**. The site reads like
+a good documentation template with content placed into it, not like a
+consultancy brand built around proof and a clear buying decision. Accessibility
+basics are partly solid, but keyboard navigation, focus, touch targets, and the
+article reading layout need work.
+
+| Dimension | Score | Key finding |
+|---|---:|---|
+| Accessibility | 2/4 | Mobile menu toggle is not keyboard operable; no skip link; faint or missing focus rings; search modal lacks dialog semantics and has duplicate event listeners |
+| Performance | 2/4 | Home is light, but article pages parse 1.33 MiB of JS due to Mermaid; below-fold images are not lazy; search bundle loads on every page |
+| Theming | 3/4 | Dark/light tokens work, but no active nav styling, weak interaction states, and article covers introduce unrelated colors including violet |
+| Responsive | 2/4 | No horizontal overflow found, but many mobile targets are under 44px, article gutters collapse to 10px, and 1024 logo wraps to two lines |
+| Implementation Integrity | 2/4 | Coherent content system, but repeated eyebrow labels, rounded cards, gradient page headers, and generic gradient covers create template feel |
+
+## Strict tool evidence
+
+Taste `consistency.mjs` on the home page at 1440 and 390:
+
+- 86 FAIL, 43 WARN.
+- Main clusters: hero does not fill first screen, sections are not one or two
+  screens, text-only sections and 3 text-only cards, multiple button styles,
+  copy headline/fact/heading checks, focus rings, tap sizes, container edge
+  mismatches, footer alignment.
+
+Impeccable `detect` findings:
+
+| Page / viewport | Findings | Main issues |
+|---|---:|---|
+| Home 1440 | 9 | 4 kicker-above-heading, 3 stragglers, 1 long line, 1 unbalanced heading |
+| Home 390 | 13 | 8 body-text viewport-edge items, 4 kickers, 1 unbalanced heading |
+| Consulting 1440 | 4 | kicker, long lines, unbalanced H1 |
+| Projects 1440 | 3 | nested cards, long disclaimer line, straggler |
+| Article 1440 | 24 | 20 long-line checks, side-tab TL;DR, kicker above author heading |
+| Article 390 | 70 | 33 body-text viewport-edge items, 26 tiny-text tables, 6 unbalanced headings, side-tab, stragglers |
+| Article 320 | 75 | same pattern |
+| Contact 390 | 3 | body text at viewport edge, 11.2px privacy note |
+
+Taste `copy-lint.mjs` across home, consulting, projects, expertise, and contact:
+0 FAIL, 1 WARN. The copy is not slop-word heavy. The problem is not AI-slop
+vocabulary. It is specificity, hierarchy, and selling the service.
+
+Taste `perf.mjs`, single run, CPU-rendered:
+
+- Home: 398 KiB total, 267 KiB gzip JS / 865 KiB parsed across 8 files.
+  FCP 384ms, LCP 428ms, CLS 0.003 at 1440. 0 FAIL, 8 WARN.
+- Article: 600 KiB total, 486 KiB gzip JS / 1,335 KiB parsed across 74 files.
+  FCP 516ms, LCP 600ms, CLS 0 at 1440. 6 FAIL, 2 WARN.
+- Article at 390: 87 requests, 1 long task of 144ms, 94ms blocking time.
+- Below-fold SVG covers and the avatar are not lazy and are up to 2.2x larger
+  than their display size.
+
+## What works
+
+- Static Astro output is fast. Home page total transfer is small, DOM is light,
+  layout shift is near zero, and there are no broken requests.
+- Semantic basics are mostly good: one H1 per page, logical heading order in
+  articles, image alt text present, link and button names present, visible form
+  labels, dark/light tokens, and `lang` metadata.
+- The project section is concrete and credible. The 9-to-0 OSV demonstration,
+  date, isolated-scope note, live demo, and source link are exactly the kind of
+  evidence a consultancy site needs more of.
+- Article content is deep and honest. TL;DR, tables, Mermaid, FAQs, limits, and
+  references give the site a real technical moat.
+- The dark/light themes are coherent. Contrast held up in the automated checks
+  that ran, and the light theme spot check was readable.
+- Copy avoids hype and fake claims. That is a strong base to sharpen.
+
+## Priority issues
+
+### P1-1: Homepage and consulting hero do not sell a consultancy decision
+
+Location: `src/layouts/pages/HomePage.astro:44-87`,
+`src/data/siteContent.ts:40-46`, `src/layouts/pages/ConsultingPage.astro:51-64`,
+`src/layouts/partials/PageHeader.astro:15-29`.
+
+The home H1 is the person's name, the main claims are abstract, and the first
+screen has four actions: View My Work, Explore Consulting, Read My Articles, and
+Copy as Markdown. It has no hard fact, no buyer, no proof, and no single primary
+action. The hero ends at 621px on a 900px screen and 578px on 844px mobile, so
+the next section shows in the first viewport.
+
+Taste checks failed `copy-headline`, `copy-fact`, `copy-actions`, `hero-screen`,
+and `hero-fill` here. The primary action should be the consultancy
+conversation, not "View My Work". "Copy as Markdown" is an agent feature and
+should not compete with the main conversion action.
+
+Fix direction:
+
+- Make the H1 name the service and buyer, for example the category plus Java and
+  Spring Boot teams. Keep the name in the header and title.
+- Use one primary CTA consistently: the same wording in nav, hero, closing, and
+  consulting page. "Discuss a project" or "Start a project conversation".
+- Move View My Work, articles, and Markdown utility to lower emphasis.
+- Put one verified fact on the first screen. The public CRA demo already has
+  one: a recorded 9-to-0 OSV remediation result in an isolated Log4j test.
+- Let the hero fill the first screen or deliberately end at a clear fold.
+- Remove the "Independent Software Engineering..." eyebrow above the H1.
+
+### P1-2: Keyboard users cannot reliably navigate the mobile menu or search
+
+Location: `src/layouts/partials/Header.astro:50-65`,
+`src/styles/safe.css:1-12`, `src/layouts/Base.astro:305-318`,
+`src/layouts/helpers/SearchModal.tsx:60-134`, `src/styles/buttons.css`.
+
+The mobile navigation uses a hidden checkbox and a `<label>` to show the menu.
+The checkbox is `display:none`, the label is not focusable, and there is no
+`aria-expanded` or `aria-controls`. Keyboard users on mobile cannot open the
+menu.
+
+There is no skip link before the header, even though `<main id="main-content">`
+exists. Focus rings are missing on most links and buttons; Taste measured focus
+contrast on nav links between 1.12:1 and 2.43:1 against the 3:1 target. Only
+Copy as Markdown defines its own focus ring.
+
+The search modal has no `role="dialog"`, `aria-modal`, focus trap, or focus
+restore. Its close control is a clickable SVG, not a button. Its `useEffect`
+adds a new document `keydown` listener and trigger listeners on every search
+string change and never removes them, so handlers accumulate while typing.
+
+Fix direction:
+
+- Replace the checkbox/label menu with a `<button>` carrying
+  `aria-expanded`, `aria-controls`, and keyboard support. Use a real full-screen
+  mobile navigation panel.
+- Add a visible "Skip to content" link as the first tab stop.
+- Define one global `:focus-visible` ring with at least 3:1 contrast on light
+  and dark surfaces. Apply it to nav links, buttons, inputs, footer links, and
+  cards.
+- Move search into a native `<dialog>` or a managed modal with focus trap,
+  Escape close, focus restore, button-based close/clear controls, and one
+  cleanup-safe keydown listener.
+
+### P1-3: Mobile touch targets and article spacing are below comfortable use
+
+Location: `src/layouts/components/CopyMarkdown.astro:19-64`,
+`src/layouts/partials/Footer.astro:26-39`,
+`src/layouts/components/BlogCard.astro:36-55`,
+`src/layouts/PostSingle.astro:48-63`, `src/styles/components.css:150-171`.
+
+Taste checks at 390 found:
+
+- Copy as Markdown: 134x29px and 30x29px targets, touching each other.
+- Article tag links: 144x24px.
+- Header theme and language controls: 33x16px and 58x16px hit areas.
+- Footer links and social icon: 43x24px and 29x29px.
+- Hero and section buttons: 41px tall.
+- Mobile article body text sits 10px from the viewport edge on 33 paragraphs.
+- Article tables render at 11.2px on mobile and desktop checks.
+- The contact privacy note is 11.2px on mobile.
+
+Fix direction:
+
+- Make all non-inline interactive targets at least 44x44px on mobile with at
+  least 8px between adjacent targets. Copy Markdown should be 44px tall or moved
+  out of mobile hero/header prominence.
+- Restore the site's 24px mobile gutter on article pages. Keep prose at 16px
+  with a 36-40px effective margin, not 10px.
+- Make tables 14px or larger minimum. On phones, use a horizontally scrollable
+  table wrapper or stacked rows. Do not shrink table text to 11.2px.
+- Raise the privacy note to 14px and align it with the form column.
+
+### P1-4: Article reading layout is too wide on desktop and too small in hierarchy
+
+Location: `src/layouts/PostSingle.astro:48-63, 109`,
+`src/styles/components.css:150-171`.
+
+The article is placed in `lg:col-10` with no inner prose max-width. Impeccable
+detected 20 paragraphs at roughly 145-152 characters per line at 1440. The
+target is about 65-75ch. The article H1 also uses the `.h2` class, so the page
+title has the same visual scale as section headings.
+
+Fix direction:
+
+- Constrain prose to about 68-75ch (roughly 720-800px) while allowing wide
+  tables, code, and diagrams to use a wider measure or controlled horizontal
+  scroll.
+- Give the article H1 a distinct editorial scale above H2s, but below the
+  homepage display size.
+- Increase paragraph line-height slightly if needed after narrowing.
+- Keep the TL;DR callout visually distinct without a one-sided border; use a
+  full border or tint. Impeccable flags the current left bar as `side-tab`.
+
+### P1-5: The visual system reads as a template, not an authored consultancy
+
+Location: `src/layouts/pages/HomePage.astro:90-116`,
+`src/layouts/partials/PageHeader.astro:15-29`,
+`src/layouts/pages/ConsultingPage.astro:112-141`,
+`src/layouts/pages/ProjectsPage.astro:79-145`,
+`scripts/generateTutorialCovers.mjs`, `public/images/tutorial-*.svg`.
+
+Recurring patterns:
+
+- Every section and most cards have an uppercase letter-spaced eyebrow. Home
+  has five including the hero line; Impeccable counted four around section
+  headings. Articles add "Written by" above the author heading. Impeccable's
+  craft floor explicitly bans kickers above headings. Taste failed the same
+  pattern.
+- Every inner page uses the same large rounded gradient header panel with
+  centered title, breadcrumb, and Copy as Markdown.
+- Home has three same-size text-only cards with no visual, icon, artifact, or
+  proof. Impeccable flagged both `card-visual` and `no-visual` across sections.
+- `/projects` nests a project card, two stat cards, a component card, and a
+  disclaimer card inside the outer card. Impeccable flags `nested-cards`.
+- The UI is monochrome, but article covers use unrelated gradients: violet
+  `#6d28d9`/`#a78bfa` for LLM, indigo `#4338ca`/`#818cf8` for OpenRewrite,
+  blue, teal, green, and orange elsewhere. Taste bans violet in the page's own
+  design. UI/UX Pro Max asks for one accent system, not arbitrary cover colors.
+- The old template font pairing, Heebo and Signika, has no clear editorial or
+  technical point of view. It is readable, but not distinctive.
+
+Fix direction:
+
+- Remove kickers. Let headings carry their own weight and use spacing plus
+  short standfirsts instead.
+- Replace the gradient page-header panel with a consistent editorial page intro:
+  left-aligned H1, one-line promise, optional breadcrumb, no utility clutter.
+- Replace the three text-only expertise cards with an editorial list or
+  proof-backed capabilities: a concrete artifact, an outcome, or a short case
+  excerpt for each.
+- Unflatten `/projects`: one strong project story, stats as open typographic
+  rows rather than cards inside cards, disclaimer as a quiet note.
+- Choose one cover system. Either monochrome editorial covers with one accent,
+  or real product screenshots and artifact crops. Remove violet and indigo.
+- Re-evaluate type pairing. UI/UX Pro Max's developer-doc suggestion is
+  JetBrains Mono/IBM Plex Sans; for a consultancy, test an editorial technical
+  pairing instead of applying that result blindly. The key is a clear display
+  voice, readable body, and mono only for code or measurements.
+
+### P2-1: Navigation has too many peers and no active state
+
+Location: `src/layouts/partials/Header.astro:43-179`,
+`src/styles/navigation.css`, `src/i18n/ui.ts`.
+
+Desktop shows 7 top-level links: Home, About, Expertise, Projects, Articles,
+Consulting, Contact, plus search, language, theme, and CTA. UI/UX Pro Max
+recommends at most about 5 top-level items; Taste expects 4 to 6 plain nouns.
+`active` is computed in the markup, but there is no `.nav-link.active` rule, so
+the current page is not visibly marked. At 1024px, the brand wraps to two lines.
+
+Fix direction:
+
+- Consolidate to 5 or fewer primary links, for example: Expertise, Projects,
+  Articles, About, Contact. Keep Consulting as the one CTA or as a primary nav
+  item if it is the main offer.
+- Add `aria-current="page"` and a visible active treatment.
+- Move language, theme, and search into a clearly secondary utility group, or
+  hide some utilities below a larger breakpoint.
+- Keep the brand on one line and move the mobile menu breakpoint if needed.
+
+### P2-2: Primary action wording is inconsistent
+
+Locations: `Header.astro`, `HomePage.astro:58-73`,
+`ConsultingPage.astro:131-140`, `siteContent.ts:44-46, 70`.
+
+The same `/consulting` target appears as "Discuss a project", "Explore
+Consulting", "Explore consulting", "View consulting", and "Start a
+conversation". Taste found three labels for one target and a closing action
+that does not match the primary action. The hero's primary action goes to
+`/projects`, while the nav's primary action goes to the consultancy CTA.
+
+Fix direction:
+
+- Define one primary conversion label and one destination. Use it in the nav,
+  hero, consulting close, and article next-step blocks.
+- Make "View work" and "Read articles" secondary text links.
+- Keep Copy as Markdown as a utility below the hero, not an action in the
+  primary row.
+
+### P2-3: Contact form lacks inline errors and a recovery path
+
+Location: `src/layouts/pages/ContactPage.astro:52-197`.
+
+The form has visible labels, required markers, autocomplete, and a status
+region. It relies on `form.checkValidity()` and `reportValidity()` for field
+errors. There are no inline messages, no error summary linked to fields, no
+`aria-invalid`/`aria-describedby`, and server errors use `role="status"` at the
+bottom of the form. UI/UX Pro Max rates focusable error summaries and inline
+errors as high priority.
+
+Fix direction:
+
+- Keep native validation for empty required checks, then show specific inline
+  messages for name, email, and message after submit or blur.
+- Add a focusable error summary at the top on failed submit, with links to
+  fields and `role="alert"`.
+- Use `aria-invalid` and `aria-describedby` per field.
+- Keep entered values on error and reset only after confirmed success.
+- Make the Send button loading state visually clear and prevent double submit.
+
+### P2-4: Hover, press, and motion feedback are weak
+
+Location: `src/styles/buttons.css`, `src/styles/navigation.css`.
+
+Taste found the filled primary button and dark-mode nav links showed no visible
+change on hover. Outline buttons and text links do answer. Cards and linked
+images have no lift or image zoom. There is no authored hero entrance. This is
+not a reason to add heavy animation, but the current interaction layer feels
+inert.
+
+Fix direction:
+
+- Give every button a visible hover and pressed state. Primary buttons need a
+  clear fill or border response; nav links need a state that differs from their
+  resting white.
+- Add one quiet hover behavior to linked cards and project covers (2px lift or
+  1.02 image zoom).
+- Add one restrained hero entrance and respect `prefers-reduced-motion`.
+- Keep transitions around 150-250ms and do not use scroll-reveal on every
+  section.
+
+### P2-5: Mermaid and below-fold assets hurt article performance
+
+Locations: `src/layouts/Base.astro:320-340`, `src/layouts/components/BlogCard.astro`,
+`src/layouts/PostSingle.astro:109-140`, `src/layouts/helpers/SearchModal.tsx`.
+
+Taste `perf.mjs`:
+
+- Home loads 267 KiB gzip JS (8 files, 865 KiB parsed). Search is loaded on all
+  pages even if never opened.
+- Article loads 486 KiB gzip JS across 74 files, 1,335 KiB parsed. Mermaid is
+  the main added cost.
+- Below-fold SVG covers and the author avatar are not lazy and are wider than
+  needed. SVG cover files are 1200px natural width for 371-416px displays.
+- The article at 390 had one 144ms long task and 94ms blocking time.
+
+Fix direction:
+
+- Pre-render Mermaid to SVG at build time if practical, or dynamically import
+  Mermaid only when a diagram approaches the viewport. Measure both.
+- Lazy-load below-fold images. Add responsive sizing or use a lighter cover
+  variant for cards. Re-encode the avatar at display size.
+- Load search on user intent (focus/click) or idle instead of shipping the full
+  React search modal on every page. Remove the duplicate listener pattern.
+- Re-run `perf.mjs` after changes. Target 0 FAIL on article pages.
+
+### P3-1: Footer hierarchy is weak
+
+Location: `src/layouts/partials/Footer.astro:20-48`.
+
+Footer links and branding are centered in loose rows, with a lone social icon at
+the far right and a full-width copyright bar. At mobile, the alignment collapses
+into wrapped centered rows and a standalone GitHub icon. It is functional but
+not part of the editorial system.
+
+Fix direction:
+
+- Use one left-aligned footer grid: brand and short descriptor on the left,
+  grouped link columns on the right, utility/legal row below.
+- Keep touch targets at least 44px and align the social icon with the grid.
+
+### P3-2: Copy as Markdown is over-prominent for human visitors
+
+Locations: `src/layouts/partials/PageHeader.astro:22-28`,
+`src/layouts/pages/HomePage.astro:74-82`, `src/layouts/PostSingle.astro:55-64`,
+`src/layouts/components/CopyMarkdown.astro`.
+
+The control appears in the home hero and every page header, including
+`/contact`, and as a split control with an icon-only second target. It is a
+useful AEO/agent feature, but it competes with the main action and creates the
+smallest touch targets on the site.
+
+Fix direction:
+
+- Keep Copy as Markdown on articles and useful resource pages. Move it below the
+  hero on home and remove it from Contact.
+- Make it a single button with one 44px target on mobile. Put the raw Markdown
+  link in a secondary menu or a plain "View Markdown" link.
+
+### P3-3: Create PRODUCT.md and DESIGN.md
+
+The repo has no `PRODUCT.md` or `DESIGN.md`. The template setup and ad hoc page
+sections have drifted into repeated eyebrow patterns, gradient headers, and
+inconsistent CTA labels. Impeccable's `init` and `document` workflows exist for
+exactly this.
+
+Fix direction:
+
+- Write `PRODUCT.md`: who buys, what is sold, proof, primary CTA, boundaries,
+  and content principles.
+- Write `DESIGN.md`: colors, type scale, spacing, section patterns, button and
+  card rules, cover system, motion, focus and active states.
+- Use them as the contract for the next redesign. Do not regenerate them with
+  `--force` over existing decisions.
+
+## Skill-by-skill readout
+
+### UI/UX Pro Max
+
+Strong: basic contrast, labels, image dimensions, no horizontal scroll, focus
+target goal is understood in some components, fast static output.
+
+Gaps: visible focus on every control, keyboard navigation, mobile touch targets,
+form error recovery, active nav state, primary action clarity, one visual
+direction rather than gradients and rainbow covers.
+
+### Taste Skill
+
+Strong: honest, specific project proof; no slop vocabulary; clear article
+structure; type sizes in body copy mostly readable on desktop; image dimensions
+set.
+
+Gaps: hero alone on first screen, one section per screen, text-only cards,
+no hover/press layer, H1 category and first-screen fact, eyebrow kickers,
+nested cards, violet covers, footer/container alignment. The strict checker is
+not the final law, but the repeated failures point at the same thing: the
+layout is assembled from generic blocks rather than composed for this business.
+
+### Impeccable
+
+Strong: coherent dark/light token use, readable contrast, good semantic
+skeleton, real content, no decorative glass or gradient text, no fake proof.
+
+Gaps: craft-floor kickers, side-tab TL;DR, nested cards, missing browser
+surface states, missing focus rings, no authored motion, search dialog and
+mobile nav accessibility, performance cost of Mermaid and client search. The
+site needs a visible product/design contract before polishing.
+
+## Recommended order
+
+1. **Accessibility foundation:** mobile menu button, skip link, global focus
+   ring, search dialog/focus trap, touch target sizing.
+2. **Reading experience:** article prose width, article H1 scale, mobile
+   gutters, table sizing, TL;DR callout border.
+3. **Conversion and home:** rewrite H1 and hero around the buyer and service,
+   one primary CTA, one hard fact, remove hero clutter and eyebrows.
+4. **Design specificity:** replace gradient page headers and text-only card
+   grids with editorial sections and real project/demo visuals. Unify covers
+   and remove violet.
+5. **Forms and navigation:** inline contact validation, simplified nav,
+   active state, fixed 1024 header wrap.
+6. **Performance and interaction:** Mermaid build-time or on-view import,
+   lazy/responsive images, on-demand search, hover/press and hero entrance.
+7. **Write PRODUCT.md and DESIGN.md**, then use the skills again to check the
+   result.
+
+## Suggested Impeccable pass sequence
+
+- `$impeccable audit` for the baseline and post-fix technical score.
+- `$impeccable harden` for mobile nav, search dialog, contact recovery, and
+  focus states.
+- `$impeccable typeset` for article measure and hierarchy.
+- `$impeccable layout` for hero, section rhythm, and card/nesting cleanup.
+- `$impeccable clarify` for H1s and CTA wording.
+- `$impeccable bolder` for a stronger authored consultancy identity and proof.
+- `$impeccable optimize` for Mermaid, images, and search bundle.
+- `$impeccable polish` as the final pass after fixes.
+
+Do not start with polish alone. The largest gains come from fixing the
+positioning, information hierarchy, accessibility, and article readability
+before changing colors or shadows.
