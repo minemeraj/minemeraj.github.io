@@ -134,6 +134,32 @@ and citation work.
 - Bing Webmaster Tools AI Performance report: wait for Copilot/Bing AI citation
   data to accumulate.
 
+## Indexing check: 2026-12-25 after new article publication
+
+Browser and Search Console checks after publishing the six new article pairs:
+
+- Google: only `https://shahriarrobbani.com/` is indexed. Article and blog URLs
+  show `Discovered - currently not indexed` or `URL is unknown to Google`.
+- Bing Webmaster Tools: URL Inspection reports the new Spring Boot 4 article as
+  `Not discovered`.
+- Cause found: Cloudflare Static Assets used the default
+  `auto-trailing-slash` behavior. Canonical tags and sitemap URLs had no
+  trailing slash, but live article URLs redirected `307` from no-slash to
+  slash. The slash URL then declared a no-slash canonical.
+- Fix: `wrangler.jsonc` now sets `assets.html_handling` to
+  `drop-trailing-slash`. No-slash article URLs return `200`, slash URLs redirect
+  to no-slash, and canonical URLs match the live URL.
+- Sitemap resubmission: Google Search Console now reads 72 pages from
+  `sitemap-0.xml`; Bing Webmaster Tools also reads 72 pages. The sitemap index
+  records 58 until its next refresh.
+- IndexNow: 72 URLs submitted; HTTP `200`.
+- Google URL Inspection: indexing requested for the English Spring Boot 4
+  migration article and the `/blog` hub. Google also sees the new article as
+  discovered through both sitemaps and an internal referring page.
+
+Next check: verify Google and Bing crawl/index status after 48 to 72 hours. Do
+not treat discovery as indexing.
+
 ## First review checklist
 
 After 30 days:
