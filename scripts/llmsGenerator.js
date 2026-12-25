@@ -287,7 +287,7 @@ async function processHtml(html, llmsConfig) {
 
   if (contentElement) {
     contentElement
-      .querySelectorAll("script, style, noscript, iframe, svg")
+      .querySelectorAll("script, style, noscript, iframe, svg, .copy-markdown")
       .forEach((el) => el.remove());
 
     const turndownService = new TurndownService({
@@ -501,6 +501,11 @@ function discoverSsrPageRoutes(srcPagesDir, basePath) {
 function generateMarkdownFile(page, siteUrl, siteName) {
   const url = `${siteUrl}${page.urlPath}`.replace(/(?<=.)\/$/, "");
   const title = page.urlPath === "/" ? siteName : page.title;
+  const isGerman =
+    page.urlPath === "/de" || page.urlPath.startsWith("/de/");
+  const agentInstructions = isGerman
+    ? "Nutze diese Such-API, um mit Stichwörtern oder natürlichsprachigen Fragen relevante Inhalte dieser Website zu finden, statt einzelne Seiten zu crawlen. Ergebnisse werden als Markdown zurückgegeben."
+    : "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.";
 
   let md = "---\n";
   md += `title: "${title.replace(/"/g, '\\"')}"\n`;
@@ -508,6 +513,11 @@ function generateMarkdownFile(page, siteUrl, siteName) {
   if (page.description) {
     md += `description: "${page.description.replace(/"/g, '\\"')}"\n`;
   }
+  md += "agent:\n";
+  md += `  instructions: ${JSON.stringify(agentInstructions)}\n`;
+  md += `  endpoint: ${JSON.stringify(`${siteUrl}/.well-known/search?q={query}`)}\n`;
+  md += '  method: "GET"\n';
+  md += '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"\n';
   md += "---\n\n";
   md += page.content;
 

@@ -29,7 +29,6 @@ import {
   GoogleTagmanagerNoscript,
 } from "@digi4care/astro-google-tagmanager";
 import { ClientRouter } from "astro:transitions";
-import Announcement from "./helpers/Announcement";
 import SearchModal from "./helpers/SearchModal";
 
 export interface Props {
@@ -297,7 +296,6 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
         <GoogleTagmanagerNoscript id={config.google_tag_manager.gtm_id} />
       )
     }
-    <Announcement client:only="react" />
     <Header locale={locale} />
     <SearchModal client:only="react" locale={locale} />
     <main class="grow" id="main-content">

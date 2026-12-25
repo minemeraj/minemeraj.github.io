@@ -45,7 +45,7 @@ Da die Ausgabe statisch ist, besteht ein Deployment aus einem Datei-Upload oder 
 
 ## Schnelle Seiten und kleine interaktive Inseln
 
-Astro rendert Seiten während des Builds zu HTML und CSS. Die meisten Seiten benötigen keinen Anwendungscode auf der Client-Seite. Interaktive Teile wie der Suchdialog, der Umschalter für das Theme und die Ankündigung sind isolierte Inseln und keine vollständige Laufzeit auf der Client-Seite.
+Astro rendert Seiten während des Builds zu HTML und CSS. Die meisten Seiten benötigen keinen Anwendungscode auf der Client-Seite. Interaktive Teile wie der Suchdialog und der Umschalter für das Theme sind isolierte Inseln und keine vollständige Laufzeit auf der Client-Seite.
 
 Das zählt, wenn ein Leser über ein Suchergebnis oder einen Artikellink mit langsamer Verbindung eintrifft. Der Browser erhält zuerst lesbares HTML, die Styling-Dateien liegen lokal vor, und JavaScript beschränkt sich auf die Steuerelemente, die es benötigen.
 

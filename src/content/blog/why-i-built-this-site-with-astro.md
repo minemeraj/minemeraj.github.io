@@ -45,7 +45,7 @@ Because the output is static, a deploy is a file upload or a Git push. GitHub Pa
 
 ## Fast pages and small interactive islands
 
-Astro renders pages to HTML and CSS during the build. Most pages need no client-side application code. Interactive pieces such as the search dialog, theme switcher and announcement are isolated islands rather than a full client runtime.
+Astro renders pages to HTML and CSS during the build. Most pages need no client-side application code. Interactive pieces such as the search dialog and theme switcher are isolated islands rather than a full client runtime.
 
 That matters when a reader arrives from a search result or article link on a slow connection. The browser receives readable HTML first, styling is local, and JavaScript is limited to controls that need it.
 
