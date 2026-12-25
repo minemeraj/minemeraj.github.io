@@ -1,41 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Was ist ein SBOM?">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#052e2b"/>
-      <stop offset="0.55" stop-color="#0f766e"/>
-      <stop offset="1" stop-color="#14b8a6"/>
+      <stop offset="0" stop-color="#171412"/>
+      <stop offset="0.55" stop-color="#3b1a10"/>
+      <stop offset="1" stop-color="#9a3412"/>
     </linearGradient>
     <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.06"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="1020" cy="90" r="210" fill="#5eead4" opacity="0.14"/>
-  <circle cx="900" cy="560" r="150" fill="#99f6e4" opacity="0.1"/>
-  <text x="84" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5" fill="#99f6e4">SHAHRIAR ROBBANI</text>
-  <text x="84" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="86" font-weight="800" fill="#ffffff">Was ist ein</text>
-  <text x="84" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="100" font-weight="800" fill="#ccfbf1">SBOM?</text>
-  <text x="84" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#d1fae5">Eine maschinenlesbare Inventur Ihrer Software.</text>
-  <rect x="84" y="486" width="270" height="58" rx="29" fill="#f0fdfa"/>
-  <text x="219" y="523" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#0f766e">Hier starten</text>
+  <circle cx="1020" cy="90" r="210" fill="#fbbf24" opacity="0.14"/>
+  <circle cx="900" cy="560" r="150" fill="#fcd34d" opacity="0.1"/>
+  <text x="84" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5" fill="#fbbf24">SHAHRIAR ROBBANI</text>
+  <text x="84" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="86" font-weight="800" fill="#faf7f2">Was ist ein</text>
+  <text x="84" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="100" font-weight="800" fill="#fcd34d">SBOM?</text>
+  <text x="84" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#e7e5e4">Eine maschinenlesbare Inventur Ihrer Software.</text>
+  <rect x="84" y="486" width="270" height="58" rx="29" fill="#fde68a"/>
+  <text x="219" y="523" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#3b1a10">Hier starten</text>
   <g transform="translate(760 150)">
-    <rect width="300" height="86" rx="16" fill="url(#box)" stroke="#ffffff" stroke-opacity="0.25"/>
-    <rect x="26" y="27" width="32" height="32" rx="7" fill="#5eead4"/>
-    <text x="78" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">spring-web</text>
-    <text x="78" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#ccfbf1">7.1.4</text>
+    <rect width="300" height="86" rx="16" fill="url(#box)" stroke="#faf7f2" stroke-opacity="0.25"/>
+    <rect x="26" y="27" width="32" height="32" rx="7" fill="#fbbf24"/>
+    <text x="78" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#faf7f2">spring-web</text>
+    <text x="78" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#e7e5e4">7.1.4</text>
   </g>
   <g transform="translate(760 262)">
-    <rect width="300" height="86" rx="16" fill="url(#box)" stroke="#ffffff" stroke-opacity="0.25"/>
-    <rect x="26" y="27" width="32" height="32" rx="7" fill="#5eead4"/>
-    <text x="78" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">jackson-core</text>
-    <text x="78" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#ccfbf1">2.20.0</text>
+    <rect width="300" height="86" rx="16" fill="url(#box)" stroke="#faf7f2" stroke-opacity="0.25"/>
+    <rect x="26" y="27" width="32" height="32" rx="7" fill="#fbbf24"/>
+    <text x="78" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#faf7f2">jackson-core</text>
+    <text x="78" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#e7e5e4">2.20.0</text>
   </g>
   <g transform="translate(760 374)">
-    <rect width="300" height="86" rx="16" fill="url(#box)" stroke="#ffffff" stroke-opacity="0.25"/>
-    <rect x="26" y="27" width="32" height="32" rx="7" fill="#5eead4"/>
-    <text x="78" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">postgresql</text>
-    <text x="78" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#ccfbf1">42.7.4</text>
+    <rect width="300" height="86" rx="16" fill="url(#box)" stroke="#faf7f2" stroke-opacity="0.25"/>
+    <rect x="26" y="27" width="32" height="32" rx="7" fill="#fbbf24"/>
+    <text x="78" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" fill="#faf7f2">postgresql</text>
+    <text x="78" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#e7e5e4">42.7.4</text>
   </g>
-  <path d="M640 350h60v-150h50M700 350v-18h50M700 350v112h50" fill="none" stroke="#99f6e4" stroke-width="3" stroke-dasharray="5 7"/>
+  <path d="M640 350h60v-150h50M700 350v-18h50M700 350v112h50" fill="none" stroke="#fcd34d" stroke-width="3" stroke-dasharray="5 7"/>
 </svg>

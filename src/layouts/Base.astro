@@ -19,10 +19,8 @@ import {
 import { plainify } from "@/lib/utils/textConverter";
 import Footer from "@/partials/Footer.astro";
 import Header from "@/partials/Header.astro";
-import "@fontsource/heebo/400.css";
-import "@fontsource/heebo/600.css";
-import "@fontsource/signika/500.css";
-import "@fontsource/signika/700.css";
+import "@fontsource-variable/ibm-plex-sans/wght.css";
+import "@fontsource-variable/source-serif-4/wght.css";
 import "@/styles/main.css";
 import {
   GoogleTagmanager,
@@ -164,7 +162,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
     <meta
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#000"
+      content="#171412"
     />
     <meta name="generator" content={Astro.generator} />
 
@@ -309,38 +307,88 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
         <GoogleTagmanagerNoscript id={config.google_tag_manager.gtm_id} />
       )
     }
+    <a class="skip-link" href="#main-content">{t.common.skipToContent}</a>
     <Header locale={locale} />
-    <SearchModal client:only="react" locale={locale} />
-    <main class="grow" id="main-content">
+    <SearchModal client:idle locale={locale} />
+    <main class="grow" id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer locale={locale} />
     <TwSizeIndicator />
     <script>
-      const renderMermaid = async () => {
+      type MermaidApi = {
+        initialize: (config: Record<string, unknown>) => void;
+        run: (options: { nodes: HTMLElement[] }) => Promise<void>;
+      };
+
+      let mermaidPromise: Promise<MermaidApi> | null = null;
+      let mermaidObserver: IntersectionObserver | null = null;
+
+      const loadMermaid = () => {
+        if (!mermaidPromise) {
+          mermaidPromise = import("mermaid").then(({ default: mermaid }) => {
+            mermaid.initialize({
+              startOnLoad: false,
+              securityLevel: "strict",
+              theme: "neutral",
+              fontFamily: "IBM Plex Sans Variable, sans-serif",
+              flowchart: { useMaxWidth: true },
+            });
+            return mermaid as MermaidApi;
+          });
+        }
+        return mermaidPromise;
+      };
+
+      const renderMermaidNodes = async (nodes: HTMLElement[]) => {
+        if (!nodes.length) return;
+        try {
+          const mermaid = await loadMermaid();
+          await mermaid.run({ nodes });
+        } catch (error) {
+          console.error("Mermaid rendering failed:", error);
+          nodes.forEach((node) => delete node.dataset.mermaidPending);
+        }
+      };
+
+      const setupMermaid = () => {
+        mermaidObserver?.disconnect();
         const nodes = [
           ...document.querySelectorAll<HTMLElement>(
-            "pre.mermaid:not([data-processed='true'])",
+            "pre.mermaid:not([data-processed='true']):not([data-mermaid-pending='true'])",
           ),
         ];
         if (!nodes.length) return;
 
-        try {
-          const { default: mermaid } = await import("mermaid");
-          mermaid.initialize({
-            startOnLoad: false,
-            securityLevel: "strict",
-            theme: "neutral",
-            flowchart: { useMaxWidth: true },
-          });
-          await mermaid.run({ nodes });
-        } catch (error) {
-          console.error("Mermaid rendering failed:", error);
+        if (!("IntersectionObserver" in window)) {
+          renderMermaidNodes(nodes);
+          return;
         }
+
+        mermaidObserver = new IntersectionObserver(
+          (entries) => {
+            const due = entries
+              .filter((entry) => entry.isIntersecting)
+              .map((entry) => entry.target as HTMLElement);
+            if (!due.length) return;
+
+            due.forEach((node) => {
+              mermaidObserver?.unobserve(node);
+              node.dataset.mermaidPending = "true";
+            });
+            void renderMermaidNodes(due);
+          },
+          { rootMargin: "300px 0px" },
+        );
+
+        nodes.forEach((node) => {
+          node.dataset.mermaidPending = "true";
+          mermaidObserver?.observe(node);
+        });
       };
 
-      renderMermaid();
-      document.addEventListener("astro:page-load", renderMermaid);
+      setupMermaid();
+      document.addEventListener("astro:page-load", setupMermaid);
     </script>
   </body>
 </html>

@@ -26,6 +26,12 @@ importers:
       '@digi4care/astro-google-tagmanager':
         specifier: ^2.0.0
         version: 2.0.0(astro@7.1.4(@astrojs/markdown-remark@7.2.1(supports-color@10.2.2))(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@types/node@26.1.2)(jiti@2.7.0)(yaml@2.9.0))
+      '@fontsource-variable/ibm-plex-sans':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/source-serif-4':
+        specifier: 5.3.2
+        version: 5.3.2
       '@fontsource/heebo':
         specifier: ^5.3.1
         version: 5.3.1
@@ -683,6 +689,12 @@ packages:
   '@eslint/plugin-kit@0.7.2':
     resolution: {integrity: sha512-+CNAzxglkrpNf/kKywqQfk74QjtceuOE7Qm+AF8miRvPF/wmmK5+OJOgVh3AVTT3RP2mH3+FOaxlE5v72owk0A==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@fontsource-variable/ibm-plex-sans@5.3.1':
+    resolution: {integrity: sha512-q1+RXYULMId4Bi579nef8g5v1frmpfniMguOQrVzENha/xDrXlwP2WNl6hkZuNm0lLfHKHIaxVpZX85TKnaoyw==}
+
+  '@fontsource-variable/source-serif-4@5.3.2':
+    resolution: {integrity: sha512-Ln8jJcT7PsLnzDs2t3VdebJxi6VLGaRdHSpeuKq5rAj3i4hBLloJtC66t087eMi3SolETmmXKEh8XsmdmLopAg==}
 
   '@fontsource/heebo@5.3.1':
     resolution: {integrity: sha512-DkXw9EP3R1Uv5i0q97VNigodA+aN9Wk7ksCcGeIC5hj5ykbUaKHHbXLg/YFEl47bdh7Y31eVHA5hol7lUiX45w==}
@@ -4222,6 +4234,10 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
+
+  '@fontsource-variable/ibm-plex-sans@5.3.1': {}
+
+  '@fontsource-variable/source-serif-4@5.3.2': {}
 
   '@fontsource/heebo@5.3.1': {}
 

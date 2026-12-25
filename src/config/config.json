@@ -38,7 +38,7 @@
   "navigation_button": {
     "enable": true,
     "label": "Discuss a project",
-    "link": "/consulting"
+    "link": "/contact"
   },
 
   "google_tag_manager": {

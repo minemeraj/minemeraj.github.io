@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Warum ich diese Seite mit Astro baue">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1e1b4b"/>
-      <stop offset="0.6" stop-color="#312e81"/>
-      <stop offset="1" stop-color="#7c2d12"/>
+      <stop offset="0" stop-color="#171412"/>
+      <stop offset="0.6" stop-color="#3b1a10"/>
+      <stop offset="1" stop-color="#9a3412"/>
     </linearGradient>
     <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="0" stop-color="#fbbf24"/>
       <stop offset="1" stop-color="#fde68a"/>
     </linearGradient>
   </defs>
@@ -19,18 +19,18 @@
     <circle cx="980" cy="110" r="2"/>
     <circle cx="700" cy="560" r="2"/>
   </g>
-  <text x="84" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5" fill="#fdba74">BAUEN · SCHREIBEN · VERÖFFENTLICHEN</text>
-  <text x="84" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="800" fill="#ffffff">Warum ich diese</text>
-  <text x="84" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="800" fill="#ffffff">Seite mit</text>
-  <text x="84" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="112" font-weight="800" fill="#fdba74">Astro</text>
-  <text x="84" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#e0e7ff">Markdown rein. Schnelles, klares HTML raus.</text>
+  <text x="84" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5" fill="#fbbf24">BAUEN · SCHREIBEN · VERÖFFENTLICHEN</text>
+  <text x="84" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="800" fill="#faf7f2">Warum ich diese</text>
+  <text x="84" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="800" fill="#faf7f2">Seite mit</text>
+  <text x="84" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="112" font-weight="800" fill="#fcd34d">Astro</text>
+  <text x="84" y="538" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#e7e5e4">Markdown rein. Schnelles, klares HTML raus.</text>
   <g transform="translate(820 160)">
     <circle cx="150" cy="150" r="120" fill="none" stroke="url(#ring)" stroke-width="22" stroke-dasharray="530 240" stroke-linecap="round" transform="rotate(-45 150 150)"/>
-    <circle cx="150" cy="150" r="72" fill="#0f172a" opacity="0.75"/>
-    <path d="M118 118l32 58 32-58" fill="none" stroke="#fdba74" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="150" cy="150" r="72" fill="#171412" opacity="0.75"/>
+    <path d="M118 118l32 58 32-58" fill="none" stroke="#fbbf24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="262" cy="60" r="18" fill="#fde68a"/>
     <circle cx="38" cy="248" r="10" fill="#fb923c"/>
   </g>
-  <rect x="820" y="440" width="286" height="62" rx="14" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
-  <text x="963" y="478" text-anchor="middle" font-family="Consolas, monospace" font-size="22" fill="#fde68a">pnpm build → dist/</text>
+  <rect x="820" y="440" width="286" height="62" rx="14" fill="#ffffff" fill-opacity="0.1" stroke="#faf7f2" stroke-opacity="0.2"/>
+  <text x="963" y="478" text-anchor="middle" font-family="Consolas, monospace" font-size="22" fill="#fde68a">pnpm build  dist/</text>
 </svg>

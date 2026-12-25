@@ -43,110 +43,129 @@ const schema = [
 
   <section class="section-sm">
     <div class="container">
-      <div class="row">
-        <div class="mx-auto md:col-10 lg:col-7">
-          <p class="mb-3 text-center font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
-            {t.eyebrow}
-          </p>
-          <p class="mb-8 text-center text-lg">{t.intro}</p>
-          <form
-            action={formAction}
-            method="POST"
-            data-contact-form
-            data-status="contact-status"
-            data-sending={t.labels.sending}
-            data-success={t.labels.success}
-            data-error={t.labels.error}
-          >
+      <div class="max-w-2xl">
+        <p class="lead mb-10">{t.intro}</p>
+        <form
+          action={formAction}
+          method="POST"
+          novalidate
+          data-contact-form
+          data-status="contact-status"
+          data-sending={t.labels.sending}
+          data-success={t.labels.success}
+          data-error={t.labels.error}
+          data-error-summary-title={t.errors.summaryTitle}
+          data-error-summary-text={t.errors.summary}
+        >
+          <input
+            type="hidden"
+            name="_subject"
+            value={uiStrings.site.contactSubject}
+          />
+          <input type="hidden" name="locale" value={locale} />
+          <div class="absolute -left-[9999px]" aria-hidden="true">
+            <label for="website">Website</label>
             <input
-              type="hidden"
-              name="_subject"
-              value={uiStrings.site.contactSubject}
+              id="website"
+              name="website"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
             />
-            <input type="hidden" name="locale" value={locale} />
-            <div
-              class="absolute -left-[9999px]"
-              aria-hidden="true"
-            >
-              <label for="website">Website</label>
-              <input
-                id="website"
-                name="website"
-                type="text"
-                tabindex="-1"
-                autocomplete="off"
-              />
-            </div>
-            <div class="mb-6">
-              <label for="name" class="form-label">
-                {t.labels.name} <span class="text-red-500">*</span>
-              </label>
-              <input
-                id="name"
-                name="name"
-                class="form-input"
-                placeholder={t.placeholders.name}
-                type="text"
-                autocomplete="name"
-                maxlength="120"
-                required
-              />
-            </div>
-            <div class="mb-6">
-              <label for="email" class="form-label">
-                {t.labels.email} <span class="text-red-500">*</span>
-              </label>
-              <input
-                id="email"
-                name="email"
-                class="form-input"
-                placeholder={t.placeholders.email}
-                type="email"
-                autocomplete="email"
-                maxlength="200"
-                required
-              />
-            </div>
-            <div class="mb-6">
-              <label for="topic" class="form-label">
-                {t.labels.topic} <span class="text-red-500">*</span>
-              </label>
-              <select id="topic" name="topic" class="form-input" required>
-                <option value="consulting">{t.topics.consulting}</option>
-                <option value="collaboration">{t.topics.collaboration}</option>
-                <option value="speaking">{t.topics.speaking}</option>
-                <option value="questions">{t.topics.questions}</option>
-              </select>
-            </div>
-            <div class="mb-6">
-              <label for="message" class="form-label">
-                {t.labels.message} <span class="text-red-500">*</span>
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                class="form-input"
-                placeholder={t.placeholders.message}
-                required
-                rows="8"
-                maxlength="5000"></textarea>
-            </div>
-            <button
-              type="submit"
-              class="btn btn-primary"
-              data-label={t.labels.send}
-            >
-              <span data-button-label>{t.labels.send}</span>
-            </button>
-            <p
-              id="contact-status"
-              class="mt-6 min-h-6 font-medium"
-              role="status"
-              aria-live="polite"
-            ></p>
-            <p class="mt-6 text-sm">{t.privacyNote}</p>
-          </form>
-        </div>
+          </div>
+
+          <div
+            class="form-error-summary"
+            data-error-summary
+            tabindex="-1"
+            role="alert"
+            aria-labelledby="contact-error-title"
+            hidden
+          >
+            <p id="contact-error-title" class="mb-1 font-semibold" data-summary-title></p>
+            <p class="mb-2 text-sm" data-summary-intro></p>
+            <ul class="mb-0 list-disc pl-5 text-sm" data-summary-list></ul>
+          </div>
+
+          <div class="mb-6">
+            <label for="name" class="form-label">
+              {t.labels.name} <span class="text-red-600" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="name"
+              name="name"
+              class="form-input"
+              placeholder={t.placeholders.name}
+              type="text"
+              autocomplete="name"
+              maxlength="120"
+              required
+              aria-describedby="name-error"
+              data-error-required={t.errors.nameRequired}
+            />
+            <p id="name-error" class="form-error" hidden></p>
+          </div>
+          <div class="mb-6">
+            <label for="email" class="form-label">
+              {t.labels.email} <span class="text-red-600" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              class="form-input"
+              placeholder={t.placeholders.email}
+              type="email"
+              autocomplete="email"
+              maxlength="200"
+              required
+              aria-describedby="email-error"
+              data-error-required={t.errors.emailRequired}
+              data-error-invalid={t.errors.emailInvalid}
+            />
+            <p id="email-error" class="form-error" hidden></p>
+          </div>
+          <div class="mb-6">
+            <label for="topic" class="form-label">
+              {t.labels.topic}
+            </label>
+            <select id="topic" name="topic" class="form-input" required>
+              <option value="consulting">{t.topics.consulting}</option>
+              <option value="collaboration">{t.topics.collaboration}</option>
+              <option value="speaking">{t.topics.speaking}</option>
+              <option value="questions">{t.topics.questions}</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label for="message" class="form-label">
+              {t.labels.message} <span class="text-red-600" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              class="form-input"
+              placeholder={t.placeholders.message}
+              required
+              rows="8"
+              maxlength="5000"
+              aria-describedby="message-error"
+              data-error-required={t.errors.messageRequired}></textarea>
+            <p id="message-error" class="form-error" hidden></p>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            data-label={t.labels.send}
+          >
+            <span data-button-label>{t.labels.send}</span>
+          </button>
+          <p
+            id="contact-status"
+            class="mt-6 min-h-6 font-medium"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <p class="mt-6 text-sm">{t.privacyNote}</p>
+        </form>
       </div>
     </div>
   </section>
@@ -155,20 +174,122 @@ const schema = [
     (() => {
       document.querySelectorAll("[data-contact-form]").forEach((form) => {
         if (!(form instanceof HTMLFormElement)) return;
+        if (form.dataset.bound === "true") return;
+        form.dataset.bound = "true";
+
         const status = document.getElementById(form.dataset.status || "");
+        const summary = form.querySelector("[data-error-summary]");
+        const summaryTitle = form.querySelector("[data-summary-title]");
+        const summaryIntro = form.querySelector("[data-summary-intro]");
+        const summaryList = form.querySelector("[data-summary-list]");
         const button = form.querySelector('button[type="submit"]');
         const buttonLabel = form.querySelector("[data-button-label]");
-        if (!status || !(button instanceof HTMLButtonElement) || !buttonLabel) return;
+        if (
+          !status ||
+          !(summary instanceof HTMLElement) ||
+          !summaryTitle ||
+          !summaryIntro ||
+          !summaryList ||
+          !(button instanceof HTMLButtonElement) ||
+          !buttonLabel
+        ) {
+          return;
+        }
+
+        const fields = [
+          {
+            input: form.querySelector("#name"),
+            error: form.querySelector("#name-error"),
+            validate: (input) =>
+              input.value.trim() ? "" : input.dataset.errorRequired || "",
+          },
+          {
+            input: form.querySelector("#email"),
+            error: form.querySelector("#email-error"),
+            validate: (input) => {
+              if (!input.value.trim()) return input.dataset.errorRequired || "";
+              return input.checkValidity()
+                ? ""
+                : input.dataset.errorInvalid || "";
+            },
+          },
+          {
+            input: form.querySelector("#message"),
+            error: form.querySelector("#message-error"),
+            validate: (input) =>
+              input.value.trim() ? "" : input.dataset.errorRequired || "",
+          },
+        ].filter(
+          (entry) =>
+            (entry.input instanceof HTMLInputElement ||
+              entry.input instanceof HTMLTextAreaElement) &&
+            entry.error instanceof HTMLElement,
+        );
+
+        const setFieldError = (entry, message) => {
+          entry.error.textContent = message;
+          entry.error.hidden = !message;
+          if (message) {
+            entry.input.setAttribute("aria-invalid", "true");
+          } else {
+            entry.input.removeAttribute("aria-invalid");
+          }
+        };
+
+        const clearSummary = () => {
+          summaryList.replaceChildren();
+          summary.hidden = true;
+        };
+
+        fields.forEach((entry) => {
+          entry.input.addEventListener("input", () => {
+            if (
+              entry.input.getAttribute("aria-invalid") === "true" &&
+              !entry.validate(entry.input)
+            ) {
+              setFieldError(entry, "");
+            }
+          });
+        });
 
         form.addEventListener("submit", async (event) => {
           event.preventDefault();
-          if (!form.checkValidity()) {
-            form.reportValidity();
+
+          const errors = [];
+          fields.forEach((entry) => {
+            const message = entry.validate(entry.input);
+            setFieldError(entry, message);
+            if (message) errors.push({ field: entry.input, message });
+          });
+
+          if (errors.length) {
+            status.textContent = "";
+            status.dataset.state = "";
+            summaryTitle.textContent = form.dataset.errorSummaryTitle || "";
+            summaryIntro.textContent = form.dataset.errorSummaryText || "";
+            summaryList.replaceChildren();
+            errors.forEach(({ field, message }) => {
+              const item = document.createElement("li");
+              const link = document.createElement("a");
+              link.href = `#${field.id}`;
+              link.textContent = message;
+              link.addEventListener("click", (linkEvent) => {
+                linkEvent.preventDefault();
+                field.focus();
+              });
+              item.appendChild(link);
+              summaryList.appendChild(item);
+            });
+            summary.hidden = false;
+            summary.focus();
             return;
           }
 
-          const originalLabel = button.dataset.label || buttonLabel.textContent || "";
+          clearSummary();
+          const originalLabel =
+            button.dataset.label || buttonLabel.textContent || "";
           button.disabled = true;
+          button.setAttribute("aria-busy", "true");
           buttonLabel.textContent = form.dataset.sending || originalLabel;
           status.textContent = "";
           status.dataset.state = "";
@@ -180,15 +301,19 @@ const schema = [
               headers: { Accept: "application/json" },
             });
             const result = await response.json().catch(() => ({}));
-            if (!response.ok || !result.ok) throw new Error(result.error || "send-failed");
+            if (!response.ok || !result.ok) {
+              throw new Error(result.error || "send-failed");
+            }
             status.textContent = form.dataset.success || "";
             status.dataset.state = "success";
             form.reset();
+            fields.forEach((entry) => setFieldError(entry, ""));
           } catch (error) {
             status.textContent = form.dataset.error || "";
             status.dataset.state = "error";
           } finally {
             button.disabled = false;
+            button.removeAttribute("aria-busy");
             buttonLabel.textContent = originalLabel;
           }
         });

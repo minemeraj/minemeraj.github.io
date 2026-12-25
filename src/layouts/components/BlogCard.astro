@@ -18,43 +18,57 @@ const t = ui[locale];
 const postHref = localizeUrl(`/${blog_folder}/${data.id}`, locale);
 ---
 
-<div class="bg-body dark:bg-darkmode-body">
+<article class="flex h-full flex-col">
   {
     image && (
       <ImageMod
-        class="mb-6 w-full rounded"
+        class="mb-5 aspect-[1.91/1] w-full rounded-xl border border-border object-cover dark:border-darkmode-border"
         src={image}
         alt={title}
         width={445}
         height={230}
+        loading="lazy"
+        fit="cover"
       />
     )
   }
-  <h3 class="h4 mb-3">
-    <a href={postHref}>{title}</a>
+  <h3 class="h4 mb-2">
+    <a
+      class="decoration-2 underline-offset-4 transition hover:text-primary hover:underline dark:hover:text-darkmode-primary"
+      href={postHref}
+    >
+      {title}
+    </a>
   </h3>
-  <ul class="mb-4">
-    <li class="mr-4 inline-block">
-      <a href={localizeUrl("/about", locale)}>
-        <FaRegUserCircle className={"mr-2 -mt-1 inline-block"} />
-        {humanize(author)}
-      </a>
+  <ul
+    class="article-meta mb-3 flex flex-wrap items-center gap-x-4 text-sm text-text-light dark:text-darkmode-text-light"
+  >
+    <li class="inline-flex min-h-11 items-center gap-2">
+      <FaRegUserCircle aria-hidden="true" />
+      {humanize(author)}
     </li>
-    <li class="mr-4 inline-block">
-      <FaRegFolder className={"mr-2 -mt-1 inline-block"} />
+    <li class="inline-flex min-h-11 items-center gap-2">
+      <FaRegFolder aria-hidden="true" />
       {
         categories.map((category: string, index: number) => (
-          <a href={localizeUrl(`/categories/${slugify(category)}`, locale)}>
+          <a
+            class="hover:text-primary dark:hover:text-darkmode-primary"
+            href={localizeUrl(`/categories/${slugify(category)}`, locale)}
+          >
             {categoryLabel(locale, category)}
             {index !== categories.length - 1 && ","}
           </a>
         ))
       }
     </li>
-    {date && <li class="inline-block">{dateFormat(date, undefined, locale)}</li>}
+    {date && <li class="inline-flex min-h-11 items-center">{dateFormat(date, undefined, locale)}</li>}
   </ul>
-  <p class="mb-6">{plainify(data.body?.slice(0, Number(summary_length)))}</p>
-  <a class="btn btn-outline-primary btn-sm" href={postHref}>
-    {t.blogCard.readTutorial}<span class="sr-only">: {title}</span>
-  </a>
-</div>
+  <p class="mb-5 text-base leading-relaxed text-pretty">
+    {plainify(data.body?.slice(0, Number(summary_length)))}
+  </p>
+  <div class="mt-auto">
+    <a class="text-link" href={postHref}>
+      {t.blogCard.readTutorial}<span class="sr-only">: {title}</span>
+    </a>
+  </div>
+</article>

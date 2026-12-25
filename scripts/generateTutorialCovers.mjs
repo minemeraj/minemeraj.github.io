@@ -16,112 +16,96 @@ const covers = [
     kicker: "SOFTWARE SUPPLY CHAIN",
     lines: ["CycloneDX SBOM"],
     subtitle: "for Spring Boot with Maven",
-    colors: ["#0f172a", "#1e3a8a", "#2563eb"],
   },
   {
     slug: "tutorial-dependency-track",
     kicker: "OWASP DEPENDENCY-TRACK",
     lines: ["Upload an SBOM"],
     subtitle: "UI and REST API workflow",
-    colors: ["#0b132b", "#1c2541", "#3a506b"],
   },
   {
     slug: "tutorial-spring-boot-production",
     kicker: "SPRING BOOT",
     lines: ["Production Readiness"],
     subtitle: "A practical pre-launch checklist",
-    colors: ["#06281c", "#065f46", "#10b981"],
   },
   {
     slug: "tutorial-actuator-health",
     kicker: "SPRING BOOT ACTUATOR",
     lines: ["Health Checks"],
     subtitle: "Liveness, readiness, and failure modes",
-    colors: ["#1f2937", "#115e59", "#0d9488"],
   },
   {
     slug: "tutorial-cyclonedx-vs-spdx",
     kicker: "SBOM FORMATS",
     lines: ["CycloneDX vs SPDX"],
     subtitle: "Which format fits your workflow?",
-    colors: ["#1e1b4b", "#3730a3", "#6366f1"],
   },
   {
     slug: "tutorial-sbom-vs-scan",
     kicker: "SOFTWARE SUPPLY CHAIN",
     lines: ["SBOM vs Scan"],
     subtitle: "Inventory and detection are different jobs",
-    colors: ["#172554", "#1d4ed8", "#38bdf8"],
   },
   {
     slug: "tutorial-dependency-track-vs-check",
     kicker: "VULNERABILITY MANAGEMENT",
     lines: ["Dependency-Track", "vs Dependency-Check"],
     subtitle: "Continuous monitoring or build-time scanning",
-    colors: ["#2e1065", "#5b21b6", "#8b5cf6"],
   },
   {
     slug: "tutorial-github-actions-sbom",
     kicker: "CI/CD",
     lines: ["GitHub Actions", "and the SBOM"],
     subtitle: "Build, test, and publish in one workflow",
-    colors: ["#111827", "#334155", "#64748b"],
   },
   {
     slug: "tutorial-astro-seo-aeo",
     kicker: "ASTRO PUBLISHING",
     lines: ["SEO & AEO for", "Technical Blogs"],
     subtitle: "structured data, llms.txt, and agents",
-    colors: ["#0c1a2b", "#0e7490", "#22d3ee"],
   },
   {
     slug: "tutorial-cra-readiness",
     kicker: "SOFTWARE SUPPLY CHAIN SECURITY",
     lines: ["CRA Readiness Demo"],
     subtitle: "SBOM, OSV-Scanner and remediation evidence",
-    colors: ["#0f172a", "#155e75", "#0e7490"],
   },
   {
     slug: "tutorial-spring-boot-4-migration",
     kicker: "SPRING BOOT 4",
     lines: ["Spring Boot 4", "Migration Checklist"],
     subtitle: "From 3.5 to 4.x with verified gates",
-    colors: ["#0f172a", "#1e3a8a", "#2563eb"],
   },
   {
     slug: "tutorial-spring-boot-2-7-eol",
     kicker: "SPRING BOOT 2.7",
     lines: ["From 2.7", "to 3.5 and 4.x"],
     subtitle: "A realistic path after OSS support",
-    colors: ["#1f2937", "#7c2d12", "#ea580c"],
   },
   {
     slug: "tutorial-openrewrite-ai-upgrade",
     kicker: "UPGRADE AUTOMATION",
     lines: ["OpenRewrite", "and AI Review"],
     subtitle: "Automate mechanics, verify every change",
-    colors: ["#0b132b", "#4338ca", "#818cf8"],
   },
   {
     slug: "tutorial-cra-sbom-intake",
     kicker: "CYBER RESILIENCE ACT",
     lines: ["CRA Readiness", "SBOM & Intake"],
     subtitle: "Technical evidence, intake and 24-hour runbook",
-    colors: ["#0f172a", "#155e75", "#0e7490"],
   },
   {
     slug: "tutorial-llm-existing-app",
     kicker: "AI ENGINEERING",
     lines: ["LLM Integration", "for Existing Apps"],
     subtitle: "Architecture before the demo",
-    colors: ["#1e1b4b", "#6d28d9", "#a78bfa"],
   },
   {
     slug: "tutorial-spring-ai-mcp",
     kicker: "SPRING AI + MCP",
     lines: ["MCP Server", "and Client"],
     subtitle: "A narrow example with read-only tools",
-    colors: ["#052e16", "#065f46", "#10b981"],
   },
 ];
 
@@ -132,8 +116,15 @@ function escapeXml(value) {
     .replace(/>/g, "&gt;");
 }
 
+// One warm editorial cover system shared by every article.
+const palette = {
+  background: ["#171412", "#3b1a10", "#9a3412"],
+  kicker: "#fbbf24",
+  subtitle: "#e7e5e4",
+};
+
 function buildSvg(cover) {
-  const [from, mid, to] = cover.colors;
+  const [from, mid, to] = palette.background;
   const twoLines = cover.lines.length > 1;
   const longest = Math.max(...cover.lines.map((line) => line.length));
   const titleSize = twoLines ? (longest > 16 ? 76 : 84) : longest > 16 ? 78 : 92;
@@ -156,7 +147,7 @@ function buildSvg(cover) {
       <stop offset="1" stop-color="${to}"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.85" cy="0.2" r="0.7">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0" stop-color="#fbbf24" stop-opacity="0.16"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -167,9 +158,9 @@ function buildSvg(cover) {
     <path d="M120 0v630M240 0v630M360 0v630M480 0v630M600 0v630M720 0v630M840 0v630M960 0v630M1080 0v630"/>
   </g>
   <rect x="84" y="86" width="56" height="6" rx="3" fill="#ffffff" fill-opacity="0.85"/>
-  <text x="84" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="4.5" fill="#dbeafe">${escapeXml(cover.kicker)}</text>
+  <text x="84" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="4.5" fill="${palette.kicker}">${escapeXml(cover.kicker)}</text>
   ${title}
-  <text x="84" y="${subtitleY}" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="500" fill="#e0f2fe">${escapeXml(cover.subtitle)}</text>
+  <text x="84" y="${subtitleY}" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="500" fill="${palette.subtitle}">${escapeXml(cover.subtitle)}</text>
   <line x1="84" y1="552" x2="1116" y2="552" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1"/>
   <text x="84" y="590" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3.5" fill="#ffffff" fill-opacity="0.9">${escapeXml(coverBrand)}</text>
   <text x="1116" y="590" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#ffffff" fill-opacity="0.78">${escapeXml(coverHost)}</text>

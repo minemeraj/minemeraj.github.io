@@ -5,31 +5,31 @@ export type Localized<T> = Record<Locale, T>;
 export interface HomeContent {
   metaTitle: string;
   metaDescription: string;
-  heroKicker: string;
-  heroSubtitle: string;
-  heroText: string;
+  heroTitle: string;
+  heroStandfirst: string;
   primaryCta: string;
   secondaryCta: string;
   articlesCta: string;
-  expertiseEyebrow: string;
+  heroFactLabel: string;
+  heroFactValue: string;
+  heroFactNote: string;
+  heroFactCta: string;
+  pageToolsLabel: string;
   expertiseTitle: string;
   expertiseText: string;
-  expertiseLink: string;
-  projectEyebrow: string;
   projectTitle: string;
   projectText: string;
   projectEvidence: string;
   projectPrimary: string;
   projectSource: string;
   projectArticle: string;
-  latestEyebrow: string;
   latestTitle: string;
   latestText: string;
   latestAll: string;
-  consultingEyebrow: string;
   consultingTitle: string;
   consultingText: string;
   consultingCta: string;
+  consultingMore: string;
 }
 
 export const homeContent: Localized<HomeContent> = {
@@ -37,19 +37,22 @@ export const homeContent: Localized<HomeContent> = {
     metaTitle: "Shahriar Robbani | Software Engineering Consultant",
     metaDescription:
       "Independent software engineering and technology consulting by Shahriar Robbani: architecture reviews, Java and Spring Boot, AI integration assessments, and software supply chain security. Practical articles and public projects.",
-    heroKicker: "Independent Software Engineering & Technology Consultant",
-    heroSubtitle: "Software Architecture, AI Engineering & Secure Software Delivery",
-    heroText:
-      "I explore and build practical solutions for complex software engineering challenges, from enterprise application architecture and AI integration to software supply-chain security and automation.",
-    primaryCta: "View My Work",
-    secondaryCta: "Explore Consulting",
-    articlesCta: "Read My Articles",
-    expertiseEyebrow: "Expertise",
-    expertiseTitle: "Where I focus",
+    heroTitle:
+      "Software architecture and secure delivery for Java and Spring Boot teams",
+    heroStandfirst:
+      "I'm Shahriar Robbani, an independent software engineering consultant. I help teams review complex systems, assess practical AI integration, and turn dependency and vulnerability data into repeatable engineering workflows.",
+    primaryCta: "Discuss a project",
+    secondaryCta: "View projects",
+    articlesCta: "Read articles",
+    heroFactLabel: "Public demo evidence",
+    heroFactValue: "9 → 0",
+    heroFactNote:
+      "OSV findings before and after remediation in a recorded, isolated CRA demo: Log4j 2.14.1 to 2.26.1. Historical result, not a security guarantee.",
+    heroFactCta: "Inspect the recorded result",
+    pageToolsLabel: "Prefer Markdown or working with an agent?",
+    expertiseTitle: "Where I can help",
     expertiseText:
       "Three connected areas where architecture, automation and evidence-based engineering meet.",
-    expertiseLink: "Explore expertise",
-    projectEyebrow: "Featured project",
     projectTitle: "CRA Vulnerability Readiness Demo",
     projectText:
       "A reproducible Java demonstration showing how software dependencies can be inventoried, scanned for known vulnerabilities, remediated and rescanned.",
@@ -58,34 +61,36 @@ export const homeContent: Localized<HomeContent> = {
     projectPrimary: "View Live Demonstration",
     projectSource: "View Source Code",
     projectArticle: "Read Technical Article",
-    latestEyebrow: "Articles",
     latestTitle: "Recent writing",
     latestText:
       "Hands-on engineering notes, all based on working examples and reproducible commands.",
     latestAll: "All articles",
-    consultingEyebrow: "Consulting",
     consultingTitle: "Practical help on focused engineering problems",
     consultingText:
       "Architecture reviews, AI integration assessments, vulnerability-management workflows and implementation reviews — scoped as focused engagements alongside my full-time work.",
-    consultingCta: "Explore consulting",
+    consultingCta: "Discuss a project",
+    consultingMore: "View consulting",
   },
   de: {
     metaTitle: "Shahriar Robbani | Software- und Technologieberatung",
     metaDescription:
       "Unabhängige Software- und Technologieberatung von Shahriar Robbani: Architektur-Reviews, Java und Spring Boot, Bewertung von KI-Integrationen und Software-Lieferkettensicherheit. Praxisnahe Artikel und öffentliche Projekte.",
-    heroKicker: "Unabhängiger Berater für Software Engineering & Technologie",
-    heroSubtitle: "Softwarearchitektur, KI-Entwicklung & sichere Softwareauslieferung",
-    heroText:
-      "Ich untersuche und entwickle praktische Lösungen für komplexe Herausforderungen in der Softwareentwicklung – von Enterprise-Anwendungsarchitektur und KI-Integration bis zu Software-Lieferkettensicherheit und Automatisierung.",
-    primaryCta: "Meine Arbeit ansehen",
-    secondaryCta: "Beratung ansehen",
-    articlesCta: "Meine Artikel lesen",
-    expertiseEyebrow: "Expertise",
-    expertiseTitle: "Meine Schwerpunkte",
+    heroTitle:
+      "Softwarearchitektur und sichere Auslieferung für Java- und Spring-Boot-Teams",
+    heroStandfirst:
+      "Ich bin Shahriar Robbani, unabhängiger Berater für Software Engineering. Ich helfe Teams, komplexe Systeme zu prüfen, KI-Integrationen praktisch zu bewerten und Abhängigkeits- und Schwachstellendaten in wiederholbare Engineering-Workflows zu überführen.",
+    primaryCta: "Projekt besprechen",
+    secondaryCta: "Projekte ansehen",
+    articlesCta: "Artikel lesen",
+    heroFactLabel: "Öffentliche Demo-Evidenz",
+    heroFactValue: "9 → 0",
+    heroFactNote:
+      "OSV-Befunde vor und nach der Behebung in einer dokumentierten, isolierten CRA-Demo: Log4j 2.14.1 bis 2.26.1. Historisches Ergebnis, keine Sicherheitsgarantie.",
+    heroFactCta: "Dokumentiertes Ergebnis ansehen",
+    pageToolsLabel: "Sie bevorzugen Markdown oder arbeiten mit einem Agenten?",
+    expertiseTitle: "Wobei ich helfen kann",
     expertiseText:
       "Drei verbundene Bereiche, in denen Architektur, Automatisierung und evidenzbasierte Entwicklung zusammenkommen.",
-    expertiseLink: "Expertise ansehen",
-    projectEyebrow: "Ausgewähltes Projekt",
     projectTitle: "CRA Vulnerability Readiness Demo",
     projectText:
       "Eine reproduzierbare Java-Demo, die zeigt, wie Softwareabhängigkeiten inventarisiert, auf bekannte Schwachstellen geprüft, behoben und erneut gescannt werden.",
@@ -94,16 +99,15 @@ export const homeContent: Localized<HomeContent> = {
     projectPrimary: "Live-Demo ansehen",
     projectSource: "Quellcode ansehen",
     projectArticle: "Technischen Artikel lesen",
-    latestEyebrow: "Artikel",
     latestTitle: "Aktuelle Artikel",
     latestText:
       "Praxisnahe Engineering-Notizen, alle auf lauffähigen Beispielen und reproduzierbaren Befehlen aufgebaut.",
     latestAll: "Alle Artikel",
-    consultingEyebrow: "Beratung",
     consultingTitle: "Praktische Unterstützung bei fokussierten Engineering-Problemen",
     consultingText:
       "Architektur-Reviews, Bewertungen von KI-Integrationen, Workflows für Schwachstellenmanagement und Reviews von Umsetzungen – als fokussierte Engagements neben meiner Festanstellung.",
-    consultingCta: "Beratung ansehen",
+    consultingCta: "Projekt besprechen",
+    consultingMore: "Beratung ansehen",
   },
 };
 
@@ -117,7 +121,6 @@ export interface ExpertiseArea {
 export interface ExpertiseContent {
   metaTitle: string;
   metaDescription: string;
-  eyebrow: string;
   title: string;
   intro: string;
   areas: ExpertiseArea[];
@@ -125,6 +128,7 @@ export interface ExpertiseContent {
   note: string;
   consultingTitle: string;
   consultingText: string;
+  primaryCta: string;
   consultingCta: string;
 }
 
@@ -133,7 +137,6 @@ export const expertiseContent: Localized<ExpertiseContent> = {
     metaTitle: "Software Architecture, AI Engineering & Supply Chain Security | Shahriar Robbani",
     metaDescription:
       "Technical focus areas: enterprise software architecture with Java and Spring Boot, AI engineering and automation, and software supply chain security with SBOMs and vulnerability management.",
-    eyebrow: "Expertise",
     title: "Engineering focus",
     intro:
       "I work at the intersection of application architecture, automation and software supply-chain security. Each area below describes the problems I focus on and the practical evidence behind my work.",
@@ -190,13 +193,13 @@ export const expertiseContent: Localized<ExpertiseContent> = {
     consultingTitle: "Need focused engineering help?",
     consultingText:
       "I offer selected consulting engagements around architecture reviews, AI integration assessments and vulnerability-management workflows.",
+    primaryCta: "Discuss a project",
     consultingCta: "View consulting",
   },
   de: {
     metaTitle: "Softwarearchitektur, KI-Entwicklung & Lieferkettensicherheit | Shahriar Robbani",
     metaDescription:
       "Fachliche Schwerpunkte: Enterprise-Softwarearchitektur mit Java und Spring Boot, KI-Entwicklung und Automatisierung sowie Software-Lieferkettensicherheit mit SBOMs und Schwachstellenmanagement.",
-    eyebrow: "Expertise",
     title: "Fachlicher Fokus",
     intro:
       "Ich arbeite an der Schnittstelle von Anwendungsarchitektur, Automatisierung und Software-Lieferkettensicherheit. Die folgenden Bereiche beschreiben die Probleme, auf die ich mich konzentriere, und die praktische Grundlage meiner Arbeit.",
@@ -253,6 +256,7 @@ export const expertiseContent: Localized<ExpertiseContent> = {
     consultingTitle: "Brauchen Sie fokussierte Engineering-Unterstützung?",
     consultingText:
       "Ich biete ausgewählte Beratungsengagements rund um Architektur-Reviews, Bewertungen von KI-Integrationen und Workflows für Schwachstellenmanagement an.",
+    primaryCta: "Projekt besprechen",
     consultingCta: "Beratung ansehen",
   },
 };
@@ -260,7 +264,6 @@ export const expertiseContent: Localized<ExpertiseContent> = {
 export interface ProjectContent {
   metaTitle: string;
   metaDescription: string;
-  eyebrow: string;
   title: string;
   intro: string;
   name: string;
@@ -289,7 +292,6 @@ export const projectContent: Localized<ProjectContent> = {
     metaTitle: "Projects | CRA Readiness Demo | Shahriar Robbani",
     metaDescription:
       "Featured engineering project: CRA Vulnerability Readiness Demo with Java 27, Spring Boot, CycloneDX, OSV-Scanner, a Java CVE Reporter and GitHub Actions.",
-    eyebrow: "Projects",
     title: "Built, measured, and reproducible",
     intro:
       "I prefer projects with public source code, reproducible commands and inspectable results. Only work I can link to is listed here.",
@@ -327,7 +329,6 @@ export const projectContent: Localized<ProjectContent> = {
     metaTitle: "Projekte | CRA-Readiness-Demo | Shahriar Robbani",
     metaDescription:
       "Ausgewähltes Engineering-Projekt: CRA Vulnerability Readiness Demo mit JDK 27, Spring Boot, CycloneDX, OSV-Scanner, Java CVE Reporter und GitHub Actions.",
-    eyebrow: "Projekte",
     title: "Gebaut, gemessen und reproduzierbar",
     intro:
       "Mir sind Projekte mit öffentlichem Quellcode, reproduzierbaren Befehlen und überprüfbaren Ergebnissen wichtig. Hier stehen nur Arbeiten, auf die ich verlinken kann.",
@@ -371,14 +372,11 @@ export interface FaqItem {
 export interface ConsultingContent {
   metaTitle: string;
   metaDescription: string;
-  eyebrow: string;
   title: string;
-  headline: string;
   intro: string;
   engagementsTitle: string;
   engagementsIntro: string;
   engagements: string[];
-  assessmentLabel: string;
   assessmentTitle: string;
   assessmentSummary: string;
   assessmentSteps: string[];
@@ -398,9 +396,7 @@ export const consultingContent: Localized<ConsultingContent> = {
     metaTitle: "Software Engineering Consulting | Shahriar Robbani",
     metaDescription:
       "Independent software engineering consulting for architecture reviews, AI integration assessments, vulnerability-management workflows, SBOM and CI/CD automation, and implementation reviews.",
-    eyebrow: "Consulting",
     title: "Practical Engineering Support for Complex Software Problems",
-    headline: "Practical Engineering Support for Complex Software Problems",
     intro:
       "I am Shahriar Robbani, an independent software engineering and technology consultant. I help teams reason about complex software systems and turn unclear engineering problems into concrete, workable next steps.",
     engagementsTitle: "Focused engagements",
@@ -413,7 +409,6 @@ export const consultingContent: Localized<ConsultingContent> = {
       "SBOM and CI/CD automation",
       "Technical implementation reviews",
     ],
-    assessmentLabel: "Featured consulting offer",
     assessmentTitle: "Software Vulnerability Readiness Assessment",
     assessmentSummary:
       "A proposed technical assessment for teams that need a clearer view of how they inventory dependencies, detect vulnerabilities, triage findings and verify remediation.",
@@ -458,15 +453,13 @@ export const consultingContent: Localized<ConsultingContent> = {
     ctaTitle: "Let's talk about the problem you need to solve.",
     ctaText:
       "Tell me what you are building, what is getting in the way, and what a good outcome looks like. I will reply with honest next steps.",
-    ctaButton: "Start a conversation",
+    ctaButton: "Discuss a project",
   },
   de: {
     metaTitle: "Software- und Technologieberatung | Shahriar Robbani",
     metaDescription:
       "Unabhängige Software-Engineering-Beratung für Architektur-Reviews, Bewertungen von KI-Integrationen, Workflows für Schwachstellenmanagement, SBOM- und CI/CD-Automatisierung sowie Umsetzungs-Reviews.",
-    eyebrow: "Beratung",
     title: "Praktische Engineering-Unterstützung für komplexe Softwareprobleme",
-    headline: "Praktische Engineering-Unterstützung für komplexe Softwareprobleme",
     intro:
       "Ich bin Shahriar Robbani, unabhängiger Berater für Software Engineering und Technologie. Ich helfe Teams, komplexe Softwaresysteme zu durchdenken und unklare Engineering-Probleme in konkrete, umsetzbare nächste Schritte zu überführen.",
     engagementsTitle: "Fokussierte Engagements",
@@ -479,7 +472,6 @@ export const consultingContent: Localized<ConsultingContent> = {
       "SBOM- und CI/CD-Automatisierung",
       "Reviews technischer Umsetzungen",
     ],
-    assessmentLabel: "Ausgewähltes Beratungsangebot",
     assessmentTitle: "Software Vulnerability Readiness Assessment",
     assessmentSummary:
       "Eine vorgeschlagene technische Bewertung für Teams, die einen klareren Überblick darüber brauchen, wie sie Abhängigkeiten inventarisieren, Schwachstellen erkennen, Befunde triagieren und Behebungen überprüfen.",
@@ -524,19 +516,26 @@ export const consultingContent: Localized<ConsultingContent> = {
     ctaTitle: "Sprechen wir über das Problem, das Sie lösen müssen.",
     ctaText:
       "Erzählen Sie mir, was Sie bauen, was Sie ausbremst und wie ein gutes Ergebnis aussieht. Ich antworte mit ehrlichen nächsten Schritten.",
-    ctaButton: "Gespräch beginnen",
+    ctaButton: "Projekt besprechen",
   },
 };
 
 export const contactPageContent: Localized<{
   metaTitle: string;
   metaDescription: string;
-  eyebrow: string;
   title: string;
   intro: string;
   topicsLabel: string;
   topics: { consulting: string; collaboration: string; speaking: string; questions: string };
   labels: { name: string; email: string; topic: string; message: string; send: string; sending: string; success: string; error: string };
+  errors: {
+    summaryTitle: string;
+    summary: string;
+    nameRequired: string;
+    emailRequired: string;
+    emailInvalid: string;
+    messageRequired: string;
+  };
   placeholders: { name: string; email: string; message: string };
   privacyNote: string;
 }> = {
@@ -544,8 +543,7 @@ export const contactPageContent: Localized<{
     metaTitle: "Contact | Shahriar Robbani — Consulting & Collaboration",
     metaDescription:
       "Contact Shahriar Robbani about consulting inquiries, technical collaboration, speaking or workshops, or questions about published work.",
-    eyebrow: "Contact",
-    title: "Start a conversation",
+    title: "Discuss a project",
     intro:
       "Use the form for consulting inquiries, technical collaboration, speaking or workshop requests, or questions about published work. Share your goal, context and timeline; I will reply when I can.",
     topicsLabel: "What is this about?",
@@ -565,6 +563,14 @@ export const contactPageContent: Localized<{
       success: "Thank you. Your message has been sent. I will reply when I can.",
       error: "The message could not be sent. Please try again later.",
     },
+    errors: {
+      summaryTitle: "There is a problem with the form",
+      summary: "Please check the highlighted fields and try again.",
+      nameRequired: "Enter your name.",
+      emailRequired: "Enter your email address.",
+      emailInvalid: "Enter a valid email address, such as name@example.com.",
+      messageRequired: "Enter a message.",
+    },
     placeholders: {
       name: "Your name",
       email: "you@example.com",
@@ -577,8 +583,7 @@ export const contactPageContent: Localized<{
     metaTitle: "Kontakt | Shahriar Robbani — Beratung & Zusammenarbeit",
     metaDescription:
       "Kontakt zu Shahriar Robbani: Beratungsanfragen, technische Zusammenarbeit, Vorträge oder Workshops sowie Fragen zu veröffentlichten Arbeiten.",
-    eyebrow: "Kontakt",
-    title: "Gespräch beginnen",
+    title: "Projekt besprechen",
     intro:
       "Nutzen Sie das Formular für Beratungsanfragen, technische Zusammenarbeit, Vorträge oder Workshops oder Fragen zu veröffentlichten Arbeiten. Nennen Sie Ziel, Kontext und Zeitrahmen; ich antworte, sobald ich kann.",
     topicsLabel: "Worum geht es?",
@@ -597,6 +602,14 @@ export const contactPageContent: Localized<{
       sending: "Wird gesendet...",
       success: "Vielen Dank. Ihre Nachricht wurde gesendet. Ich antworte, sobald ich kann.",
       error: "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+    },
+    errors: {
+      summaryTitle: "Das Formular enthält Fehler",
+      summary: "Bitte prüfen Sie die markierten Felder und versuchen Sie es erneut.",
+      nameRequired: "Geben Sie Ihren Namen ein.",
+      emailRequired: "Geben Sie Ihre E-Mail-Adresse ein.",
+      emailInvalid: "Geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.",
+      messageRequired: "Geben Sie eine Nachricht ein.",
     },
     placeholders: {
       name: "Ihr Name",

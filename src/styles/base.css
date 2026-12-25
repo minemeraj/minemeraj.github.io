@@ -1,5 +1,16 @@
+:root {
+  --header-height: 69px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 83px;
+  }
+}
+
 html {
-  @apply text-base-sm md:text-base;
+  @apply text-base;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 body {
@@ -50,6 +61,13 @@ strong {
   @apply font-semibold;
 }
 
+code,
+kbd,
+pre,
+samp {
+  @apply font-mono;
+}
+
 code {
   @apply after:border-none;
 }
@@ -60,4 +78,34 @@ blockquote > p {
 
 button {
   @apply cursor-pointer;
+}
+
+::selection {
+  @apply bg-primary/15 text-text-dark dark:bg-darkmode-primary/25 dark:text-darkmode-text-dark;
+}
+
+/* One visible focus treatment for every interactive control. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  transition: none !important;
+}
+
+:where(.dark) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--color-darkmode-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -495,3 +495,27 @@ site needs a visible product/design contract before polishing.
 Do not start with polish alone. The largest gains come from fixing the
 positioning, information hierarchy, accessibility, and article readability
 before changing colors or shadows.
+
+## Resolution pass (2026-12-25)
+
+- **Design system:** `PRODUCT.md` and `DESIGN.md` added. Warm stone/rust theme
+  in `src/config/theme.json`, IBM Plex Sans Variable + Source Serif 4 Variable,
+  generated theme refreshed with `node scripts/themeGenerator.js`.
+- **Accessibility:** skip link, single focus-visible ring, keyboard-operable
+  mobile menu with Escape, accessible search dialog (focus trap, restore,
+  arrows, lazy index), labeled theme/search controls, 44px targets, form error
+  summary and inline errors with `aria-invalid`.
+- **Content and conversion:** buyer-focused home hero, `9 -> 0` public demo
+  evidence card, one CTA wording (`Discuss a project` / `Projekt besprechen`),
+  editorial sections and courses/topics pages in EN and DE.
+- **Article reading:** prose measure, wrapped Markdown tables, lazy below-fold
+  images, Mermaid imported on view, lazy search index (`SearchModal` JS
+  642 KiB to 61 KiB raw).
+- **System:** generated covers, OG images, and avatars unified to the warm
+  palette; no violet/indigo remains.
+- **Verification:** `pnpm check` reports 0 errors, 0 warnings, 0 hints.
+  Production build emits 72 pages, 72 Markdown files, `llms.txt`,
+  `llms-full.txt`, and 72 search entries. Taste `copy-lint` reports 0 FAIL and
+  0 WARN on home, consulting, projects, expertise, contact, and `/de`.
+- **Still open:** pricing, Impressum data, AI placement, and booking link need
+  owner input. Local Java toolchain is unavailable for roadmap lab code.

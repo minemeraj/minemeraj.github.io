@@ -24,7 +24,7 @@ const t = ui[locale].markdown;
     >
       <button
         type="button"
-        class="copy-markdown-button inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold transition hover:bg-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary dark:hover:bg-darkmode-light dark:focus-visible:ring-darkmode-primary"
+        class="copy-markdown-button inline-flex min-h-11 items-center gap-2 px-3 py-2 text-sm font-semibold transition hover:bg-light dark:hover:bg-darkmode-light"
         data-copy-markdown
         data-markdown-url={markdownHref}
         data-label-copy={t.copy}
@@ -55,7 +55,7 @@ const t = ui[locale].markdown;
         href={markdownHref}
         target="_blank"
         rel="noopener"
-        class="inline-flex items-center border-l border-border px-2.5 py-2 text-text-light transition hover:bg-light hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary dark:border-darkmode-border dark:text-darkmode-text-light dark:hover:bg-darkmode-light dark:hover:text-darkmode-primary dark:focus-visible:ring-darkmode-primary"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center border-l border-border px-2.5 py-2 text-text-light transition hover:bg-light hover:text-primary dark:border-darkmode-border dark:text-darkmode-text-light dark:hover:bg-darkmode-light dark:hover:text-darkmode-primary"
         aria-label={t.view}
         title={t.view}
       >

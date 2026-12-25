@@ -2,39 +2,39 @@
   "colors": {
     "default": {
       "theme_color": {
-        "primary": "#121212",
-        "body": "#fff",
-        "border": "#eaeaea",
-        "light": "#f6f6f6",
-        "dark": "#040404"
+        "primary": "#9a3412",
+        "body": "#ffffff",
+        "border": "#e5e2dc",
+        "light": "#f6f3ee",
+        "dark": "#1c1917"
       },
       "text_color": {
-        "text": "#444444",
-        "text_dark": "#040404",
-        "text_light": "#717171"
+        "text": "#44403c",
+        "text_dark": "#1c1917",
+        "text_light": "#6b6560"
       }
     },
     "darkmode": {
       "theme_color": {
-        "primary": "#fff",
-        "body": "#1c1c1c",
-        "border": "#3E3E3E",
-        "light": "#222222",
-        "dark": "#fff"
+        "primary": "#fbbf24",
+        "body": "#171412",
+        "border": "#3a342e",
+        "light": "#211d19",
+        "dark": "#ffffff"
       },
       "text_color": {
-        "text": "#B4AFB6",
-        "text_dark": "#fff",
-        "text_light": "#B4AFB6"
+        "text": "#c9c3bc",
+        "text_dark": "#faf7f2",
+        "text_light": "#a8a29e"
       }
     }
   },
   "fonts": {
     "font_family": {
-      "primary": "Heebo:wght@400;600",
+      "primary": "\"IBM Plex Sans Variable\":wght@400;600",
       "primary_type": "sans-serif",
-      "secondary": "Signika:wght@500;700",
-      "secondary_type": "sans-serif"
+      "secondary": "\"Source Serif 4 Variable\":wght@500;700",
+      "secondary_type": "serif"
     },
     "font_size": {
       "base": "16",

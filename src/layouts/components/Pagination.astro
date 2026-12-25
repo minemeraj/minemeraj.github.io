@@ -29,27 +29,27 @@ const pageHref = (page: number): string => {
   }
   return localizeUrl(page === 1 ? "/" : `/page/${page}`, locale);
 };
+
+const itemClass =
+  "inline-flex h-11 min-w-11 items-center justify-center rounded-lg px-3 text-text-dark transition hover:bg-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-light";
 ---
 
 {
   totalPages > 1 && (
     <nav
-      class="flex items-center justify-center space-x-3"
-      aria-label="Pagination"
+      class="flex flex-wrap items-center justify-center gap-2"
+      aria-label={locale === "de" ? "Seitennavigation" : "Pagination"}
     >
       {/* previous */}
       {hasPrevPage ? (
-        <a
-          href={pageHref(currentPage - 1)}
-          class="rounded px-2 py-1.5 text-text-dark hover:bg-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-light"
-        >
+        <a href={pageHref(currentPage - 1)} class={itemClass}>
           <span class="sr-only">{t.pagination.previous}</span>
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"
             aria-hidden="true"
-            height="30"
-            width="30"
+            height="24"
+            width="24"
           >
             <path
               fill-rule="evenodd"
@@ -59,14 +59,14 @@ const pageHref = (page: number): string => {
           </svg>
         </a>
       ) : (
-        <span class="rounded px-2 py-1.5 text-text-light">
+        <span class={`${itemClass} text-text-light opacity-50 dark:text-darkmode-text-light`} aria-disabled="true">
           <span class="sr-only">{t.pagination.previous}</span>
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"
             aria-hidden="true"
-            height="30"
-            width="30"
+            height="24"
+            width="24"
           >
             <path
               fill-rule="evenodd"
@@ -82,33 +82,27 @@ const pageHref = (page: number): string => {
         pagination === currentPage ? (
           <span
             aria-current="page"
-            class="rounded bg-primary px-4 py-2 text-white dark:bg-darkmode-primary dark:text-text-dark"
+            class="inline-flex h-11 min-w-11 items-center justify-center rounded-lg bg-primary px-3 font-semibold text-white dark:bg-darkmode-primary dark:text-text-dark"
           >
             {pagination}
           </span>
         ) : (
-          <a
-            href={pageHref(pagination)}
-            class="rounded px-4 py-2 text-text-dark hover:bg-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-light"
-          >
+          <a href={pageHref(pagination)} class={itemClass}>
             {pagination}
           </a>
-        )
+        ),
       )}
 
       {/* next page */}
       {hasNextPage ? (
-        <a
-          href={pageHref(currentPage + 1)}
-          class="rounded px-2 py-1.5 text-text-dark hover:bg-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-light"
-        >
+        <a href={pageHref(currentPage + 1)} class={itemClass}>
           <span class="sr-only">{t.pagination.next}</span>
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"
             aria-hidden="true"
-            height="30"
-            width="30"
+            height="24"
+            width="24"
           >
             <path
               fill-rule="evenodd"
@@ -118,14 +112,14 @@ const pageHref = (page: number): string => {
           </svg>
         </a>
       ) : (
-        <span class="rounded px-2 py-1.5 text-text-light">
+        <span class={`${itemClass} text-text-light opacity-50 dark:text-darkmode-text-light`} aria-disabled="true">
           <span class="sr-only">{t.pagination.next}</span>
           <svg
             viewBox="0 0 20 20"
             fill="currentColor"
             aria-hidden="true"
-            height="30"
-            width="30"
+            height="24"
+            width="24"
           >
             <path
               fill-rule="evenodd"

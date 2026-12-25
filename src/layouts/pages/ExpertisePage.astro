@@ -40,87 +40,72 @@ const schema = [
 
   <section class="section-sm">
     <div class="container">
-      <div class="row justify-center">
-        <div class="text-center md:col-10 lg:col-8">
-          <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
-            {t.eyebrow}
-          </p>
-          <p class="text-lg">{t.intro}</p>
-        </div>
-      </div>
+      <p class="lead mb-12 max-w-3xl">{t.intro}</p>
 
-      <div class="mt-14 space-y-8">
+      <ol class="editorial-list">
         {
           t.areas.map((area, index) => (
-            <article
-              id={`area-${index + 1}`}
-              class="rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body lg:p-10"
-            >
-              <div class="row gap-8">
-                <div class="lg:col-5">
-                  <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h2 class="mb-4 h3">{area.title}</h2>
-                  <p class="mb-0 text-lg">{area.summary}</p>
-                </div>
-                <div class="lg:col-7">
-                  <h3 class="h5 mb-4">
-                    {locale === "de" ? "Probleme, an denen ich arbeite" : "Problems I work on"}
-                  </h3>
-                  <ul class="mb-6 space-y-3">
-                    {area.problems.map((problem) => (
-                      <li class="flex gap-3">
-                        <span
-                          aria-hidden="true"
-                          class="font-semibold text-primary dark:text-darkmode-primary"
-                        >
-                          +
-                        </span>
-                        <span>{problem}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div class="flex flex-wrap gap-3">
-                    {area.links.map((link) => (
-                      <a
-                        class="btn btn-outline-primary btn-sm"
-                        href={localizeUrl(link.href, locale)}
+            <li id={`area-${index + 1}`} class="editorial-row">
+              <div>
+                <span class="editorial-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h2 class="h3 mb-4">{area.title}</h2>
+                <p class="mb-0 text-lg">{area.summary}</p>
+              </div>
+              <div>
+                <h3 class="h5 mb-4">
+                  {locale === "de" ? "Probleme, an denen ich arbeite" : "Problems I work on"}
+                </h3>
+                <ul class="mb-6 list-none space-y-2 p-0">
+                  {area.problems.map((problem) => (
+                    <li class="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        class="mt-0.5 text-text-light dark:text-darkmode-text-light"
                       >
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
+                        —
+                      </span>
+                      <span>{problem}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="flex flex-wrap gap-x-6 gap-y-2">
+                  {area.links.map((link) => (
+                    <a
+                      class="text-link text-sm"
+                      href={localizeUrl(link.href, locale)}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
                 </div>
               </div>
-            </article>
+            </li>
           ))
         }
-      </div>
+      </ol>
+
+      <aside class="mt-12 max-w-3xl border-l-2 border-primary pl-5 dark:border-darkmode-primary">
+        <h2 class="h5 mb-2">{t.noteTitle}</h2>
+        <p class="mb-0">{t.note}</p>
+      </aside>
     </div>
   </section>
 
-  <section class="section-sm pt-0">
+  <section class="section-sm border-t border-border dark:border-darkmode-border">
     <div class="container">
-      <div class="row justify-center">
-        <div class="lg:col-10">
-          <div class="rounded-2xl bg-light p-8 dark:bg-darkmode-light">
-            <h2 class="h4 mb-3">{t.noteTitle}</h2>
-            <p class="mb-0">{t.note}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-sm pt-0">
-    <div class="container">
-      <div class="rounded-2xl bg-light px-8 py-12 text-center dark:bg-darkmode-light md:px-16">
+      <div class="max-w-3xl">
         <h2 class="h3 mb-4">{t.consultingTitle}</h2>
-        <p class="mx-auto mb-6 max-w-2xl">{t.consultingText}</p>
-        <a class="btn btn-primary" href={localizeUrl("/consulting", locale)}>
-          {t.consultingCta}
-        </a>
+        <p class="lead mb-6">{t.consultingText}</p>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a class="btn btn-primary" href={localizeUrl("/contact", locale)}>
+            {t.primaryCta}
+          </a>
+          <a class="text-link" href={localizeUrl("/consulting", locale)}>
+            {t.consultingCta}
+          </a>
+        </div>
       </div>
     </div>
   </section>

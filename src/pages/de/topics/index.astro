@@ -27,29 +27,27 @@ const schema = [
   <PageHeader title={title} />
   <section class="section-sm">
     <div class="container">
-      <div class="row justify-center">
-        <div class="text-center md:col-10 lg:col-8">
-          <p class="text-lg">
-            Beginne mit einem fokussierten Themenschwerpunkt. Jedes Thema bündelt
-            die besten Tutorials, direkte Antworten auf häufige Fragen und den
-            Kurs oder die Leistung, mit der du den Workflow im Beruf anwenden
-            kannst.
-          </p>
-        </div>
-      </div>
-      <div class="row mt-14">
+      <p class="lead mb-12 max-w-3xl">
+        Beginne mit einem fokussierten Themenschwerpunkt. Jedes Thema bündelt
+        die besten Tutorials, direkte Antworten auf häufige Fragen und den Kurs
+        oder die Leistung, mit der du den Workflow im Beruf anwenden kannst.
+      </p>
+      <div class="row">
         {
           topics.map((topic) => (
-            <div class="mb-8 md:col-6 lg:col-4">
-              <article class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body">
-                <h2 class="h4 mb-4">
-                  <a href={localizeUrl(`/topics/${topic.slug}`, "de")}>
+            <div class="mb-10 md:col-6 lg:col-4">
+              <article class="flex h-full flex-col border-t border-border pt-6 dark:border-darkmode-border">
+                <h2 class="h4 mb-3">
+                  <a
+                    class="decoration-2 underline-offset-4 transition hover:text-primary hover:underline dark:hover:text-darkmode-primary"
+                    href={localizeUrl(`/topics/${topic.slug}`, "de")}
+                  >
                     {topic.name}
                   </a>
                 </h2>
-                <p class="mb-6">{topic.directAnswer}</p>
+                <p class="mb-5">{topic.directAnswer}</p>
                 <a
-                  class="btn btn-outline-primary mt-auto"
+                  class="text-link mt-auto text-sm"
                   href={localizeUrl(`/topics/${topic.slug}`, "de")}
                 >
                   {topic.name} entdecken

@@ -1,26 +1,95 @@
 /* section style */
 .section {
-  @apply py-24 xl:py-28;
+  @apply py-20 xl:py-24;
 }
 
 .section-sm {
-  @apply py-16 xl:py-20;
+  @apply py-14 xl:py-16;
 }
 
 /* container */
 .container {
-  @apply mx-auto xl:!max-w-[1320px] px-4;
+  @apply mx-auto w-full max-w-[1320px] px-6 lg:px-8;
+}
+
+/* skip link */
+.skip-link {
+  @apply bg-primary dark:bg-darkmode-primary dark:text-text-dark fixed left-4 top-4 z-[60] -translate-y-24 rounded-lg px-4 py-3 font-semibold text-white opacity-0 transition focus:translate-y-0 focus:opacity-100;
+}
+
+/* first-screen hero */
+.hero-section {
+  @apply flex items-center py-14 lg:py-20;
+  min-height: calc(100svh - var(--header-height));
+}
+
+.hero-enter {
+  animation: hero-enter 0.45s ease-out both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* editorial typesetting */
+.lead {
+  @apply text-lg leading-relaxed text-text dark:text-darkmode-text sm:text-xl;
+}
+
+.page-title {
+  @apply font-secondary text-[2.5rem] font-bold leading-tight text-text-dark dark:text-darkmode-text-dark md:text-[3rem];
+  text-wrap: balance;
+}
+
+.home-title {
+  @apply font-secondary text-[2.5rem] font-bold leading-[1.12] text-text-dark dark:text-darkmode-text-dark sm:text-[2.75rem] lg:text-[3.25rem];
+  text-wrap: balance;
+}
+
+.article-title {
+  @apply font-secondary text-[2.25rem] font-bold leading-[1.15] text-text-dark dark:text-darkmode-text-dark md:text-[2.75rem];
+  text-wrap: balance;
+}
+
+.text-link {
+  @apply inline-flex min-h-11 items-center font-semibold text-primary decoration-2 underline-offset-4 transition hover:underline dark:text-darkmode-primary;
+}
+
+.hero-fact {
+  @apply rounded-xl border border-border bg-light p-6 dark:border-darkmode-border dark:bg-darkmode-light lg:p-7;
+}
+
+.hero-fact-value {
+  @apply font-secondary text-h2-sm font-bold leading-none text-text-dark dark:text-darkmode-text-dark md:text-h2;
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-list {
+  @apply m-0 list-none divide-y divide-border border-y border-border p-0 dark:divide-darkmode-border dark:border-darkmode-border;
+}
+
+.editorial-row {
+  @apply grid gap-4 py-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] md:gap-10 md:py-10;
+}
+
+.editorial-index {
+  @apply mb-2 block font-secondary text-sm font-semibold text-text-light dark:text-darkmode-text-light;
+  font-variant-numeric: tabular-nums;
 }
 
 /* social icons */
 .social-icons {
-  @apply space-x-4;
-}
-.social-icons li {
-  @apply inline-block;
+  @apply flex flex-wrap items-center gap-2;
 }
 .social-icons li a {
-  @apply flex h-9 w-9 items-center justify-center rounded-sm bg-primary text-center leading-9 text-white dark:bg-darkmode-primary dark:text-text-dark;
+  @apply bg-primary dark:bg-darkmode-primary dark:text-text-dark flex h-11 w-11 items-center justify-center rounded-lg text-center text-white transition hover:bg-primary/90 dark:hover:bg-darkmode-primary/90;
 }
 .social-icons li a svg {
   @apply h-5 w-5;
@@ -146,34 +215,81 @@
   @apply absolute right-3 top-3 h-8 w-8 rounded-full bg-light text-center leading-8 text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark;
 }
 
+/* article measure and hierarchy */
+.article-prose {
+  @apply mx-auto w-full max-w-[75ch];
+}
+
+.article-meta a {
+  @apply inline-flex min-h-11 items-center;
+}
+
+.tag-link {
+  @apply inline-flex min-h-11 items-center rounded-lg bg-light px-3 text-sm font-medium text-text-dark transition hover:bg-primary hover:text-white dark:bg-darkmode-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-primary dark:hover:text-text-dark;
+}
+
+.form-input[aria-invalid="true"] {
+  @apply border-red-600 focus:border-red-600 focus:ring-red-600/20 dark:border-red-400 dark:focus:border-red-400 dark:focus:ring-red-400/20;
+}
+
+.form-error {
+  @apply mt-2 text-sm font-medium text-red-700 dark:text-red-300;
+}
+
+.form-error-summary {
+  @apply mb-6 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900 dark:border-red-800 dark:bg-red-950/40 dark:text-red-100;
+}
+
+.form-error-summary a {
+  @apply underline decoration-2 underline-offset-2;
+}
+
+[data-contact-form] [data-state="success"] {
+  @apply text-green-700 dark:text-green-300;
+}
+
+[data-contact-form] [data-state="error"] {
+  @apply text-red-700 dark:text-red-300;
+}
+
 /* content style */
 .content {
   @apply [&>*:first-child]:mt-0 [&>*:first-child]:pt-0;
   @apply prose max-w-none break-words;
   overflow-wrap: anywhere;
-  @apply prose-headings:mb-[.3em] prose-headings:mt-[.6em] prose-headings:text-text-dark dark:prose-headings:text-darkmode-text-dark;
-  @apply prose-h1:text-h1-sm md:prose-h1:text-h1;
+  @apply prose-headings:mb-[.3em] prose-headings:mt-[.7em] prose-headings:scroll-mt-24 prose-headings:text-text-dark dark:prose-headings:text-darkmode-text-dark;
   @apply prose-h2:text-h2-sm md:prose-h2:text-h2;
   @apply prose-h3:text-h3-sm md:prose-h3:text-h3;
-  @apply prose-p:text-base prose-p:text-text dark:prose-p:text-darkmode-text;
-  @apply prose-a:text-text prose-a:[&.btn]:no-underline  dark:prose-a:text-darkmode-text;
+  @apply prose-p:text-base prose-p:leading-relaxed prose-p:text-text dark:prose-p:text-darkmode-text;
+  @apply prose-a:text-text prose-a:[&.btn]:no-underline dark:prose-a:text-darkmode-text;
   @apply prose-img:max-w-full prose-img:rounded;
   @apply prose-strong:text-text-dark dark:prose-strong:text-darkmode-text;
   @apply prose-hr:border-border dark:prose-hr:border-darkmode-border;
-  @apply prose-pre:max-w-full prose-pre:overflow-x-auto prose-pre:rounded-lg prose-pre:bg-light dark:prose-pre:bg-darkmode-light;
+  @apply prose-pre:max-w-full prose-pre:overflow-x-auto prose-pre:rounded-xl prose-pre:bg-light dark:prose-pre:bg-darkmode-light;
   @apply prose-code:text-darkmode-text-dark;
   @apply prose-li:text-text dark:prose-li:text-darkmode-text;
-  @apply prose-blockquote:rounded-lg prose-blockquote:border prose-blockquote:border-l-[10px] prose-blockquote:border-primary prose-blockquote:bg-light prose-blockquote:px-8 prose-blockquote:py-10 prose-blockquote:font-secondary prose-blockquote:text-2xl prose-blockquote:not-italic prose-blockquote:text-text-dark dark:prose-blockquote:border-darkmode-primary dark:prose-blockquote:bg-darkmode-light dark:prose-blockquote:text-darkmode-text-light;
-  @apply prose-table:relative prose-table:overflow-hidden prose-table:rounded-lg prose-table:before:absolute prose-table:before:left-0 prose-table:before:top-0 prose-table:before:h-full prose-table:before:w-full prose-table:before:rounded-[inherit] prose-table:before:border prose-table:before:border-border prose-table:before:content-[""] dark:prose-table:before:border-darkmode-border;
+  @apply prose-blockquote:rounded-xl prose-blockquote:border prose-blockquote:border-border prose-blockquote:bg-light prose-blockquote:px-6 prose-blockquote:py-6 prose-blockquote:font-secondary prose-blockquote:text-xl prose-blockquote:not-italic prose-blockquote:text-text-dark dark:prose-blockquote:border-darkmode-border dark:prose-blockquote:bg-darkmode-light dark:prose-blockquote:text-darkmode-text-light;
   @apply prose-thead:border-border prose-thead:bg-light dark:prose-thead:border-darkmode-border dark:prose-thead:bg-darkmode-light;
-  @apply prose-th:relative prose-th:z-10 prose-th:px-4 prose-th:py-[18px] prose-th:text-text-dark dark:prose-th:text-darkmode-text;
+  @apply prose-th:px-4 prose-th:py-3 prose-th:text-text-dark dark:prose-th:text-darkmode-text;
   @apply prose-tr:border-border dark:prose-tr:border-darkmode-border;
-  @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px] dark:prose-td:text-darkmode-text;
+  @apply prose-td:px-4 prose-td:py-3 dark:prose-td:text-darkmode-text;
+}
+
+.content table {
+  font-size: 0.9375rem;
+}
+
+.content .table-wrap {
+  @apply my-8 overflow-x-auto rounded-xl border border-border dark:border-darkmode-border;
+}
+
+.content .table-wrap table {
+  @apply my-0 overflow-visible rounded-none;
 }
 
 /* TL;DR callout: the template's blockquote treatment stays for real quotes. */
 .content > blockquote:first-child {
-  @apply mt-0 mb-10 rounded-xl border border-border border-l-4 border-l-primary bg-light px-5 py-5 font-primary text-base not-italic text-text dark:border-darkmode-border dark:border-l-darkmode-primary dark:bg-darkmode-light dark:text-darkmode-text sm:px-6;
+  @apply mt-0 mb-10 rounded-xl border border-border bg-light px-5 py-5 font-primary text-base not-italic text-text dark:border-darkmode-border dark:bg-darkmode-light dark:text-darkmode-text sm:px-6;
 }
 
 .content > blockquote:first-child p {
@@ -193,6 +309,10 @@
 .content pre.mermaid {
   @apply overflow-x-auto rounded-xl border border-border bg-light p-4 text-left font-primary text-sm text-text-dark dark:border-darkmode-border dark:bg-darkmode-light dark:text-darkmode-text-light;
   white-space: pre;
+}
+
+.content pre.mermaid[data-mermaid-pending="true"] {
+  min-height: 8rem;
 }
 
 .content pre.mermaid svg {

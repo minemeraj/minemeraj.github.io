@@ -91,22 +91,18 @@ const schema = [
 
   <section class="section-sm">
     <div class="container">
-      <div class="row justify-center">
-        <div class="text-center md:col-10 lg:col-8">
-          <p class="text-lg">{directAnswer}</p>
-        </div>
-      </div>
+      <p class="lead mb-12 max-w-3xl">{directAnswer}</p>
 
-      <div class="row mt-14">
+      <div class="row">
         {
           coursesDe.map((course, index) => (
-            <div class="mb-8 md:col-6 lg:col-4">
+            <div class="mb-10 md:col-6 lg:col-4">
               <article
                 id={`course-${index + 1}`}
-                class="flex h-full flex-col rounded-2xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body"
+                class="flex h-full flex-col border-t border-border pt-6 dark:border-darkmode-border"
               >
-                <div class="mb-5 flex items-center justify-between gap-4">
-                  <span class="rounded-full bg-light px-3 py-1 font-secondary text-sm font-semibold text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark">
+                <div class="mb-4 flex items-center justify-between gap-4">
+                  <span class="rounded-lg bg-light px-3 py-1 font-secondary text-sm font-semibold text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark">
                     {statusLabels[course.status] ?? course.status}
                   </span>
                   <span class="text-sm text-text-light dark:text-darkmode-text-light">
@@ -115,28 +111,28 @@ const schema = [
                 </div>
 
                 <h2 class="h4 mb-3">{course.title}</h2>
-                <p class="mb-6">{course.description}</p>
+                <p class="mb-5">{course.description}</p>
 
-                <ul class="mb-8 space-y-3">
+                <ul class="mb-7 list-none space-y-2.5 p-0">
                   {course.topics.map((topic) => (
-                    <li class="flex gap-3">
+                    <li class="flex items-start gap-3">
                       <span
                         aria-hidden="true"
-                        class="font-semibold text-primary dark:text-darkmode-primary"
+                        class="mt-0.5 text-text-light dark:text-darkmode-text-light"
                       >
-                        +
+                        —
                       </span>
                       <span>{topic}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div class="mt-auto border-t border-border pt-6 dark:border-darkmode-border">
+                <div class="mt-auto border-t border-border pt-5 dark:border-darkmode-border">
                   <p class="mb-4 text-sm text-text-light dark:text-darkmode-text-light">
                     {formatLabels[course.format] ?? course.format} · {course.duration}
                   </p>
                   <a
-                    class="btn btn-primary block w-full text-center"
+                    class="btn btn-primary"
                     href={localizeUrl(course.ctaLink, "de")}
                   >
                     {course.ctaLabel}
@@ -151,21 +147,23 @@ const schema = [
     </div>
   </section>
 
-  <section class="section-sm bg-gradient">
+  <section class="section-sm border-y border-border bg-light dark:border-darkmode-border dark:bg-darkmode-light">
     <div class="container">
-      <div class="row justify-center">
-        <div class="md:col-10 lg:col-8">
-          <h2 class="h3 mb-8 text-center">Fragen zu den Kursen</h2>
-          <div class="grid gap-6 md:grid-cols-2">
+      <div class="row">
+        <div class="lg:col-4">
+          <h2 class="h3 mb-0">Fragen zu den Kursen</h2>
+        </div>
+        <div class="mt-8 lg:col-8 lg:mt-0">
+          <dl class="grid gap-x-10 gap-y-8 md:grid-cols-2">
             {
               courseFaqs.map((faq) => (
-                <div class="rounded-2xl bg-body p-7 dark:bg-darkmode-body">
-                  <h3 class="h5 mb-3">{faq.question}</h3>
-                  <p class="mb-0">{faq.answer}</p>
+                <div class="border-t border-border pt-5 dark:border-darkmode-border">
+                  <dt class="h5 mb-2">{faq.question}</dt>
+                  <dd class="mb-0">{faq.answer}</dd>
                 </div>
               ))
             }
-          </div>
+          </dl>
         </div>
       </div>
     </div>
@@ -173,14 +171,14 @@ const schema = [
 
   <section class="section-sm">
     <div class="container">
-      <div class="rounded-2xl bg-light px-8 py-12 text-center dark:bg-darkmode-light md:px-16">
+      <div class="max-w-3xl">
         <h2 class="h3 mb-4">Brauchen Sie einen privaten Kurs für Ihr Team?</h2>
-        <p class="mx-auto mb-6 max-w-2xl">
+        <p class="lead mb-6">
           Jeder Kurs kann als fokussierter Workshop für Ihr Team angepasst
           werden – mit Ihrem Stack und Ihren echten Herausforderungen.
         </p>
-        <a class="btn btn-primary" href={localizeUrl("/consulting", "de")}>
-          Beratung ansehen
+        <a class="btn btn-primary" href={localizeUrl("/contact", "de")}>
+          Projekt besprechen
         </a>
       </div>
     </div>

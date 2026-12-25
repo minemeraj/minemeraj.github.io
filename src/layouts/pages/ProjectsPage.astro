@@ -2,10 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import PageHeader from "@/partials/PageHeader.astro";
 import { projectContent } from "@/data/siteContent";
-import {
-  absoluteUrl,
-  localizeUrl,
-} from "@/lib/utils/url";
+import { absoluteUrl, localizeUrl } from "@/lib/utils/url";
 import {
   breadcrumbSchema,
   personSchema,
@@ -63,25 +60,14 @@ const schema = [
 
   <section class="section-sm">
     <div class="container">
-      <div class="row justify-center">
-        <div class="text-center md:col-10 lg:col-8">
-          <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
-            {t.eyebrow}
-          </p>
-          <p class="text-lg">{t.intro}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      <p class="lead mb-14 max-w-3xl">{t.intro}</p>
 
-  <section class="section-sm pt-0">
-    <div class="container">
-      <article class="rounded-3xl border border-border bg-body p-8 dark:border-darkmode-border dark:bg-darkmode-body lg:p-12">
-        <div class="row items-start justify-between gap-8">
+      <article class="mx-auto max-w-5xl">
+        <div class="row items-start gap-y-10">
           <div class="lg:col-7">
-            <h2 class="mb-4 h2">{t.name}</h2>
-            <p class="mb-6 text-lg">{t.summary}</p>
-            <div class="mb-8 flex flex-wrap gap-4">
+            <h2 class="h2 mb-4">{t.name}</h2>
+            <p class="lead mb-8">{t.summary}</p>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 class="btn btn-primary"
                 href={liveUrl}
@@ -91,68 +77,62 @@ const schema = [
                 {t.actions.live}
               </a>
               <a
-                class="btn btn-outline-primary"
+                class="text-link"
                 href={sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {t.actions.source}
               </a>
-              <a
-                class="btn btn-outline-primary"
-                href={articlePath}
-              >
-                {t.actions.article}
-              </a>
-            </div>
-            <h3 class="h4 mb-4">{t.demonstrationTitle}</h3>
-            <div class="grid gap-4 sm:grid-cols-2">
-              <div class="rounded-2xl bg-light p-6 dark:bg-darkmode-light">
-                <p class="mb-2 font-secondary text-sm font-semibold text-text-light dark:text-darkmode-text-light">
-                  {t.beforeLabel}
-                </p>
-                <p class="mb-2 text-lg font-semibold text-text-dark dark:text-darkmode-text-dark">
-                  {t.beforeValue}
-                </p>
-                <p class="mb-0 text-sm">{t.beforeNote}</p>
-              </div>
-              <div class="rounded-2xl bg-light p-6 dark:bg-darkmode-light">
-                <p class="mb-2 font-secondary text-sm font-semibold text-text-light dark:text-darkmode-text-light">
-                  {t.afterLabel}
-                </p>
-                <p class="mb-2 text-lg font-semibold text-text-dark dark:text-darkmode-text-dark">
-                  {t.afterValue}
-                </p>
-                <p class="mb-0 text-sm">{t.afterNote}</p>
-              </div>
+              <a class="text-link" href={articlePath}>{t.actions.article}</a>
             </div>
           </div>
-          <div class="lg:col-4">
-            <div class="rounded-2xl bg-light p-7 dark:bg-darkmode-light">
-              <h3 class="h5 mb-4">{t.componentsTitle}</h3>
-              <ul class="mb-0 flex flex-wrap gap-2">
-                {t.components.map((component) => (
-                  <li class="rounded-full bg-body px-3 py-1 font-secondary text-sm text-text-dark dark:bg-darkmode-body dark:text-darkmode-text-dark">
-                    {component}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <aside class="lg:col-4">
+            <h3 class="h5 mb-3">{t.componentsTitle}</h3>
+            <ul class="mb-0 divide-y divide-border border-y border-border dark:divide-darkmode-border dark:border-darkmode-border">
+              {t.components.map((component) => (
+                <li class="py-2.5 text-base font-medium">{component}</li>
+              ))}
+            </ul>
+          </aside>
         </div>
-        <div class="mt-8 rounded-2xl border border-border p-6 dark:border-darkmode-border">
-          <p class="mb-0 text-sm">{t.disclaimer}</p>
+
+        <section id="recorded-result" class="mt-14 lg:mt-16">
+          <h3 class="h3 mb-6">{t.demonstrationTitle}</h3>
+          <dl class="grid divide-y divide-border border-y border-border dark:divide-darkmode-border dark:border-darkmode-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div class="py-6 sm:pr-8">
+              <dt class="mb-2 text-sm font-semibold text-text-light dark:text-darkmode-text-light">
+                {t.beforeLabel}
+              </dt>
+              <dd class="mb-2 font-secondary text-2xl font-bold leading-tight text-text-dark dark:text-darkmode-text-dark">
+                {t.beforeValue}
+              </dd>
+              <dd class="text-sm text-text-light dark:text-darkmode-text-light">
+                {t.beforeNote}
+              </dd>
+            </div>
+            <div class="py-6 sm:px-8">
+              <dt class="mb-2 text-sm font-semibold text-text-light dark:text-darkmode-text-light">
+                {t.afterLabel}
+              </dt>
+              <dd class="mb-2 font-secondary text-2xl font-bold leading-tight text-text-dark dark:text-darkmode-text-dark">
+                {t.afterValue}
+              </dd>
+              <dd class="text-sm text-text-light dark:text-darkmode-text-light">
+                {t.afterNote}
+              </dd>
+            </div>
+          </dl>
+          <p class="mt-6 max-w-3xl text-sm leading-relaxed text-text-light dark:text-darkmode-text-light">
+            {t.disclaimer}
+          </p>
+        </section>
+
+        <div class="mt-14 border-t border-border pt-8 dark:border-darkmode-border">
+          <h2 class="h4 mb-2">{t.moreTitle}</h2>
+          <p class="mb-0 max-w-2xl">{t.moreText}</p>
         </div>
       </article>
-
-      <div class="row justify-center">
-        <div class="text-center md:col-10 lg:col-8">
-          <div class="mt-14 rounded-2xl bg-light p-8 dark:bg-darkmode-light">
-            <h2 class="h4 mb-3">{t.moreTitle}</h2>
-            <p class="mb-0">{t.moreText}</p>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 </Base>

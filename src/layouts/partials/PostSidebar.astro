@@ -16,20 +16,22 @@ const t = ui[locale];
 <div class="lg:col-4">
   <!-- categories -->
   <div class="mb-8">
-    <h5 class="mb-6">{t.sidebar.categories}</h5>
-    <div class="rounded bg-light p-8 dark:bg-darkmode-light">
-      <ul class="space-y-4">
+    <h2 class="h5 mb-4">{t.sidebar.categories}</h2>
+    <div class="rounded-xl bg-light p-6 dark:bg-darkmode-light">
+      <ul class="divide-y divide-border dark:divide-darkmode-border">
         {
           categories.map((category: any) => {
             const count = allCategories.filter((c: any) => c === category).length;
             return (
               <li>
                 <a
-                  class="flex justify-between hover:text-primary dark:hover:text-darkmode-primary"
+                  class="flex min-h-11 items-center justify-between gap-3 py-1 transition hover:text-primary dark:hover:text-darkmode-primary"
                   href={localizeUrl(`/categories/${category}`, locale)}
                 >
-                  {categoryLabel(locale, category) || humanize(category)}{" "}
-                  <span>({count})</span>
+                  <span>{categoryLabel(locale, category) || humanize(category)}</span>
+                  <span class="text-sm text-text-light dark:text-darkmode-text-light">
+                    ({count})
+                  </span>
                 </a>
               </li>
             );
@@ -40,22 +42,20 @@ const t = ui[locale];
   </div>
   <!-- tags -->
   <div class="mb-8">
-    <h5 class="mb-6">{t.sidebar.tags}</h5>
-    <div class="rounded bg-light p-6 dark:bg-darkmode-light">
-      <ul>
+    <h2 class="h5 mb-4">{t.sidebar.tags}</h2>
+    <div class="rounded-xl bg-light p-6 dark:bg-darkmode-light">
+      <ul class="flex flex-wrap gap-2">
         {
-          tags.map((tag: any) => {
-            return (
-              <li class="inline-block">
-                <a
-                  class="m-1 block rounded bg-white px-3 py-1 hover:bg-primary hover:text-white dark:bg-darkmode-body dark:hover:bg-darkmode-primary dark:hover:text-text-dark"
-                  href={localizeUrl(`/tags/${tag}`, locale)}
-                >
-                  {tagLabel(locale, tag)}
-                </a>
-              </li>
-            );
-          })
+          tags.map((tag: any) => (
+            <li>
+              <a
+                class="tag-link bg-body dark:bg-darkmode-body"
+                href={localizeUrl(`/tags/${tag}`, locale)}
+              >
+                {tagLabel(locale, tag)}
+              </a>
+            </li>
+          ))
         }
       </ul>
     </div>

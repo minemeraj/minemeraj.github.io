@@ -52,49 +52,38 @@ const schema = [
 
   <section class="section-sm">
     <div class="container">
-      <div class="row justify-center">
-        <div class="md:col-10 lg:col-8">
-          <p class="mb-3 text-center font-secondary text-sm font-semibold uppercase tracking-[0.18em] text-text-light dark:text-darkmode-text-light">
-            {t.eyebrow}
-          </p>
-          <p class="rounded-2xl bg-light p-7 text-center text-lg dark:bg-darkmode-light">
-            {t.intro}
-          </p>
-        </div>
-      </div>
+      <p class="lead mb-14 max-w-3xl">{t.intro}</p>
 
-      <div class="row mt-14">
+      <div class="row gap-y-12">
         <div class="lg:col-5">
           <h2 class="h3 mb-4">{t.engagementsTitle}</h2>
           <p class="mb-6">{t.engagementsIntro}</p>
-          <ul class="space-y-3">
+          <ul class="mb-8 list-none divide-y divide-border border-y border-border p-0 dark:divide-darkmode-border dark:border-darkmode-border">
             {t.engagements.map((item) => (
-              <li class="flex gap-3">
+              <li class="flex items-start gap-3 py-3.5">
                 <span
                   aria-hidden="true"
-                  class="font-semibold text-primary dark:text-darkmode-primary"
+                  class="mt-0.5 font-semibold text-primary dark:text-darkmode-primary"
                 >
-                  +
+                  —
                 </span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <div class="mt-8 rounded-2xl border border-border p-6 dark:border-darkmode-border">
-            <h3 class="h5 mb-3">{t.availabilityTitle}</h3>
+          <div class="border-l-2 border-primary pl-5 dark:border-darkmode-primary">
+            <h3 class="h5 mb-2">{t.availabilityTitle}</h3>
             <p class="mb-0">{t.availabilityText}</p>
           </div>
         </div>
-        <div class="mt-10 lg:col-7 lg:mt-0">
-          <div class="rounded-2xl bg-light p-8 dark:bg-darkmode-light lg:p-10">
-            <p class="mb-3 font-secondary text-sm font-semibold uppercase tracking-[0.16em] text-text-light dark:text-darkmode-text-light">
-              {t.assessmentLabel}
-            </p>
+
+        <div class="lg:col-7">
+          <div class="rounded-xl bg-light p-6 dark:bg-darkmode-light sm:p-8 lg:p-10">
             <h2 class="h3 mb-4">{t.assessmentTitle}</h2>
             <p class="mb-6">{t.assessmentSummary}</p>
-            <ol class="mb-6 space-y-3">
+            <ol class="mb-6 list-none space-y-3 p-0">
               {t.assessmentSteps.map((step, index) => (
-                <li class="flex gap-3">
+                <li class="flex items-start gap-3">
                   <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary font-secondary text-sm font-semibold text-white dark:bg-darkmode-primary dark:text-text-dark">
                     {index + 1}
                   </span>
@@ -102,37 +91,41 @@ const schema = [
                 </li>
               ))}
             </ol>
-            <p class="mb-0 text-sm">{t.assessmentNote}</p>
+            <p class="mb-0 text-sm text-text-light dark:text-darkmode-text-light">
+              {t.assessmentNote}
+            </p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-sm bg-gradient">
+  <section class="section-sm border-y border-border bg-light dark:border-darkmode-border dark:bg-darkmode-light">
     <div class="container">
-      <div class="row justify-center">
-        <div class="md:col-10 lg:col-8">
-          <h2 class="h3 mb-6 text-center">{t.limitsTitle}</h2>
-          <p class="mb-8 text-center">{t.limitsText}</p>
-          <div class="grid gap-6 md:grid-cols-2">
+      <div class="row">
+        <div class="lg:col-4">
+          <h2 class="h3 mb-4">{t.limitsTitle}</h2>
+          <p class="mb-0">{t.limitsText}</p>
+        </div>
+        <div class="mt-10 lg:col-8 lg:mt-0">
+          <dl class="grid gap-x-10 gap-y-8 md:grid-cols-2">
             {t.faqs.map((faq) => (
-              <div class="rounded-2xl bg-body p-7 dark:bg-darkmode-body">
-                <h3 class="h5 mb-3">{faq.question}</h3>
-                <p class="mb-0">{faq.answer}</p>
+              <div class="border-t border-border pt-5 dark:border-darkmode-border">
+                <dt class="h5 mb-2">{faq.question}</dt>
+                <dd class="mb-0">{faq.answer}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-sm pt-0">
+  <section class="section-sm">
     <div class="container">
-      <div class="rounded-2xl bg-light px-8 py-12 text-center dark:bg-darkmode-light md:px-16">
+      <div class="max-w-3xl">
         <h2 class="h3 mb-4">{t.ctaTitle}</h2>
-        <p class="mx-auto mb-6 max-w-2xl">{t.ctaText}</p>
+        <p class="lead mb-6">{t.ctaText}</p>
         <a class="btn btn-primary" href={localizeUrl("/contact", locale)}>
           {t.ctaButton}
         </a>

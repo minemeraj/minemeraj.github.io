@@ -38,7 +38,7 @@ const src = `/public${rawSrc}`;
 // Glob pattern to load raster images from the /public/images folder
 const images = import.meta.glob("/public/images/**/*.{jpeg,jpg,png,gif,svg,webp}");
 const isValidPath = isSvg || Boolean(images[src]);
-const resolvedLoading = loading ?? (priority ? "eager" : undefined);
+const resolvedLoading = loading ?? (priority ? "eager" : "lazy");
 
 !isValidPath &&
   console.error(

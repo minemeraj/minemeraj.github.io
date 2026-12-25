@@ -38,35 +38,43 @@ const currentPath = stripBase(pathname);
 const neutralCurrentPath = stripLocale(currentPath);
 const targetLocale: Locale = locale === "en" ? "de" : "en";
 const languageHref = withBase(switchLocalePath(pathname, targetLocale));
+const isActive = (url: string) =>
+  neutralCurrentPath === url ||
+  (url !== "/" && neutralCurrentPath.startsWith(`${url}/`));
+const utilityLinkClass =
+  "inline-flex h-11 min-w-11 items-center justify-center rounded-lg px-2 text-text-dark transition hover:bg-light hover:text-primary dark:text-darkmode-text-dark dark:hover:bg-darkmode-light dark:hover:text-darkmode-primary";
 ---
 
 <header class={`header z-30 ${settings.sticky_header && "sticky top-0"}`}>
-  <nav class="navbar container lg:flex-nowrap">
+  <nav class="navbar container" aria-label={locale === "de" ? "Hauptnavigation" : "Main navigation"}>
     <!-- logo -->
     <div class="order-0">
       <Logo locale={locale} />
     </div>
     <!-- navbar toggler -->
-    <input id="nav-toggle" type="checkbox" class="hidden" />
-    <label
-      for="nav-toggle"
-      class="order-3 cursor-pointer flex items-center lg:hidden text-text-dark dark:text-white lg:order-1"
+    <button
+      type="button"
+      class="order-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-dark transition hover:bg-light dark:text-white dark:hover:bg-darkmode-light lg:hidden"
+      data-nav-toggle
+      aria-controls="nav-menu"
+      aria-expanded="false"
+      aria-label={t.common.menuOpen}
+      data-label-open={t.common.menuOpen}
+      data-label-close={t.common.menuClose}
     >
-      <svg id="show-button" class="h-6 fill-current block" viewBox="0 0 20 20">
-        <title>{t.common.menuOpen}</title>
+      <svg data-nav-open class="block h-6 w-6 fill-current" viewBox="0 0 20 20" aria-hidden="true">
         <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
       </svg>
-      <svg id="hide-button" class="h-6 fill-current hidden" viewBox="0 0 20 20">
-        <title>{t.common.menuClose}</title>
+      <svg data-nav-close class="hidden h-6 w-6 fill-current" viewBox="0 0 20 20" aria-hidden="true">
         <polygon
           points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
           transform="rotate(45 10 10)"></polygon>
       </svg>
-    </label>
+    </button>
     <!-- /navbar toggler -->
     <ul
       id="nav-menu"
-      class="navbar-nav order-3 hidden w-full pb-6 lg:order-1 lg:flex lg:w-auto lg:flex-nowrap lg:space-x-1 lg:pb-0 xl:space-x-5"
+      class="navbar-nav order-3 hidden w-full pb-6 lg:order-1 lg:flex lg:w-auto lg:flex-nowrap lg:items-center lg:space-x-1 lg:pb-0 xl:space-x-2"
     >
       {
         main.map((menu) => (
@@ -81,16 +89,11 @@ const languageHref = withBase(switchLocalePath(pathname, targetLocale));
                 <label
                   for={`submenu-${menu.name}`}
                   class={`nav-link inline-flex items-center ${
-                    menu.children?.map(({ url }) => url).includes(neutralCurrentPath) ||
-                    menu.children
-                      ?.map(({ url }) => `${url}/`)
-                      .includes(neutralCurrentPath)
-                      ? "active"
-                      : ""
+                    menu.children?.some(({ url }) => isActive(url)) ? "active" : ""
                   }`}
                 >
                   {menu.name}
-                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20" aria-hidden="true">
                     <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                   </svg>
                 </label>
@@ -100,8 +103,9 @@ const languageHref = withBase(switchLocalePath(pathname, targetLocale));
                       <a
                         href={localizeUrl(child.url, locale)}
                         aria-label={child.name}
+                        aria-current={isActive(child.url) ? "page" : undefined}
                         class={`nav-dropdown-link block ${
-                          neutralCurrentPath === child.url && "active"
+                          isActive(child.url) && "active"
                         }`}
                       >
                         {child.name}
@@ -114,9 +118,8 @@ const languageHref = withBase(switchLocalePath(pathname, targetLocale));
               <li class="nav-item">
                 <a
                   href={localizeUrl(menu.url, locale)}
-                  class={`nav-link block ${
-                    neutralCurrentPath === menu.url && "active"
-                  }`}
+                  class={`nav-link block ${isActive(menu.url) ? "active" : ""}`}
+                  aria-current={isActive(menu.url) ? "page" : undefined}
                 >
                   {menu.name}
                 </a>
@@ -127,9 +130,9 @@ const languageHref = withBase(switchLocalePath(pathname, targetLocale));
       }
       {
         config.navigation_button.enable && (
-          <li class="mt-4 inline-block lg:hidden">
+          <li class="mt-4 lg:hidden">
             <a
-              class="btn btn-outline-primary btn-sm"
+              class="btn btn-primary w-full"
               href={localizeUrl(config.navigation_button.link, locale)}
               target={
                 config.navigation_button.link.startsWith("http") ? "_blank" : "_self"
@@ -142,30 +145,32 @@ const languageHref = withBase(switchLocalePath(pathname, targetLocale));
         )
       }
     </ul>
-    <div class="order-1 ml-auto flex shrink-0 items-center whitespace-nowrap md:order-2 lg:ml-0">
+    <div class="order-1 ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap md:order-2 lg:order-2 lg:ml-auto">
       {
         settings.search && (
           <button
-            class="border-border text-text-dark hover:text-primary dark:border-darkmode-border mr-5 inline-block border-r pr-5 text-xl dark:text-white dark:hover:text-darkmode-primary"
+            class={utilityLinkClass}
+            type="button"
             aria-label={t.common.search}
+            aria-haspopup="dialog"
             data-search-trigger
           >
-            <IoSearch />
+            <IoSearch className="text-xl" aria-hidden="true" />
           </button>
         )
       }
       <a
         href={languageHref}
         aria-label={t.common.switchLanguageAria}
-        class="border-border text-text-dark hover:text-primary dark:border-darkmode-border mr-5 inline-block border-r pr-5 text-sm font-semibold dark:text-white dark:hover:text-darkmode-primary"
+        class={`${utilityLinkClass} text-sm font-semibold`}
       >
         {t.common.switchLanguage}
       </a>
-      <ThemeSwitcher className="mr-5" />
+      <ThemeSwitcher locale={locale} />
       {
         config.navigation_button.enable && (
           <a
-            class="btn btn-outline-primary btn-sm hidden lg:inline-block"
+            class="btn btn-primary btn-sm ml-2 hidden xl:inline-flex"
             href={localizeUrl(config.navigation_button.link, locale)}
             target={
               config.navigation_button.link.startsWith("http") ? "_blank" : "_self"
@@ -179,3 +184,53 @@ const languageHref = withBase(switchLocalePath(pathname, targetLocale));
     </div>
   </nav>
 </header>
+
+<script>
+  const setMenu = (open: boolean) => {
+    const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+    const menu = document.getElementById("nav-menu");
+    if (!toggle || !menu) return;
+
+    menu.classList.toggle("hidden", !open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute(
+      "aria-label",
+      open
+        ? toggle.dataset.labelClose || ""
+        : toggle.dataset.labelOpen || "",
+    );
+    toggle.querySelector("[data-nav-open]")?.classList.toggle("hidden", open);
+    toggle.querySelector("[data-nav-close]")?.classList.toggle("hidden", !open);
+  };
+
+  if (!(window as any).__siteNavigationReady) {
+    (window as any).__siteNavigationReady = true;
+
+    document.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+
+      const toggle = target.closest<HTMLButtonElement>("[data-nav-toggle]");
+      if (toggle) {
+        setMenu(toggle.getAttribute("aria-expanded") !== "true");
+        return;
+      }
+
+      if (target.closest("#nav-menu a")) {
+        setMenu(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      const toggle = document.querySelector<HTMLButtonElement>(
+        '[data-nav-toggle][aria-expanded="true"]',
+      );
+      if (!toggle) return;
+      setMenu(false);
+      toggle.focus();
+    });
+  }
+
+  document.addEventListener("astro:page-load", () => setMenu(false));
+</script>

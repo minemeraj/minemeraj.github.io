@@ -39,7 +39,8 @@ function sitemapFilter(page) {
   );
 }
 
-// Prefix root-relative links and images in Markdown/MDX with the configured base path.
+// Prefix root-relative links and images in Markdown/MDX with the configured
+// base path, and wrap tables so wide Markdown tables can scroll on mobile.
 function rehypeBaseLinks() {
   const rewrite = (node) => {
     if (!node || typeof node !== "object") {
@@ -64,11 +65,23 @@ function rehypeBaseLinks() {
     }
 
     if (Array.isArray(node.children)) {
-      node.children.forEach(rewrite);
+      node.children = node.children.map((child) => rewrite(child) ?? child);
+    }
+
+    if (node.type === "element" && node.tagName === "table") {
+      return {
+        type: "element",
+        tagName: "div",
+        properties: { className: ["table-wrap"] },
+        children: [node],
+      };
     }
   };
 
-  return rewrite;
+  return (tree) => {
+    rewrite(tree);
+    return tree;
+  };
 }
 
 // https://astro.build/config
