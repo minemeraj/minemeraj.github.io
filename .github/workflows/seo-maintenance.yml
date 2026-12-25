@@ -1,0 +1,48 @@
+name: SEO maintenance
+
+on:
+  schedule:
+    # Weekly, Monday 05:23 UTC.
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-maintenance
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    name: IndexNow sitemap submission
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit sitemap URLs to IndexNow
+        # jtprogru/indexnow v0.7.2, pinned by commit.
+        uses: jtprogru/indexnow@e4d2007b9d3d724c14c415b86fcbf162dd78646c
+        with:
+          # IndexNow keys are public; the hosted key file is part of the site.
+          key: 4f8c2a7d9b1e6f30a5d4c8e2b7f1a903
+          host: shahriarrobbani.com
+          key-location: https://shahriarrobbani.com/4f8c2a7d9b1e6f30a5d4c8e2b7f1a903.txt
+          sitemap: https://shahriarrobbani.com/sitemap-index.xml
+
+  link-check:
+    name: Internal link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check links listed in the sitemap
+        # JustinBeckwith/linkinator-action v2.5.0, pinned by commit.
+        uses: JustinBeckwith/linkinator-action@12f7a61a56e5e75d659f0dfd6357e2d852ede281
+        with:
+          paths: https://shahriarrobbani.com/
+          sitemapUrl: https://shahriarrobbani.com/sitemap-0.xml
+          concurrency: "4"
+          recurse: "true"
+          retry: "true"
+          retryErrors: "true"
+          timeout: "30000"
+          requireHttps: "error"
+          # Check internal links only; external sites block bots and rate-limit.
+          linksToSkip: '^mailto: ^https?://(?!shahriarrobbani\.com(?:/|$))'

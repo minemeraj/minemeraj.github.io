@@ -36,7 +36,8 @@ Scope: `C:\workspaces\Blog\portfolio`. The site is a bilingual personal consulta
 | Localization | English root + German `/de`; shared page components and localized content collections; localized RSS, sitemap, Markdown, `llms.txt`, search, images |
 | Discovery scripts | Render skills from templates; generate localized `llms.txt`/`llms-full.txt`; build search index for EN/DE |
 | Worker | Markdown negotiation, search with German tokenization, contact endpoint with validation/honeypot/origin check/provider enforcement |
-| Analytics | Cloudflare Web Analytics token configured in `src/config/config.json` and loaded in `Base.astro`; privacy policy updated in EN/DE |
+| Analytics | Cloudflare Web Analytics token configured in `src/config/config.json` and loaded in `Base.astro`; Analytics Engine binding `ANALYTICS` writes aggregate search, Markdown, contact, and 404 events; privacy policy updated in EN/DE |
+| SEO maintenance | Scheduled GitHub Actions workflow `seo-maintenance.yml` submits IndexNow sitemap and checks internal links using pinned maintained actions |
 
 ## External / Manual Inputs
 

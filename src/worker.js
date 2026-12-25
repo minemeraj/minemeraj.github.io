@@ -50,6 +50,49 @@ function plainTitle(value = "") {
   return String(value).replace(/\s+/g, " ").trim();
 }
 
+// Analytics Engine event schema:
+// index1=event; blob1=event, blob2=path, blob3=query, blob4=source,
+// blob5=user-agent, blob6=locale; double1=result count, double2=status.
+// Never log names, email addresses, messages, or IP addresses here.
+function analyticsText(value = "", maxLength = 256) {
+  return String(value).replace(/\s+/g, " ").trim().slice(0, maxLength);
+}
+
+function writeEvent(
+  env,
+  {
+    event,
+    path = "",
+    query = "",
+    source = "",
+    userAgent = "",
+    locale = "",
+    results = 0,
+    status = 0,
+  },
+) {
+  if (!env?.ANALYTICS || typeof env.ANALYTICS.writeDataPoint !== "function") {
+    return;
+  }
+
+  try {
+    env.ANALYTICS.writeDataPoint({
+      indexes: [analyticsText(event, 96) || "event"],
+      blobs: [
+        analyticsText(event, 64),
+        analyticsText(path, 256),
+        analyticsText(query, 256),
+        analyticsText(source, 64),
+        analyticsText(userAgent, 256),
+        analyticsText(locale, 16),
+      ],
+      doubles: [Number.isFinite(results) ? results : 0, Number.isFinite(status) ? status : 0],
+    });
+  } catch {
+    // Analytics must never break a request.
+  }
+}
+
 function tokenize(value = "") {
   return String(value)
     .toLowerCase()
@@ -264,6 +307,16 @@ async function handleSearch(request, url, env) {
       score,
     }));
 
+  writeEvent(env, {
+    event: "search",
+    path: SEARCH_PATH,
+    query,
+    source: wantsJson ? "search-json" : "search-markdown",
+    userAgent: request.headers.get("User-Agent") || "",
+    results: ranked.length,
+    status: 200,
+  });
+
   if (wantsJson) {
     headers.set("Content-Type", "application/json; charset=utf-8");
     return new Response(
@@ -357,6 +410,15 @@ async function serveMarkdown(request, env, mdPath, origin) {
   headers.set("Content-Type", "text/markdown; charset=utf-8");
   headers.set("Content-Location", mdPath);
   headers.set("X-Markdown-Tokens", String(Math.ceil(body.length / 4)));
+  writeEvent(env, {
+    event: "markdown",
+    path: new URL(request.url).pathname,
+    source: "negotiated",
+    userAgent: request.headers.get("User-Agent") || "",
+    results: 1,
+    status: 200,
+  });
+
   const response = new Response(request.method === "HEAD" ? null : body, {
     status: 200,
     headers,
@@ -514,8 +576,27 @@ async function handleContact(request, url, env) {
       );
     }
   } catch {
+    writeEvent(env, {
+      event: "contact",
+      path: url.pathname,
+      source: wantsHtml ? "contact-html" : "contact-json",
+      userAgent: request.headers.get("User-Agent") || "",
+      locale,
+      results: 0,
+      status: 502,
+    });
     return contactJson({ ok: false, error: "Contact delivery failed." }, 502);
   }
+
+  writeEvent(env, {
+    event: "contact",
+    path: url.pathname,
+    source: wantsHtml ? "contact-html" : "contact-json",
+    userAgent: request.headers.get("User-Agent") || "",
+    locale,
+    results: 1,
+    status: 200,
+  });
 
   if (wantsHtml) {
     const target = locale === "de" ? "/de/contact" : "/contact";
@@ -555,6 +636,14 @@ async function handleRequest(request, env) {
   if (pathname.endsWith(".md")) {
     const asset = await fetchAsset(request, env, pathname);
     if (asset.ok) {
+      writeEvent(env, {
+        event: "markdown",
+        path: pathname,
+        source: "direct-md",
+        userAgent: request.headers.get("User-Agent") || "",
+        results: 1,
+        status: 200,
+      });
       const response = finalize(asset, {
         origin: url.origin,
         vary: true,
@@ -581,6 +670,16 @@ async function handleRequest(request, env) {
   const isHtml =
     (response.headers.get("Content-Type") || "").includes("text/html") ||
     isPagePath(pathname);
+  if (response.status === 404 && isPagePath(pathname)) {
+    writeEvent(env, {
+      event: "not_found",
+      path: pathname,
+      source: "page",
+      userAgent: request.headers.get("User-Agent") || "",
+      results: 0,
+      status: 404,
+    });
+  }
   const contentType =
     pathname === "/.well-known/api-catalog"
       ? "application/linkset+json; charset=utf-8"

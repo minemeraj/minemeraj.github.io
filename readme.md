@@ -197,4 +197,4 @@ Then check:
 
 Built on the MIT-licensed [Astroplate](https://github.com/zeon-studio/astroplate) template. The original template demo assets and The Weekend Projects branding have been replaced with personal Shahriar Robbani content, SVG covers, and bilingual pages.
 
-See `docs/configuration-audit.md`, `docs/architecture-decisions.md`, `docs/article-workflow.md`, `docs/article-audit.md`, and `docs/aeo-baseline.md` for more detail.
+See `docs/configuration-audit.md`, `docs/architecture-decisions.md`, `docs/article-workflow.md`, `docs/article-audit.md`, `docs/aeo-baseline.md`, and `docs/analytics-engine.md` for more detail.

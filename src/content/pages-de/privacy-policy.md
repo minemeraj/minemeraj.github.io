@@ -19,6 +19,8 @@ Die Website speichert deine Einstellung für helles oder dunkles Design in deine
 
 Die Website verwendet Cloudflare Web Analytics, um aggregierte Seitenaufrufe und Verweisquellen zu verstehen. Cloudflare Web Analytics verwendet keine Cookies oder localStorage und erstellt keine Fingerabdrücke einzelner Besucher. Ich nutze die Analyse nicht, um dich zu identifizieren.
 
+Suchanfragen an den Agenten-Suchendpunkt und Abrufe von Markdown-Seiten können als aggregierte Ereignisse erfasst werden, um Inhaltsbedarf und Crawler-Aktivität zu verstehen. Diese Ereignisaufzeichnungen enthalten keine Namen, E-Mail-Adressen oder IP-Adressen.
+
 ## Dienstleister
 
 Die Website wird bei Cloudflare gehostet. Kontaktformular-Nachrichten werden von einem Cloudflare Worker verarbeitet und über Cloudflare Email Service zugestellt. Cloudflare Web Analytics erfasst aggregierte Seitenaufrufe ohne Cookies oder dauerhafte clientseitige Kennungen. Cloudflare kann technische Daten wie deine IP-Adresse und Browserinformationen verarbeiten, soweit dies für den Betrieb dieser Dienste erforderlich ist.

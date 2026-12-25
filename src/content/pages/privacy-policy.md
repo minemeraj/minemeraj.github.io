@@ -19,6 +19,8 @@ The site stores your light or dark theme preference in your browser so the site 
 
 The site uses Cloudflare Web Analytics to understand aggregate page traffic and referring sources. Cloudflare Web Analytics does not use cookies or localStorage and does not fingerprint individual visitors. I do not use analytics to identify you.
 
+Search queries sent to the agent search endpoint and Markdown page requests may be recorded as aggregate events to understand content demand and crawler activity. These event records do not include names, email addresses, or IP addresses.
+
 ## Service providers
 
 The site is hosted on Cloudflare. Contact form submissions are processed by a Cloudflare Worker and delivered through Cloudflare Email Service. Cloudflare Web Analytics records aggregate page views without cookies or persistent client-side identifiers. Cloudflare may process technical data such as your IP address and browser information as needed to run these services.
