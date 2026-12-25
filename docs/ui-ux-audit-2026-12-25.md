@@ -610,9 +610,13 @@ and dark mode at phone, tablet, laptop, desktop, and ultrawide widths.
   targets, under-8px header gaps, clipped text, broken images, or small body
   text. The related-posts Bootstrap row keeps its 12px negative gutter; it
   does not widen the page.
-- Impeccable `detect` at 320, 390, 768, 1024, and 1440 on home, blog, German
-  topics, German home/contact, topics, courses, migration article, consulting,
-  projects, expertise, and contact: 0 hard findings.
+- Impeccable `detect` at 320, 390, 768, 1024, and 1440 on home, consulting,
+  projects, expertise, contact, and the CycloneDX article: 0 hard findings
+  after the container fix. Extended passes on blog, German pages, topics,
+  courses, and the migration article found two hard findings on `/blog`
+  (skipped heading, long intro line); both were fixed and static heading-order
+  checks report 0 skips. The final 12-page re-run timed out at 600s before
+  finishing every page/viewport combination.
 - Search modal checked at 320, 390, and 1024: lazy index, 15 results, arrow
   selection, body scroll lock, focus restore.
 
