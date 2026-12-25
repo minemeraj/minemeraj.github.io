@@ -26,24 +26,19 @@ export interface HomeContent {
   latestTitle: string;
   latestText: string;
   latestAll: string;
-  consultingTitle: string;
-  consultingText: string;
-  consultingCta: string;
-  consultingMore: string;
 }
 
 export const homeContent: Localized<HomeContent> = {
   en: {
-    metaTitle: "Shahriar Robbani | Software Engineering Consultant",
+    metaTitle: "Spring Boot Upgrades & CVE Fixes | Shahriar Robbani",
     metaDescription:
-      "Independent software engineering consulting by Shahriar Robbani: architecture reviews, Java, Spring Boot, AI integration, and software supply chain security.",
-    heroTitle:
-      "Software architecture and secure delivery for Java and Spring Boot teams",
+      "Independent Java consultant. I upgrade Spring Boot applications after free security support ends and fix known vulnerabilities with pull requests, tests and a report.",
+    heroTitle: "Spring Boot upgraded. Vulnerabilities fixed. With proof.",
     heroStandfirst:
-      "I'm Shahriar Robbani, an independent software engineering consultant. I help teams review complex systems, assess practical AI integration, and turn dependency and vulnerability data into repeatable engineering workflows.",
-    primaryCta: "Discuss a project",
-    secondaryCta: "View projects",
-    articlesCta: "Read articles",
+      "Independent Java consultant. I upgrade Spring Boot applications whose free security support has ended, and fix known vulnerabilities with pull requests, tests and a before/after report.",
+    primaryCta: "Book a free 30-minute build-file check",
+    secondaryCta: "View My Work",
+    articlesCta: "Read My Articles",
     heroFactLabel: "Public demo evidence",
     heroFactValue: "9 → 0",
     heroFactNote:
@@ -65,23 +60,17 @@ export const homeContent: Localized<HomeContent> = {
     latestText:
       "Hands-on engineering notes, all based on working examples and reproducible commands.",
     latestAll: "All articles",
-    consultingTitle: "Practical help on focused engineering problems",
-    consultingText:
-      "Architecture reviews, AI integration assessments, vulnerability-management workflows and implementation reviews — scoped as focused engagements alongside my full-time work.",
-    consultingCta: "Discuss a project",
-    consultingMore: "View consulting",
   },
   de: {
-    metaTitle: "Shahriar Robbani | Software- und Technologieberatung",
+    metaTitle: "Spring Boot Upgrade & CVE-Fixes | Shahriar Robbani",
     metaDescription:
-      "Unabhängige Software- und Technologieberatung von Shahriar Robbani: Architektur-Reviews, Java, Spring Boot, KI-Integration und Software-Lieferkettensicherheit.",
-    heroTitle:
-      "Softwarearchitektur und sichere Auslieferung für Java- und Spring-Boot-Teams",
+      "Unabhängiger Java-Berater. Ich aktualisiere Spring-Boot-Anwendungen nach dem OSS-Support-Ende und behebe bekannte Schwachstellen mit Pull Requests, Tests und Nachweis.",
+    heroTitle: "Spring Boot aktualisiert. Schwachstellen behoben. Mit Nachweis.",
     heroStandfirst:
-      "Ich bin Shahriar Robbani, unabhängiger Berater für Software Engineering. Ich helfe Teams, komplexe Systeme zu prüfen, KI-Integrationen praktisch zu bewerten und Abhängigkeits- und Schwachstellendaten in wiederholbare Engineering-Workflows zu überführen.",
-    primaryCta: "Projekt besprechen",
-    secondaryCta: "Projekte ansehen",
-    articlesCta: "Artikel lesen",
+      "Unabhängiger Java-Berater. Ich aktualisiere Spring-Boot-Anwendungen, deren kostenloser Sicherheitssupport ausgelaufen ist, und behebe bekannte Schwachstellen mit Pull Requests, Tests und einem Vorher/Nachher-Bericht.",
+    primaryCta: "Kostenlosen 30-Minuten-Check anfragen",
+    secondaryCta: "Meine Arbeit ansehen",
+    articlesCta: "Meine Artikel lesen",
     heroFactLabel: "Öffentliche Demo-Evidenz",
     heroFactValue: "9 → 0",
     heroFactNote:
@@ -103,11 +92,208 @@ export const homeContent: Localized<HomeContent> = {
     latestText:
       "Praxisnahe Engineering-Notizen, alle auf lauffähigen Beispielen und reproduzierbaren Befehlen aufgebaut.",
     latestAll: "Alle Artikel",
-    consultingTitle: "Praktische Unterstützung bei fokussierten Engineering-Problemen",
-    consultingText:
-      "Architektur-Reviews, Bewertungen von KI-Integrationen, Workflows für Schwachstellenmanagement und Reviews von Umsetzungen – als fokussierte Engagements neben meiner Festanstellung.",
-    consultingCta: "Projekt besprechen",
-    consultingMore: "Beratung ansehen",
+  },
+};
+
+export interface OfferContent {
+  badge?: string;
+  title: string;
+  scope?: string;
+  audience?: string;
+  summary?: string;
+  deliverablesTitle?: string;
+  deliverables?: string[];
+  firstStepTitle?: string;
+  firstStep?: string;
+  pricing?: string;
+  note?: string;
+}
+
+export interface SupportStatusContent {
+  title: string;
+  asOfLabel: string;
+  asOf: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  branchLabel: string;
+  endOfSupportLabel: string;
+  rows: { branch: string; endOfOssSupport: string }[];
+  note: string;
+}
+
+export interface OffersContent {
+  sectionTitle: string;
+  sectionIntro: string;
+  primaryBadge: string;
+  offers: OfferContent[];
+  supportStatus: SupportStatusContent;
+  moreServicesLabel: string;
+  moreServicesText: string;
+  moreServicesLinkLabel: string;
+  primaryCta: string;
+  availabilityNote: string;
+  serviceSchemaName: string;
+  serviceSchemaDescription: string;
+}
+
+const verifiedSpringBootSupportRows = [
+  { branch: "4.2.x", endOfOssSupport: "2027-12" },
+  { branch: "4.1.x", endOfOssSupport: "2027-07" },
+  { branch: "4.0.x", endOfOssSupport: "2026-12" },
+  { branch: "3.5.x", endOfOssSupport: "2026-06" },
+  { branch: "3.4.x", endOfOssSupport: "2025-12" },
+  { branch: "3.3.x", endOfOssSupport: "2025-06" },
+  { branch: "2.7.x", endOfOssSupport: "2023-06" },
+];
+
+export const offersContent: Localized<OffersContent> = {
+  en: {
+    sectionTitle: "What I offer",
+    sectionIntro:
+      "Focused, fixed-scope sprints for Java teams that need a working result, not a slide deck.",
+    primaryBadge: "Main offer",
+    offers: [
+      {
+        title: "Spring Boot Upgrade & CVE Fix Sprint",
+        audience:
+          "For teams on Spring Boot versions whose free (OSS) security support has ended or is ending.",
+        summary:
+          "Upgrade (e.g. 2.7 → 3.x/4.x, Java 17+, javax → jakarta) and fix known vulnerabilities.",
+        deliverablesTitle: "Deliverables",
+        deliverables: [
+          "Pull requests on your CI",
+          "Passing tests",
+          "Before/after vulnerability report (OSV-Scanner/CycloneDX)",
+          "Note on remaining risks",
+        ],
+        firstStepTitle: "Free first step",
+        firstStep:
+          "30-minute build-file check: send your pom.xml or build.gradle and get a one-page reply with version, support status, upgrade path and risks.",
+        pricing: "Fixed price per application, agreed after the check.",
+        note: "I do not promise zero vulnerabilities.",
+      },
+      {
+        title: "CRA Reporting-Readiness Sprint",
+        scope: "About 2 weeks, fixed scope",
+        summary: "Technical readiness for CRA vulnerability reporting.",
+        deliverablesTitle: "Scope",
+        deliverables: [
+          "SBOM pipeline (CycloneDX)",
+          "Vulnerability intake: security.txt, disclosure policy, triage workflow",
+          "24-hour reporting runbook with one tabletop exercise",
+          "Short roadmap",
+        ],
+        note: "Technical readiness only. No legal advice, no certification.",
+      },
+      {
+        title: "AI Pilot for existing applications",
+        scope: "On request · 2-3 weeks · one narrow use case · fixed price",
+        summary: "A controlled pilot inside an existing application.",
+        deliverablesTitle: "Guardrails",
+        deliverables: [
+          "Read-only first",
+          "Human approval before the AI changes, sends or deletes anything",
+          "Agreed data boundaries",
+          "EU-hosted models where personal data is involved",
+          "Working demo promised, not a business result",
+        ],
+      },
+    ],
+    supportStatus: {
+      title: "Spring Boot support status",
+      asOfLabel: "As of",
+      asOf: "2026-12-26",
+      sourceLabel: "Source: spring.io — Spring Boot support",
+      sourceUrl: "https://spring.io/projects/spring-boot#support",
+      branchLabel: "Branch",
+      endOfSupportLabel: "End of OSS support",
+      rows: verifiedSpringBootSupportRows,
+      note: "Only dates from the spring.io support table.",
+    },
+    moreServicesLabel: "More services",
+    moreServicesText:
+      "Architecture reviews, AI integration assessments, vulnerability-management workflows and implementation reviews on request.",
+    moreServicesLinkLabel: "View consulting",
+    primaryCta: "Book a free 30-minute build-file check",
+    availabilityNote:
+      "I take on selected engagements alongside my full-time employment. I reply within 2 working days.",
+    serviceSchemaName: "Spring Boot Upgrade & CVE Fix Sprint",
+    serviceSchemaDescription:
+      "Spring Boot upgrades, known vulnerability fixes, and technical CRA reporting-readiness support for Java teams.",
+  },
+  de: {
+    sectionTitle: "Was ich anbiete",
+    sectionIntro:
+      "Fokussierte Sprints mit festem Umfang für Java-Teams, die ein funktionierendes Ergebnis brauchen – keine Präsentation.",
+    primaryBadge: "Hauptangebot",
+    offers: [
+      {
+        title: "Spring Boot Upgrade- & CVE-Fix-Sprint",
+        audience:
+          "Für Teams, deren Spring-Boot-Versionen keinen kostenlosen Sicherheitssupport (OSS) mehr haben oder deren Support ausläuft.",
+        summary:
+          "Upgrade (z. B. 2.7 → 3.x/4.x, Java 17+, javax → jakarta) und Behebung bekannter Schwachstellen.",
+        deliverablesTitle: "Ergebnisse",
+        deliverables: [
+          "Pull Requests in Ihrer CI",
+          "Tests laufen durch",
+          "Vorher/Nachher-Bericht zu Schwachstellen (OSV-Scanner/CycloneDX)",
+          "Hinweis auf verbleibende Risiken",
+        ],
+        firstStepTitle: "Kostenloser erster Schritt",
+        firstStep:
+          "30-minütiger Build-Datei-Check: Sie senden pom.xml oder build.gradle und erhalten eine einseitige Rückmeldung zu Version, Support-Status, Upgrade-Pfad und Risiken.",
+        pricing: "Festpreis pro Anwendung, vereinbart nach dem Check.",
+        note: "Ich verspreche keine null Schwachstellen.",
+      },
+      {
+        title: "CRA-Reporting-Readiness-Sprint",
+        scope: "Etwa 2 Wochen, fester Umfang",
+        summary: "Technische Vorbereitung auf die Meldeabläufe der CRA.",
+        deliverablesTitle: "Umfang",
+        deliverables: [
+          "SBOM-Pipeline (CycloneDX)",
+          "Schwachstellen-Eingang: security.txt, Offenlegungsrichtlinie, Triage-Workflow",
+          "24-Stunden-Melderunbook mit einer Tabletop-Übung",
+          "Kurze Roadmap",
+        ],
+        note: "Nur technische Vorbereitung. Keine Rechtsberatung, keine Zertifizierung.",
+      },
+      {
+        title: "KI-Pilot für bestehende Anwendungen",
+        scope: "Auf Anfrage · 2–3 Wochen · ein eng abgegrenzter Use Case · Festpreis",
+        summary: "Ein kontrollierter Pilot in einer bestehenden Anwendung.",
+        deliverablesTitle: "Leitplanken",
+        deliverables: [
+          "Zuerst nur lesend",
+          "Menschliche Freigabe, bevor die KI etwas ändert, versendet oder löscht",
+          "Vereinbarte Datengrenzen",
+          "EU-gehostete Modelle, wenn personenbezogene Daten betroffen sind",
+          "Funktionierende Demo zugesagt, kein Geschäftsergebnis",
+        ],
+      },
+    ],
+    supportStatus: {
+      title: "Spring-Boot-Supportstatus",
+      asOfLabel: "Stand",
+      asOf: "2026-12-26",
+      sourceLabel: "Quelle: spring.io — Spring Boot Support",
+      sourceUrl: "https://spring.io/projects/spring-boot#support",
+      branchLabel: "Zweig",
+      endOfSupportLabel: "Ende des OSS-Supports",
+      rows: verifiedSpringBootSupportRows,
+      note: "Nur Daten aus der Support-Tabelle von spring.io.",
+    },
+    moreServicesLabel: "Weitere Leistungen",
+    moreServicesText:
+      "Architektur-Reviews, Bewertungen von KI-Integrationen, Schwachstellenmanagement-Workflows und Reviews von Umsetzungen auf Anfrage.",
+    moreServicesLinkLabel: "Beratung ansehen",
+    primaryCta: "Kostenlosen 30-Minuten-Check anfragen",
+    availabilityNote:
+      "Ich übernehme ausgewählte Projekte neben meiner Festanstellung. Ich antworte innerhalb von 2 Werktagen.",
+    serviceSchemaName: "Spring Boot Upgrade- & CVE-Fix-Sprint",
+    serviceSchemaDescription:
+      "Spring-Boot-Upgrades, Behebung bekannter Schwachstellen und technische CRA-Meldebereitschaft für Java-Teams.",
   },
 };
 
@@ -374,70 +560,34 @@ export interface ConsultingContent {
   metaDescription: string;
   title: string;
   intro: string;
-  engagementsTitle: string;
-  engagementsIntro: string;
-  engagements: string[];
-  assessmentTitle: string;
-  assessmentSummary: string;
-  assessmentSteps: string[];
-  assessmentNote: string;
-  availabilityTitle: string;
-  availabilityText: string;
   limitsTitle: string;
   limitsText: string;
   faqs: FaqItem[];
   ctaTitle: string;
   ctaText: string;
-  ctaButton: string;
 }
 
 export const consultingContent: Localized<ConsultingContent> = {
   en: {
-    metaTitle: "Software Engineering Consulting | Shahriar Robbani",
+    metaTitle: "Spring Boot Upgrade, CVE Fix & CRA Readiness | Shahriar Robbani",
     metaDescription:
-      "Independent software engineering consulting for architecture reviews, AI integration assessments, vulnerability-management workflows, SBOM and CI/CD automation.",
-    title: "Practical Engineering Support for Complex Software Problems",
+      "Independent Java consulting for Spring Boot upgrades, known CVE fixes and CRA reporting readiness, with pull requests, tests and before/after evidence.",
+    title: "Spring Boot upgrades, CVE fixes and CRA reporting readiness",
     intro:
-      "I am Shahriar Robbani, an independent software engineering and technology consultant. I help teams reason about complex software systems and turn unclear engineering problems into concrete, workable next steps.",
-    engagementsTitle: "Focused engagements",
-    engagementsIntro:
-      "I can discuss focused engagements involving:",
-    engagements: [
-      "Software architecture reviews",
-      "AI integration assessments",
-      "Vulnerability-management workflows",
-      "SBOM and CI/CD automation",
-      "Technical implementation reviews",
-    ],
-    assessmentTitle: "Software Vulnerability Readiness Assessment",
-    assessmentSummary:
-      "A proposed technical assessment for teams that need a clearer view of how they inventory dependencies, detect vulnerabilities, triage findings and verify remediation.",
-    assessmentSteps: [
-      "Review dependency inventory and SBOM generation.",
-      "Evaluate vulnerability detection workflows.",
-      "Review engineering triage and remediation processes.",
-      "Assess CI/CD integration.",
-      "Identify technical gaps and priorities.",
-      "Deliver actionable recommendations.",
-    ],
-    assessmentNote:
-      "Scope, deliverables and timing are agreed in a short proposal before work begins. No pricing is published here, and this assessment is not legal advice or a compliance certification.",
-    availabilityTitle: "Availability",
-    availabilityText:
-      "I take on selected, focused engagements alongside my full-time employment. I do not offer 24/7 availability or emergency security incident response.",
+      "I am Shahriar Robbani, an independent Java consultant. I help teams upgrade Spring Boot applications after free security support ends, fix known vulnerabilities with pull requests and tests, and prepare technical CRA reporting workflows. I work alongside my full-time employment and reply within 2 working days.",
     limitsTitle: "Clear boundaries",
     limitsText:
       "Consulting covers technical engineering work. It does not provide legal advice, CRA compliance certification, or emergency incident-response services. CRA-related work is technical readiness support only.",
     faqs: [
       {
-        question: "How does an engagement start?",
+        question: "How does the free 30-minute build-file check work?",
         answer:
-          "We start with a short conversation about your goal, constraints and timeline. If there is a fit, you receive a short proposal describing scope, deliverables and schedule. Work begins after that scope is agreed.",
+          "Send your pom.xml or build.gradle. I reply within 2 working days with a one-page summary: Spring Boot version, OSS support status, upgrade path and key risks. There is no obligation to continue.",
       },
       {
         question: "Do you work remotely?",
         answer:
-          "Yes. Reviews, assessments and implementation work are delivered remotely. Working rhythm, checkpoints and handover materials are agreed in the proposal.",
+          "Yes. Upgrades, reviews and implementation work are delivered remotely. Working rhythm, checkpoints and handover materials are agreed in the proposal.",
       },
       {
         question: "Do you provide CRA compliance certification or legal advice?",
@@ -445,62 +595,35 @@ export const consultingContent: Localized<ConsultingContent> = {
           "No. My work is technical engineering support for dependency inventory, vulnerability management and remediation evidence. Legal interpretation and formal compliance decisions remain with your legal and compliance owners.",
       },
       {
-        question: "Can you help with AI integration?",
+        question: "Can you promise zero vulnerabilities or a business result for an AI pilot?",
         answer:
-          "I can assess architecture, integration points, evaluation needs and operational risks for AI initiatives. I present this as an assessment of engineering feasibility and risks, not as a promise of a particular business outcome.",
+          "No. I fix known vulnerabilities within the agreed scope and document remaining risks. An AI pilot is judged on a working demo, not a promised business outcome.",
       },
     ],
-    ctaTitle: "Let's talk about the problem you need to solve.",
+    ctaTitle: "Ready for a build-file check?",
     ctaText:
-      "Tell me what you are building, what is getting in the way, and what a good outcome looks like. I will reply with honest next steps.",
-    ctaButton: "Discuss a project",
+      "Send your pom.xml or build.gradle and tell me which application is affected. I reply within 2 working days.",
   },
   de: {
-    metaTitle: "Software- und Technologieberatung | Shahriar Robbani",
+    metaTitle: "Spring-Boot-Beratung: Upgrade & CVE-Fixes | Shahriar Robbani",
     metaDescription:
-      "Unabhängige Software-Engineering-Beratung für Architektur-Reviews, Bewertung von KI-Integrationen, Schwachstellenmanagement, SBOM und CI/CD.",
-    title: "Praktische Engineering-Unterstützung für komplexe Softwareprobleme",
+      "Unabhängige Java-Beratung für Spring-Boot-Upgrades, bekannte CVE-Fixes und technische CRA-Meldebereitschaft – mit Pull Requests, Tests und Vorher/Nachher-Nachweis.",
+    title: "Spring-Boot-Upgrades, CVE-Fixes und CRA-Meldebereitschaft",
     intro:
-      "Ich bin Shahriar Robbani, unabhängiger Berater für Software Engineering und Technologie. Ich helfe Teams, komplexe Softwaresysteme zu durchdenken und unklare Engineering-Probleme in konkrete, umsetzbare nächste Schritte zu überführen.",
-    engagementsTitle: "Fokussierte Engagements",
-    engagementsIntro:
-      "Ich kann fokussierte Engagements zu folgenden Themen besprechen:",
-    engagements: [
-      "Reviews von Softwarearchitekturen",
-      "Bewertungen von KI-Integrationen",
-      "Workflows für Schwachstellenmanagement",
-      "SBOM- und CI/CD-Automatisierung",
-      "Reviews technischer Umsetzungen",
-    ],
-    assessmentTitle: "Software Vulnerability Readiness Assessment",
-    assessmentSummary:
-      "Eine vorgeschlagene technische Bewertung für Teams, die einen klareren Überblick darüber brauchen, wie sie Abhängigkeiten inventarisieren, Schwachstellen erkennen, Befunde triagieren und Behebungen überprüfen.",
-    assessmentSteps: [
-      "Abhängigkeitsinventar und SBOM-Erzeugung prüfen.",
-      "Workflows zur Schwachstellenerkennung bewerten.",
-      "Technische Triage- und Behebungsprozesse prüfen.",
-      "CI/CD-Integration bewerten.",
-      "Technische Lücken und Prioritäten identifizieren.",
-      "Umsetzbare Empfehlungen liefern.",
-    ],
-    assessmentNote:
-      "Umfang, Ergebnisse und Zeitplan werden vor Beginn in einem kurzen Angebot abgestimmt. Hier werden keine Preise veröffentlicht; diese Bewertung ist keine Rechtsberatung und keine Konformitätszertifizierung.",
-    availabilityTitle: "Verfügbarkeit",
-    availabilityText:
-      "Ich übernehme ausgewählte, fokussierte Engagements neben meiner Festanstellung. Ich biete keine 24/7-Erreichbarkeit und keine Notfall-Soforthilfe bei Sicherheitsvorfällen an.",
+      "Ich bin Shahriar Robbani, unabhängiger Java-Berater. Ich unterstütze Teams bei Spring-Boot-Upgrades nach dem Ende des kostenlosen Sicherheitssupports, behebe bekannte Schwachstellen mit Pull Requests und Tests und bereite technische CRA-Meldeabläufe vor. Ich arbeite neben meiner Festanstellung und antworte innerhalb von 2 Werktagen.",
     limitsTitle: "Klare Grenzen",
     limitsText:
       "Die Beratung umfasst technische Engineering-Arbeit. Sie beinhaltet keine Rechtsberatung, keine CRA-Konformitätszertifizierung und keine Notfall-Soforthilfe bei Sicherheitsvorfällen. CRA-bezogene Arbeit ist ausschließlich technische Vorbereitungsunterstützung.",
     faqs: [
       {
-        question: "Wie beginnt eine Zusammenarbeit?",
+        question: "Wie läuft der kostenlose 30-minütige Build-Datei-Check ab?",
         answer:
-          "Wir starten mit einem kurzen Gespräch über Ihr Ziel, Ihre Rahmenbedingungen und Ihren Zeitplan. Wenn es passt, erhalten Sie ein kurzes Angebot mit Umfang, Ergebnissen und Ablauf. Die Arbeit beginnt, sobald der Umfang abgestimmt ist.",
+          "Sie senden pom.xml oder build.gradle. Ich antworte innerhalb von 2 Werktagen mit einer einseitigen Zusammenfassung: Spring-Boot-Version, OSS-Supportstatus, Upgrade-Pfad und wichtigste Risiken. Eine weitere Zusammenarbeit ist optional.",
       },
       {
         question: "Arbeiten Sie remote?",
         answer:
-          "Ja. Reviews, Bewertungen und Umsetzungsarbeiten finden remote statt. Arbeitsrhythmus, Checkpoints und Übergabeunterlagen werden im Angebot abgestimmt.",
+          "Ja. Upgrades, Reviews und Umsetzungsarbeiten finden remote statt. Arbeitsrhythmus, Checkpoints und Übergabeunterlagen werden im Angebot abgestimmt.",
       },
       {
         question: "Bieten Sie CRA-Konformitätszertifizierung oder Rechtsberatung an?",
@@ -508,15 +631,14 @@ export const consultingContent: Localized<ConsultingContent> = {
           "Nein. Meine Arbeit ist technische Engineering-Unterstützung für Abhängigkeitsinventar, Schwachstellenmanagement und Behebungsevidenz. Rechtliche Bewertung und formale Compliance-Entscheidungen bleiben bei Ihren Rechts- und Compliance-Verantwortlichen.",
       },
       {
-        question: "Können Sie bei KI-Integrationen helfen?",
+        question: "Können Sie null Schwachstellen oder ein Geschäftsergebnis für einen KI-Piloten zusagen?",
         answer:
-          "Ich kann Architektur, Integrationspunkte, Evaluierungsbedarf und Betriebsrisiken von KI-Initiativen bewerten. Ich verstehe das als Bewertung der technischen Machbarkeit und Risiken, nicht als Zusage eines bestimmten Geschäftsergebnisses.",
+          "Nein. Ich behebe bekannte Schwachstellen im vereinbarten Umfang und dokumentiere verbleibende Risiken. Ein KI-Pilot wird an einer funktionierenden Demo gemessen, nicht an einem zugesagten Geschäftsergebnis.",
       },
     ],
-    ctaTitle: "Sprechen wir über das Problem, das Sie lösen müssen.",
+    ctaTitle: "Bereit für den Build-Datei-Check?",
     ctaText:
-      "Erzählen Sie mir, was Sie bauen, was Sie ausbremst und wie ein gutes Ergebnis aussieht. Ich antworte mit ehrlichen nächsten Schritten.",
-    ctaButton: "Projekt besprechen",
+      "Senden Sie pom.xml oder build.gradle und nennen Sie die betroffene Anwendung. Ich antworte innerhalb von 2 Werktagen.",
   },
 };
 
@@ -545,7 +667,7 @@ export const contactPageContent: Localized<{
       "Contact Shahriar Robbani about consulting inquiries, technical collaboration, speaking or workshops, or questions about published work.",
     title: "Discuss a project",
     intro:
-      "Use the form for consulting inquiries, technical collaboration, speaking or workshop requests, or questions about published work. Share your goal, context and timeline; I will reply when I can.",
+      "Use the form for consulting inquiries, technical collaboration, speaking or workshop requests, or questions about published work. Share your goal, context and timeline; I reply within 2 working days.",
     topicsLabel: "What is this about?",
     topics: {
       consulting: "Consulting inquiry",
@@ -560,7 +682,7 @@ export const contactPageContent: Localized<{
       message: "Message",
       send: "Send message",
       sending: "Sending...",
-      success: "Thank you. Your message has been sent. I will reply when I can.",
+      success: "Thank you. Your message has been sent. I will reply within 2 working days.",
       error: "The message could not be sent. Please try again later.",
     },
     errors: {
@@ -585,7 +707,7 @@ export const contactPageContent: Localized<{
       "Kontakt zu Shahriar Robbani: Beratungsanfragen, technische Zusammenarbeit, Vorträge oder Workshops sowie Fragen zu veröffentlichten Arbeiten.",
     title: "Projekt besprechen",
     intro:
-      "Nutzen Sie das Formular für Beratungsanfragen, technische Zusammenarbeit, Vorträge oder Workshops oder Fragen zu veröffentlichten Arbeiten. Nennen Sie Ziel, Kontext und Zeitrahmen; ich antworte, sobald ich kann.",
+      "Nutzen Sie das Formular für Beratungsanfragen, technische Zusammenarbeit, Vorträge oder Workshops oder Fragen zu veröffentlichten Arbeiten. Nennen Sie Ziel, Kontext und Zeitrahmen; ich antworte innerhalb von 2 Werktagen.",
     topicsLabel: "Worum geht es?",
     topics: {
       consulting: "Beratungsanfrage",
@@ -600,7 +722,7 @@ export const contactPageContent: Localized<{
       message: "Nachricht",
       send: "Nachricht senden",
       sending: "Wird gesendet...",
-      success: "Vielen Dank. Ihre Nachricht wurde gesendet. Ich antworte, sobald ich kann.",
+      success: "Vielen Dank. Ihre Nachricht wurde gesendet. Ich antworte innerhalb von 2 Werktagen.",
       error: "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
     },
     errors: {

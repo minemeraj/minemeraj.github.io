@@ -27,11 +27,12 @@ export const ui = {
       authorBioSentence: `I publish technical articles and project notes at ${config.site.title}.`,
     },
     nav: [
-      { name: "Expertise", url: "/expertise" },
+      { name: "Home", url: "/" },
+      { name: "About", url: "/about" },
       { name: "Projects", url: "/projects" },
       { name: "Articles", url: "/blog" },
       { name: "Consulting", url: "/consulting" },
-      { name: "About", url: "/about" },
+      { name: "Contact", url: "/contact" },
     ],
     footer: [
       { name: "About", url: "/about" },
@@ -42,8 +43,9 @@ export const ui = {
       { name: "Consulting", url: "/consulting" },
       { name: "Contact", url: "/contact" },
       { name: "Privacy Policy", url: "/privacy-policy" },
+      { name: "Impressum", url: "/impressum" },
     ],
-    navButton: "Discuss a project",
+    navButton: "Book a free 30-minute build-file check",
     categoryLabels: {
       "software-supply-chain-security": "Software Supply Chain Security",
       "software-supply-chain": "Software Supply Chain Security",
@@ -153,11 +155,12 @@ export const ui = {
       authorBioSentence: `Ich veröffentliche technische Artikel und Projektnotizen auf ${config.site.title}.`,
     },
     nav: [
-      { name: "Expertise", url: "/expertise" },
+      { name: "Start", url: "/" },
+      { name: "Über mich", url: "/about" },
       { name: "Projekte", url: "/projects" },
       { name: "Artikel", url: "/blog" },
       { name: "Beratung", url: "/consulting" },
-      { name: "Über mich", url: "/about" },
+      { name: "Kontakt", url: "/contact" },
     ],
     footer: [
       { name: "Über mich", url: "/about" },
@@ -168,8 +171,9 @@ export const ui = {
       { name: "Beratung", url: "/consulting" },
       { name: "Kontakt", url: "/contact" },
       { name: "Datenschutz", url: "/privacy-policy" },
+      { name: "Impressum", url: "/impressum" },
     ],
-    navButton: "Projekt besprechen",
+    navButton: "Kostenlosen 30-Minuten-Check anfragen",
     categoryLabels: {
       "software-supply-chain-security": "Software-Lieferkettensicherheit",
       "software-supply-chain": "Software-Lieferkettensicherheit",

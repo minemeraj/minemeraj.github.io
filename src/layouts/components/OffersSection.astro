@@ -1,0 +1,204 @@
+---
+import { offersContent } from "@/data/siteContent";
+import { localizeUrl } from "@/lib/utils/url";
+import type { Locale } from "@/i18n/ui";
+
+interface Props {
+  locale?: Locale;
+  showConsultingLink?: boolean;
+}
+
+const { locale = "en", showConsultingLink = true } = Astro.props;
+const t = offersContent[locale];
+const [primaryOffer, ...secondaryOffers] = t.offers;
+const support = t.supportStatus;
+const contactHref = localizeUrl("/contact", locale);
+const consultingHref = localizeUrl("/consulting", locale);
+---
+
+<section
+  class="section border-t border-border dark:border-darkmode-border"
+  aria-labelledby="offers-heading"
+>
+  <div class="container">
+    <div class="mb-10 max-w-2xl">
+      <h2 id="offers-heading" class="mb-4">{t.sectionTitle}</h2>
+      <p class="lead mb-0">{t.sectionIntro}</p>
+    </div>
+
+    <article
+      class="rounded-xl border-2 border-primary bg-light p-6 dark:border-darkmode-primary dark:bg-darkmode-light sm:p-8 lg:p-10"
+    >
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10">
+        <div class="min-w-0">
+          <p class="mb-2 text-sm font-semibold text-primary dark:text-darkmode-primary">
+            {t.primaryBadge}
+          </p>
+          <h3 class="h2 mb-4">{primaryOffer.title}</h3>
+          {primaryOffer.audience && (
+            <p class="lead mb-4">{primaryOffer.audience}</p>
+          )}
+          {primaryOffer.summary && (
+            <p class="mb-6">{primaryOffer.summary}</p>
+          )}
+
+          {primaryOffer.deliverables && (
+            <div class="mb-6">
+              {primaryOffer.deliverablesTitle && (
+                <p class="mb-2 text-sm font-semibold text-text-light dark:text-darkmode-text-light">
+                  {primaryOffer.deliverablesTitle}
+                </p>
+              )}
+              <ul class="mb-0 space-y-2 p-0">
+                {primaryOffer.deliverables.map((item) => (
+                  <li class="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      class="font-semibold text-primary dark:text-darkmode-primary"
+                    >
+                      -
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {primaryOffer.firstStep && (
+            <div class="mb-6 rounded-lg border border-border bg-body p-4 dark:border-darkmode-border dark:bg-darkmode-body">
+              {primaryOffer.firstStepTitle && (
+                <p class="mb-1 text-sm font-semibold text-text-dark dark:text-darkmode-text-dark">
+                  {primaryOffer.firstStepTitle}
+                </p>
+              )}
+              <p class="mb-0">{primaryOffer.firstStep}</p>
+            </div>
+          )}
+
+          {primaryOffer.pricing && (
+            <p class="mb-2 font-semibold">{primaryOffer.pricing}</p>
+          )}
+          {primaryOffer.note && (
+            <p class="mb-0 text-sm text-text-light dark:text-darkmode-text-light">
+              {primaryOffer.note}
+            </p>
+          )}
+        </div>
+
+        <aside
+          class="min-w-0 rounded-lg border border-border bg-body p-5 dark:border-darkmode-border dark:bg-darkmode-body"
+          aria-labelledby="support-status-heading"
+        >
+          <h4 id="support-status-heading" class="h5 mb-2">
+            {support.title}
+          </h4>
+          <p class="mb-3 text-sm text-text-light dark:text-darkmode-text-light">
+            {support.asOfLabel}: {support.asOf} ·{" "}
+            <a
+              class="underline decoration-1 underline-offset-2 hover:text-primary dark:hover:text-darkmode-primary"
+              href={support.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {support.sourceLabel}
+            </a>
+          </p>
+          <table class="mb-3 w-full text-left text-sm">
+            <thead>
+              <tr>
+                <th
+                  scope="col"
+                  class="border-b border-border pb-2 font-semibold text-text-dark dark:border-darkmode-border dark:text-darkmode-text-dark"
+                >
+                  {support.branchLabel}
+                </th>
+                <th
+                  scope="col"
+                  class="border-b border-border pb-2 text-right font-semibold text-text-dark dark:border-darkmode-border dark:text-darkmode-text-dark"
+                >
+                  {support.endOfSupportLabel}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {support.rows.map((row) => (
+                <tr>
+                  <th scope="row" class="py-1.5 pr-3 font-medium">
+                    {row.branch}
+                  </th>
+                  <td class="py-1.5 text-right tabular-nums">
+                    {row.endOfOssSupport}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="mb-0 text-sm text-text-light dark:text-darkmode-text-light">
+            {support.note}
+          </p>
+        </aside>
+      </div>
+    </article>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-2">
+      {secondaryOffers.map((offer) => (
+        <article class="flex flex-col rounded-xl border border-border bg-body p-6 dark:border-darkmode-border dark:bg-darkmode-body sm:p-8">
+          <h3 class="h4 mb-2">{offer.title}</h3>
+          {offer.scope && (
+            <p class="mb-4 text-sm font-semibold text-primary dark:text-darkmode-primary">
+              {offer.scope}
+            </p>
+          )}
+          {offer.summary && <p class="mb-5">{offer.summary}</p>}
+          {offer.deliverables && (
+            <div class="mb-2">
+              {offer.deliverablesTitle && (
+                <p class="mb-2 text-sm font-semibold text-text-light dark:text-darkmode-text-light">
+                  {offer.deliverablesTitle}
+                </p>
+              )}
+              <ul class="mb-0 space-y-2 p-0">
+                {offer.deliverables.map((item) => (
+                  <li class="flex items-start gap-3">
+                    <span
+                      aria-hidden="true"
+                      class="font-semibold text-primary dark:text-darkmode-primary"
+                    >
+                      -
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {offer.note && (
+            <p class="mt-auto mb-0 pt-4 text-sm text-text-light dark:text-darkmode-text-light">
+              {offer.note}
+            </p>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 border-t border-border pt-6 dark:border-darkmode-border">
+      <p class="mb-5 max-w-3xl">
+        <strong>{t.moreServicesLabel}:</strong> {t.moreServicesText}
+        {
+          showConsultingLink && (
+            <a class="text-link ml-2 text-sm" href={consultingHref}>
+              {t.moreServicesLinkLabel}
+            </a>
+          )
+        }
+      </p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a class="btn btn-primary" href={contactHref}>{t.primaryCta}</a>
+        <p class="mb-0 max-w-md text-sm text-text-light dark:text-darkmode-text-light">
+          {t.availabilityNote}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

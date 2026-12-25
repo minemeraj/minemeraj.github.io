@@ -6,7 +6,7 @@ image: ""
 draft: false
 ---
 
-I am Shahriar Robbani, an independent software engineering and technology consultant and technical writer. I explore and build practical solutions for complex software problems, and I write about the decisions behind them.
+I am Shahriar Robbani, an independent software engineering and technology consultant and technical writer. I help teams upgrade Spring Boot applications, fix known vulnerabilities, and write about the decisions behind them.
 
 My technical interests sit where software architecture meets reliability, automation and security: enterprise application design, Java and Spring Boot, AI engineering, software supply-chain security, and technical education. I also offer focused independent consulting alongside my full-time work.
 

@@ -6,7 +6,7 @@ image: ""
 draft: false
 ---
 
-Ich bin Shahriar Robbani, unabhängiger Berater für Software Engineering und Technologie sowie technischer Redakteur. Ich untersuche und entwickle praktische Lösungen für komplexe Softwareprobleme und schreibe über die Entscheidungen dahinter.
+Ich bin Shahriar Robbani, unabhängiger Berater für Software Engineering und Technologie sowie technischer Redakteur. Ich unterstütze Teams bei Spring-Boot-Upgrades, behebe bekannte Schwachstellen und schreibe über die Entscheidungen dahinter.
 
 Meine technischen Interessen liegen an der Schnittstelle von Softwarearchitektur, Zuverlässigkeit, Automatisierung und Sicherheit: Enterprise-Anwendungsdesign, Java und Spring Boot, KI-Entwicklung, Software-Lieferkettensicherheit und technische Wissensvermittlung. Neben meiner Festanstellung biete ich fokussierte unabhängige Beratung an.
 

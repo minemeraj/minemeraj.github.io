@@ -7,6 +7,18 @@
   @apply py-14 xl:py-16;
 }
 
+/* container: keep the Astroplate bootstrap-grid breakpoints and px-4 gutter */
+.container {
+  @apply mx-auto;
+  padding-inline: 1rem !important;
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1320px !important;
+  }
+}
+
 /* skip link */
 .skip-link {
   @apply bg-primary dark:bg-darkmode-primary dark:text-text-dark fixed left-4 top-4 z-[60] -translate-y-24 rounded-lg px-4 py-3 font-semibold text-white opacity-0 transition focus:translate-y-0 focus:opacity-100;
@@ -40,12 +52,18 @@
 }
 
 .page-title {
-  @apply font-secondary text-[2.5rem] font-bold leading-tight text-text-dark dark:text-darkmode-text-dark md:text-[3rem];
+  @apply font-secondary text-[2.25rem] font-bold leading-tight text-text-dark dark:text-darkmode-text-dark md:text-[3rem];
   text-wrap: balance;
 }
 
+@media (max-width: 359px) {
+  .page-title {
+    font-size: 2rem;
+  }
+}
+
 .home-title {
-  @apply font-secondary text-[2.5rem] font-bold leading-[1.12] text-text-dark dark:text-darkmode-text-dark sm:text-[2.75rem] lg:text-[3.25rem];
+  @apply font-secondary text-[2.25rem] font-bold leading-[1.12] text-text-dark dark:text-darkmode-text-dark sm:text-[2.75rem] lg:text-[3.25rem];
   text-wrap: balance;
 }
 
@@ -270,9 +288,9 @@
   @apply prose-td:px-4 prose-td:py-3 dark:prose-td:text-darkmode-text;
 }
 
-/* article measure and hierarchy: kept after .content so max-w-none does not win */
+/* article measure and hierarchy: keep the Astroplate column width */
 .article-prose {
-  @apply mx-auto w-full max-w-[58ch];
+  @apply mx-auto w-full;
 }
 
 .content table {

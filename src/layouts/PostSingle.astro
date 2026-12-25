@@ -42,9 +42,10 @@ const consultingHref = localizeUrl("/consulting", locale);
 const markdownHref = markdownPathFor(Astro.url.pathname);
 ---
 
-<section class="section pt-8 lg:pt-10">
+<section class="section pt-7">
   <div class="container">
-    <article class="mx-auto max-w-5xl">
+    <div class="row justify-center">
+      <article class="lg:col-10">
       <header class="mb-8">
         <h1 set:html={markdownify(title)} class="article-title mb-5" />
         {description && <p class="lead mb-5 max-w-3xl">{description}</p>}
@@ -197,7 +198,8 @@ const markdownHref = markdownPathFor(Astro.url.pathname);
           />
         </div>
       </div>
-    </article>
+      </article>
+    </div>
 
     <!-- Related posts -->
     {

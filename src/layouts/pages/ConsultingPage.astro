@@ -1,7 +1,8 @@
 ---
 import Base from "@/layouts/Base.astro";
+import OffersSection from "@/components/OffersSection.astro";
 import PageHeader from "@/partials/PageHeader.astro";
-import { consultingContent } from "@/data/siteContent";
+import { consultingContent, offersContent } from "@/data/siteContent";
 import {
   breadcrumbSchema,
   consultingServiceSchema,
@@ -17,6 +18,7 @@ interface Props {
 
 const { locale = "en" } = Astro.props;
 const t = consultingContent[locale];
+const offers = offersContent[locale];
 const path = locale === "de" ? "/de/consulting" : "/consulting";
 const homePath = locale === "de" ? "/de" : "/";
 const schema = [
@@ -32,8 +34,8 @@ const schema = [
     { name: locale === "de" ? "Beratung" : "Consulting", path },
   ]),
   consultingServiceSchema({
-    name: t.assessmentTitle,
-    description: t.assessmentSummary,
+    name: offers.serviceSchemaName,
+    description: offers.serviceSchemaDescription,
     path,
     locale,
   }),
@@ -52,60 +54,18 @@ const schema = [
 
   <section class="section-sm">
     <div class="container">
-      <p class="lead mb-14 max-w-3xl">{t.intro}</p>
-
-      <div class="row gap-y-12">
-        <div class="lg:col-5">
-          <h2 class="h3 mb-4">{t.engagementsTitle}</h2>
-          <p class="mb-6">{t.engagementsIntro}</p>
-          <ul class="mb-8 list-none divide-y divide-border border-y border-border p-0 dark:divide-darkmode-border dark:border-darkmode-border">
-            {t.engagements.map((item) => (
-              <li class="flex items-start gap-3 py-3.5">
-                <span
-                  aria-hidden="true"
-                  class="mt-0.5 font-semibold text-primary dark:text-darkmode-primary"
-                >
-                  —
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <div class="border-l-2 border-primary pl-5 dark:border-darkmode-primary">
-            <h3 class="h5 mb-2">{t.availabilityTitle}</h3>
-            <p class="mb-0">{t.availabilityText}</p>
-          </div>
-        </div>
-
-        <div class="lg:col-7">
-          <div class="rounded-xl bg-light p-6 dark:bg-darkmode-light sm:p-8 lg:p-10">
-            <h2 class="h3 mb-4">{t.assessmentTitle}</h2>
-            <p class="mb-6">{t.assessmentSummary}</p>
-            <ol class="mb-6 list-none space-y-3 p-0">
-              {t.assessmentSteps.map((step, index) => (
-                <li class="flex items-start gap-3">
-                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary font-secondary text-sm font-semibold text-white dark:bg-darkmode-primary dark:text-text-dark">
-                    {index + 1}
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-            <p class="mb-0 max-w-[60ch] text-sm text-text-light dark:text-darkmode-text-light">
-              {t.assessmentNote}
-            </p>
-          </div>
-        </div>
-      </div>
+      <p class="lead mb-0 max-w-3xl">{t.intro}</p>
     </div>
   </section>
+
+  <OffersSection locale={locale} showConsultingLink={false} />
 
   <section class="section-sm border-y border-border bg-light dark:border-darkmode-border dark:bg-darkmode-light">
     <div class="container">
       <div class="row">
         <div class="lg:col-4">
           <h2 class="h3 mb-4">{t.limitsTitle}</h2>
-          <p class="mb-0 max-w-[60ch]">{t.limitsText}</p>
+          <p class="mb-0">{t.limitsText}</p>
         </div>
         <div class="mt-10 lg:col-8 lg:mt-0">
           <dl class="grid gap-x-10 gap-y-8 md:grid-cols-2">
@@ -127,7 +87,7 @@ const schema = [
         <h2 class="h3 mb-4">{t.ctaTitle}</h2>
         <p class="lead mb-6">{t.ctaText}</p>
         <a class="btn btn-primary" href={localizeUrl("/contact", locale)}>
-          {t.ctaButton}
+          {offers.primaryCta}
         </a>
       </div>
     </div>

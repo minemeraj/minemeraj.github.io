@@ -16,7 +16,7 @@ const markdownHref = showMarkdown ? markdownPathFor(Astro.url.pathname) : null;
   <div class="container py-10 lg:py-14">
     <Breadcrumbs className="mb-6" />
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div class="max-w-4xl">
+      <div>
         <h1 set:text={title} class="page-title mb-0" />
       </div>
       {

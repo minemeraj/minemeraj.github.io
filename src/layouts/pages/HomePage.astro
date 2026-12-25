@@ -2,7 +2,8 @@
 import BlogCard from "@/components/BlogCard.astro";
 import CopyMarkdown from "@/components/CopyMarkdown.astro";
 import Base from "@/layouts/Base.astro";
-import { expertiseContent, homeContent, projectContent } from "@/data/siteContent";
+import OffersSection from "@/components/OffersSection.astro";
+import { expertiseContent, homeContent, offersContent, projectContent } from "@/data/siteContent";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { webPageSchema } from "@/lib/schema";
 import { markdownPathFor } from "@/lib/utils/markdown";
@@ -16,6 +17,7 @@ interface Props {
 
 const { locale = "en" } = Astro.props;
 const t = homeContent[locale];
+const offers = offersContent[locale];
 const expertise = expertiseContent[locale];
 const project = projectContent[locale];
 const collection = locale === "de" ? "blogDe" : "blog";
@@ -25,7 +27,6 @@ const markdownHref = markdownPathFor(Astro.url.pathname);
 const contactHref = localizeUrl("/contact", locale);
 const projectsHref = localizeUrl("/projects", locale);
 const articlesHref = localizeUrl("/blog", locale);
-const consultingHref = localizeUrl("/consulting", locale);
 const projectArticleHref = localizeUrl(
   "/blog/cra-vulnerability-readiness-demo",
   locale,
@@ -58,7 +59,7 @@ const schema = [
           <h1 class="home-title mb-6">{t.heroTitle}</h1>
           <p class="lead mb-8 max-w-2xl">{t.heroStandfirst}</p>
           <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a class="btn btn-primary" href={contactHref}>{t.primaryCta}</a>
+            <a class="btn btn-primary" href={contactHref}>{offers.primaryCta}</a>
             <a class="text-link" href={projectsHref}>{t.secondaryCta}</a>
             <a class="text-link" href={articlesHref}>{t.articlesCta}</a>
           </div>
@@ -78,6 +79,9 @@ const schema = [
       </div>
     </div>
   </section>
+
+  <!-- Offers: one clear primary offer, then two focused follow-on services -->
+  <OffersSection locale={locale} />
 
   <!-- Utility bar: quiet on purpose, below the primary decision -->
   <div class="border-y border-border dark:border-darkmode-border">
@@ -217,23 +221,4 @@ const schema = [
     )
   }
 
-  <!-- Consulting CTA -->
-  <section class="border-t border-border dark:border-darkmode-border">
-    <div class="container py-16 lg:py-20">
-      <div class="row items-center gap-y-8">
-        <div class="lg:col-8">
-          <h2 class="mb-4">{t.consultingTitle}</h2>
-          <p class="lead mb-0">{t.consultingText}</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-4 lg:justify-end">
-          <a class="btn btn-primary" href={contactHref}>
-            {t.consultingCta}
-          </a>
-          <a class="text-link" href={consultingHref}>
-            {t.consultingMore}
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
 </Base>
