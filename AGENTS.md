@@ -64,3 +64,49 @@ Use them in this order:
    `SITE_URL=https://shahriarrobbani.com SITE_BASE_PATH=/ pnpm build`.
 
 <!-- END:article-writing-rules -->
+
+<!-- BEGIN:no-reinvention-rules -->
+
+# Prefer existing tools: do not reinvent the wheel
+
+Before writing custom code, search for an existing maintained library,
+framework integration, platform feature, CLI, or GitHub Action. Do not build a
+custom implementation just because writing it is possible.
+
+Required order:
+
+1. **Use platform built-ins first.** Check Astro integrations, Cloudflare Worker
+   bindings and built-in APIs, official SDKs, and existing repository systems.
+   Example: Cloudflare Analytics Engine uses its built-in `writeDataPoint()`
+   binding; Logpush and AI Search are platform features, not code to rebuild.
+2. **Search existing maintained tools next.** Check npm, GitHub, and GitHub
+   Marketplace for a compatible package or Action. Verify last release date,
+   maintenance activity, license, open issues, security, and install/build cost
+   before adopting it.
+3. **Reuse before adding.** Search the repository for an existing helper,
+   endpoint, index, or workflow first. Extend or remove the existing system
+   instead of creating a second one.
+4. **Prefer small integrations over custom infrastructure.** Use a maintained
+   GitHub Action, official CLI, RSS library, search library, or hosted platform
+   feature when it fits. Prefer a plain `curl`/`fetch` call over a new service
+   when the whole job is one HTTP request.
+5. **Do not add a dependency for a trivial call.** A tiny platform binding or
+   single HTTP request is acceptable custom glue. A custom search engine,
+   analytics stack, feed writer, theme compiler, crawler, or deployment system
+   is not.
+6. **If custom code is still required, keep it minimal.** Document why existing
+   options were rejected, and do not copy/paste a second implementation of
+   something already in the repo.
+
+Examples for this project:
+
+- Use `@astrojs/rss` and `@astrojs/sitemap` instead of hand-written XML.
+- Prefer Cloudflare Web Analytics, AI Crawl Control, Logpush, and AI Search
+  before building custom analytics or search infrastructure.
+- Use an existing IndexNow GitHub Action or a one-request script in the deploy
+  workflow instead of a custom scheduled submission service.
+- Prefer Pagefind or the existing generated search index over another search
+  engine implementation.
+- Use Tailwind CSS `@theme` tokens directly instead of a custom theme compiler.
+- Run an existing language-aware typo or text linter instead of writing one.
+<!-- END:no-reinvention-rules -->
