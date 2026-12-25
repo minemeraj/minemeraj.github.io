@@ -531,6 +531,12 @@ Deep browser pass across 28 EN/DE routes at 320, 390, 768, 1024, and 1440px
   menu, while 640px and wider keeps the full utility row. The 1024px header
   stays on one row with the 5-link nav. Brand text now centers with the utility
   icons, and the open/close menu icons use clean 24px stroke SVGs.
+- **Astroplate navbar restored:** one solid 76px header at every width, with
+  brand left; search icon and divider; pill theme switch; and hamburger
+  rightmost down to 320px. Language switch lives in the mobile menu below
+  `lg` and in the utility row at `lg+`; the header CTA is outline at `xl+`.
+  The earlier `md:order-2` tie moved the hamburger next to the brand at
+  768px wide; fixed with `order-3`.
 - **German long words overflowed headings and grids** at 320-390px
   (`Softwarearchitektur`, `Datenschutzerklärung`, `Praktische
   Engineering-Unterstützung`). Headings now hyphenate and break long words;

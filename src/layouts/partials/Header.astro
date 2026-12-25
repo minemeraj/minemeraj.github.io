@@ -54,7 +54,7 @@ const utilityLinkClass =
     <!-- navbar toggler -->
     <button
       type="button"
-      class="order-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-dark transition hover:bg-light dark:text-white dark:hover:bg-darkmode-light lg:hidden"
+      class="order-3 inline-flex h-11 w-11 items-center justify-center rounded-lg text-text-dark transition hover:bg-light dark:text-white dark:hover:bg-darkmode-light lg:hidden"
       data-nav-toggle
       aria-controls="nav-menu"
       aria-expanded="false"
@@ -72,7 +72,7 @@ const utilityLinkClass =
         stroke-linecap="round"
         aria-hidden="true"
       >
-        <path d="M4 7h16M4 12h16M4 17h16"></path>
+        <path d="M3 6h18M3 12h18M3 18h18"></path>
       </svg>
       <svg
         data-nav-close
@@ -144,21 +144,7 @@ const utilityLinkClass =
           </>
         ))
       }
-      {
-        settings.search && (
-          <li class="mt-4 sm:hidden">
-            <button
-              type="button"
-              class="btn btn-outline-primary w-full"
-              data-search-trigger
-            >
-              <IoSearch className="text-xl" aria-hidden="true" />
-              {t.common.search}
-            </button>
-          </li>
-        )
-      }
-      <li class="mt-3 sm:hidden">
+      <li class="mt-3 lg:hidden">
         <a class="btn btn-outline-primary w-full" href={languageHref}>
           {t.common.switchLanguage}
         </a>
@@ -184,7 +170,7 @@ const utilityLinkClass =
       {
         settings.search && (
           <button
-            class={`${utilityLinkClass} hidden sm:inline-flex`}
+            class="mr-4 inline-flex h-11 min-w-11 items-center justify-center border-r border-border pr-4 text-xl text-text-dark transition hover:text-primary dark:border-darkmode-border dark:text-white dark:hover:text-darkmode-primary lg:mr-5 lg:pr-5"
             type="button"
             aria-label={t.common.search}
             aria-haspopup="dialog"
@@ -197,7 +183,7 @@ const utilityLinkClass =
       <a
         href={languageHref}
         aria-label={t.common.switchLanguageAria}
-        class={`${utilityLinkClass} hidden text-sm font-semibold sm:inline-flex`}
+        class={`${utilityLinkClass} hidden text-sm font-semibold lg:inline-flex`}
       >
         {t.common.switchLanguage}
       </a>
@@ -205,7 +191,7 @@ const utilityLinkClass =
       {
         config.navigation_button.enable && (
           <a
-            class="btn btn-primary btn-sm ml-2 hidden xl:inline-flex"
+            class="btn btn-outline-primary btn-sm ml-2 hidden xl:inline-flex"
             href={localizeUrl(config.navigation_button.link, locale)}
             target={
               config.navigation_button.link.startsWith("http") ? "_blank" : "_self"

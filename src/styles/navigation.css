@@ -1,5 +1,5 @@
 .header {
-  @apply bg-body/95 dark:bg-darkmode-body/95 border-b border-border py-3 backdrop-blur dark:border-darkmode-border lg:py-4;
+  @apply bg-body dark:bg-darkmode-body py-4;
 }
 
 /* navbar items */
@@ -19,7 +19,7 @@
 }
 
 .nav-link {
-  @apply text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary block min-h-11 min-w-11 cursor-pointer p-3 text-center font-semibold transition lg:inline-flex lg:items-center lg:justify-center lg:px-2 lg:py-3;
+  @apply text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary block min-h-11 min-w-11 cursor-pointer p-3 text-center font-semibold transition lg:inline-flex lg:items-center lg:justify-center lg:px-2 lg:py-2;
 }
 
 .nav-link.active {
@@ -48,5 +48,17 @@
 
 /* theme-switcher */
 .theme-switcher-button {
-  @apply text-text-dark hover:bg-light hover:text-primary dark:text-darkmode-text-dark dark:hover:bg-darkmode-light dark:hover:text-darkmode-primary inline-flex h-11 w-11 items-center justify-center rounded-lg transition;
+  @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition hover:bg-light dark:hover:bg-darkmode-light;
+}
+
+.theme-switcher-track {
+  @apply relative inline-flex h-6 w-10 items-center rounded-full bg-border transition-colors dark:bg-darkmode-border;
+}
+
+.theme-switcher-thumb {
+  @apply bg-dark text-body dark:bg-white dark:text-dark absolute left-0 inline-flex h-6 w-6 items-center justify-center rounded-full transition-transform duration-300;
+}
+
+.theme-switcher-button[aria-pressed="true"] .theme-switcher-thumb {
+  @apply translate-x-4;
 }

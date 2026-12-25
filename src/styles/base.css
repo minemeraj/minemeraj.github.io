@@ -1,11 +1,5 @@
 :root {
-  --header-height: 69px;
-}
-
-@media (min-width: 1024px) {
-  :root {
-    --header-height: 83px;
-  }
+  --header-height: 76px;
 }
 
 html {
