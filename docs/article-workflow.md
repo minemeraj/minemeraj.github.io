@@ -107,6 +107,13 @@ This site uses Astro frontmatter for the visible H1 and FAQ section.
 9. **Publish**
    - Commit/push only when checks pass.
    - Verify deployment and live URL.
+10. **Visibility check**
+   - Follow `docs/seo-aeo-visibility-runbook.md`.
+   - Check technical smoke items, resubmit sitemaps, run IndexNow, inspect Google
+     Search Console and Bing Webmaster Tools, and record results in
+     `docs/aeo-baseline.md`.
+   - Do not call a page indexed until Search Console or Bing confirms it.
+   - Recheck 48 to 72 hours after publish.
 
 ## Hard Rules
 

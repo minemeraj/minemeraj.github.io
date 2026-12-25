@@ -65,6 +65,45 @@ Use them in this order:
 
 <!-- END:article-writing-rules -->
 
+<!-- BEGIN:seo-aeo-visibility-rules -->
+
+# SEO and AEO visibility: check discovery, crawl, and indexing
+
+Discovery is not indexing. A sitemap entry, IndexNow `200`/`202`, or a successful
+deploy does not prove that a page appears in Google, Bing, or AI answers.
+
+Use this order:
+
+1. Read `docs/seo-aeo-visibility-runbook.md` before checking visibility.
+2. After every production deploy with new or changed pages, run the technical
+   smoke check. Verify sitemap count, `200` on no-slash URLs, slash-to-no-slash
+   redirect, canonical URL, `robots.txt`, `llms.txt`, and sitemap files.
+3. Run the existing `.github/workflows/seo-maintenance.yml` IndexNow workflow,
+   or submit the current sitemap URLs with one IndexNow POST. Confirm the sitemap
+   count in Google Search Console and Bing Webmaster Tools.
+4. Open the browser and check Google Search Console URL Inspection, Bing
+   Webmaster Tools URL Inspection, `site:shahriarrobbani.com`,
+   `site:shahriarrobbani.com/blog`, the brand query, and 2 to 3 target queries.
+   Request indexing for only 1 to 3 priority URLs.
+5. Check again 48 to 72 hours after publish and weekly while the site is new.
+   If a page is still not indexed after 72 hours, follow the failure playbook.
+6. Record factual results under `## Indexing check: YYYY-MM-DD` in
+   `docs/aeo-baseline.md`. Include sitemap counts, IndexNow status, Google and
+   Bing index states, live search presence, fixes, and next check date.
+
+Do not:
+
+- Claim a page is indexed when Search Console or Bing says it is only
+  discovered or unknown.
+- Claim a ranking from a branded query alone.
+- Hand-edit generated files in `dist/`, sitemaps, or search indexes.
+- Build a custom index checker or crawler. Use Search Console, Bing Webmaster
+  Tools, the existing SEO maintenance workflow, IndexNow, and the browser.
+- Change canonical URLs back to trailing slashes. The live setup is no trailing
+  slash with `assets.html_handling: "drop-trailing-slash"` in `wrangler.jsonc`.
+
+<!-- END:seo-aeo-visibility-rules -->
+
 <!-- BEGIN:no-reinvention-rules -->
 
 # Prefer existing tools: do not reinvent the wheel
