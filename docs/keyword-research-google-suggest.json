@@ -1,0 +1,790 @@
+{
+  "fetchedAt": "2026-12-25",
+  "source": "Google Suggest API via suggestqueries.google.com",
+  "localeNotes": "en = hl=en&gl=us; de = hl=de&gl=de",
+  "googleSuggest": {
+    "en:spring boot upgrade": [
+      "spring boot upgrade",
+      "spring boot upgrade from 3.5 to 4",
+      "spring boot upgrade guide",
+      "spring boot upgrade from 3 to 4",
+      "spring boot upgrade from 3.x to 4.x",
+      "spring boot upgrade skill",
+      "spring boot upgrade from 4.0 to 4.1",
+      "spring boot upgrade from 2 to 3",
+      "spring boot upgrade to 4.1",
+      "spring boot advanced topics"
+    ],
+    "en:spring boot migration": [
+      "spring boot migration guide",
+      "spring boot migration",
+      "spring boot migration from 3 to 4",
+      "spring boot migration guide 3 to 4",
+      "spring boot migration from 3.5 to 4",
+      "spring boot migration tool",
+      "spring boot migration from 2 to 3",
+      "spring boot migration 4",
+      "spring boot migration 4.0 to 4.1",
+      "spring to spring boot migration"
+    ],
+    "en:spring boot 2.7": [
+      "spring boot 2.7.18",
+      "spring boot 2.7",
+      "spring boot 2.7.18 vulnerabilities",
+      "spring boot 2.7 end of life",
+      "spring boot 2.7 to 3.5 migration",
+      "spring boot 2.7.18 end of life",
+      "spring boot 2.7 eol",
+      "spring boot 2.7 latest version",
+      "spring boot 2.7.36",
+      "spring boot 2.7.33"
+    ],
+    "en:spring boot 3 migration": [
+      "spring boot 3 migration guide",
+      "spring boot 3 migration",
+      "spring boot 3 migration to 4",
+      "spring boot 3 migration from 2.7",
+      "spring boot 3 migration openrewrite",
+      "spring boot jackson 3 migration",
+      "spring boot 3.x migration guide",
+      "spring boot 3 4 migration guide",
+      "spring boot 3 sleuth migration",
+      "spring boot 2 3 migration"
+    ],
+    "en:spring boot 4": [
+      "spring boot 4",
+      "spring boot 4.2",
+      "spring boot 4.1.2",
+      "spring boot 4.1.1",
+      "spring boot 4 migration guide",
+      "spring boot 4.2 release date",
+      "spring boot 4.1.2 release date",
+      "spring boot 4.1.3",
+      "spring boot 4.2.0",
+      "spring boot 4.1"
+    ],
+    "en:spring boot 4 migration": [
+      "spring boot 4 migration guide",
+      "spring boot 4 migration",
+      "spring boot 4 migration from 3",
+      "spring boot 4 migration guide jackson",
+      "spring boot 4 migration skill",
+      "spring boot 4 migration jackson",
+      "spring boot 4 migration tool",
+      "spring boot 4 migration recipe",
+      "spring boot 4 migration kafka",
+      "spring boot 4 migration notes"
+    ],
+    "en:spring boot vulnerability": [
+      "spring boot vulnerability",
+      "spring boot vulnerability scanner",
+      "spring boot vulnerability version",
+      "spring boot vulnerability scan",
+      "spring boot vulnerabilities maven",
+      "spring boot vulnerabilities snyk",
+      "spring boot vulnerabilities latest",
+      "spring boot vulnerabilities list",
+      "spring boot tomcat vulnerability",
+      "spring boot critical vulnerability"
+    ],
+    "en:spring boot cve": [
+      "spring boot cve",
+      "spring boot cve 2026",
+      "spring boot cve-2026-114938",
+      "spring boot cve list",
+      "spring boot cve details",
+      "spring boot cve 2025",
+      "org.springframework.boot cve",
+      "spring boot actuator cve",
+      "spring boot 4 cve",
+      "java spring boot cve"
+    ],
+    "en:spring boot security": [
+      "spring boot security",
+      "spring boot security jwt",
+      "spring boot security tutorial",
+      "spring boot security configuration",
+      "spring boot security interview questions",
+      "spring boot security filter chain",
+      "spring boot security maven",
+      "spring boot security maven dependency",
+      "spring boot security dependency",
+      "spring boot security documentation"
+    ],
+    "en:spring boot eol": [
+      "spring boot eol",
+      "spring boot eol 3.5",
+      "spring boot eol support",
+      "spring boot eol eos",
+      "spring boot eol schedule",
+      "spring boot eol calendar",
+      "spring boot eol table",
+      "spring boot eol roadmap",
+      "spring boot eol 3",
+      "spring boot end of life"
+    ],
+    "en:spring boot end of life": [
+      "spring boot end of life",
+      "spring boot end of life dates",
+      "spring boot end of life support",
+      "spring boot end of life versions",
+      "spring boot end of life 3.5",
+      "spring boot end of life 3",
+      "spring boot 2.7 end of life",
+      "spring boot 4 end of life",
+      "spring boot 2 end of life",
+      "spring boot 3.4 end of life"
+    ],
+    "en:spring boot support": [
+      "spring boot support",
+      "spring boot supported versions",
+      "spring boot support schedule",
+      "spring boot support lifecycle",
+      "spring boot support calendar",
+      "spring boot supported java versions",
+      "spring boot support matrix",
+      "spring boot support end of life",
+      "spring boot support dates"
+    ],
+    "en:java 17 migration": [
+      "java 17 migration",
+      "java 17 migration guide",
+      "java 17 migration mulesoft",
+      "java 17 migration issues",
+      "java 17 migration javax to jakarta",
+      "java migration 17 to 21",
+      "java 17 to 21 migration guide",
+      "java 17 to 25 migration guide",
+      "java 11 to 17 migration",
+      "java 17 to 25 migration"
+    ],
+    "en:java 21 migration": [
+      "java 21 migration",
+      "java 21 migration openrewrite",
+      "java migration 21 to 25",
+      "java 17 21 migration",
+      "java 21 to 25 migration guide",
+      "java 17 to 21 migration guide",
+      "java 8 to 21 migration",
+      "java 11 to 21 migration",
+      "java 8 to 21 migration guide",
+      "java 11 to 21 migration guide"
+    ],
+    "en:jakarta migration": [
+      "jakarta migration tool",
+      "jakarta migration",
+      "jakarta migration guide",
+      "jakarta-migration jar",
+      "migrationology jakarta",
+      "javax jakarta migration",
+      "jakarta ee migration tool",
+      "tomcat jakarta migration tool",
+      "jakarta ee migration",
+      "openrewrite jakarta migration"
+    ],
+    "en:javax to jakarta": [
+      "javax to jakarta",
+      "javax to jakarta java 21",
+      "javax to jakarta java 17",
+      "javax to jakarta migration tool",
+      "javax to jakarta in which version",
+      "javax to jakarta java 11",
+      "javax to jakarta openrewrite",
+      "javax to jakarta migration openrewrite",
+      "javax to jakarta migration java 17",
+      "javax to jakarta spring boot"
+    ],
+    "en:openrewrite spring boot": [
+      "openrewrite spring boot",
+      "openrewrite spring boot 3 to 4",
+      "openrewrite spring boot 4.1",
+      "openrewrite spring boot 4.2",
+      "openrewrite spring boot 2 to 3",
+      "openrewrite spring boot 3",
+      "openrewrite spring boot 4 migration",
+      "spring boot retry example"
+    ],
+    "en:spring boot consultant": [
+      "spring boot consultant",
+      "spring boot advisor"
+    ],
+    "en:spring boot upgrade service": [
+      "spring boot update service",
+      "spring boot advanced topics"
+    ],
+    "en:spring boot audit": [
+      "spring boot audit table",
+      "spring boot audit trail",
+      "spring boot auditoraware",
+      "spring boot auditing example",
+      "spring boot audit logging example",
+      "spring boot audit events",
+      "spring boot audit annotation",
+      "spring boot auditing entity listener",
+      "spring boot auditable entity",
+      "spring boot auditor"
+    ],
+    "en:spring boot code review": [
+      "spring boot code review checklist",
+      "spring-boot code review skill",
+      "spring boot code review",
+      "java spring boot code review checklist",
+      "java spring boot code review skill",
+      "java spring boot code review",
+      "spring boot static code analysis",
+      "code shuttle spring boot course review",
+      "spring boot code example"
+    ],
+    "en:maven dependency vulnerability": [
+      "maven dependency vulnerability check",
+      "maven dependency vulnerability check online",
+      "maven dependency vulnerability",
+      "maven dependency vulnerability check intellij",
+      "maven repository vulnerability",
+      "dependency vs dependency management in maven"
+    ],
+    "en:osv scanner": [
+      "osv scanner",
+      "osv scanner google",
+      "osv scanner docker image",
+      "osv scanner vs trivy",
+      "osv scanner install",
+      "osv scanner vs npm audit",
+      "osv scanner vs grype",
+      "osv scanner download",
+      "osv scanner sbom",
+      "osv scanner flutter"
+    ],
+    "en:cyclonedx maven plugin": [
+      "cyclonedx maven plugin",
+      "cyclonedx maven plugin version",
+      "cyclonedx maven plugin example",
+      "cyclonedx-maven-plugin documentation",
+      "cyclonedx maven plugin skip",
+      "cyclonedx maven plugin latest version",
+      "cyclonedx maven plugin github",
+      "cyclonedx maven plugin usage",
+      "cyclonedx maven plugin goals",
+      "cyclonedx maven plugin multi module"
+    ],
+    "en:sbom spring boot": [
+      "sbom spring boot",
+      "bom spring boot",
+      "bom spring boot dependencies",
+      "bom spring boot 4",
+      "cyclonedx sbom spring boot"
+    ],
+    "en:dependency track": [
+      "dependency track",
+      "dependency tracker",
+      "dependency track github",
+      "dependency track api",
+      "dependency track helm chart",
+      "dependency tracker template",
+      "dependency tracker project management",
+      "dependency track owasp",
+      "dependency track api key",
+      "dependency track mcp"
+    ],
+    "en:sbom vs vulnerability scan": [],
+    "en:cyber resilience act": [
+      "cyber resilience act",
+      "cyber resilience act (cra)",
+      "cyber resilience act eu",
+      "cyber resilience act requirements",
+      "cyber resilience act pdf",
+      "cyber resilience act timeline",
+      "cyber resilience act europe",
+      "cyber resilience act certification",
+      "cyber resilience act reporting obligations",
+      "cyber resilience act reporting requirements"
+    ],
+    "en:cyber resilience act requirements": [
+      "cyber resilience act requirements",
+      "cyber resilience act requirements standards mapping",
+      "cyber resilience act requirements list",
+      "cyber resilience act requirements standards mapping enisa",
+      "cyber resilience act guidelines",
+      "eu cyber resilience act requirements",
+      "cyber resilience act sbom requirements",
+      "cyber resilience act essential requirements",
+      "cyber resilience act reporting requirements",
+      "cyber resilience act cra requirements"
+    ],
+    "en:cra sbom": [
+      "cra sbom",
+      "cra sbom requirements",
+      "cra sbom example",
+      "cra sbom deadline",
+      "cra sbom tools",
+      "cra sbom format",
+      "cra sbom pflicht",
+      "cra sbom bsi",
+      "sbom cra meaning",
+      "eu cra sbom"
+    ],
+    "en:cra vulnerability reporting": [
+      "cra vulnerability reporting requirements",
+      "cra vulnerability reporting",
+      "cra vulnerability reporting timeline",
+      "cra vulnerability reporting obligations",
+      "cra vulnerability reporting deadline",
+      "cra vulnerability reporting platform",
+      "cra vulnerability reporting date",
+      "cra vulnerability reporting template",
+      "cra vulnerability disclosure",
+      "cra vulnerability disclosure policy"
+    ],
+    "en:eu cyber resilience act software": [
+      "eu cyber resilience act software",
+      "eu cyber resilience act open source software"
+    ],
+    "en:cra compliance software": [
+      "cra compliance software",
+      "cra compliant software",
+      "cra compliance program",
+      "what is cra compliance"
+    ],
+    "en:vulnerability disclosure policy": [
+      "vulnerability disclosure policy",
+      "vulnerability disclosure policy reward",
+      "vulnerability disclosure policy (vdp)",
+      "vulnerability disclosure policy template",
+      "vulnerability disclosure policy 2026",
+      "vulnerability disclosure policy bounty",
+      "vulnerability disclosure policy nasa",
+      "vulnerability disclosure policy pdf",
+      "vulnerability disclosure policy bug bounty",
+      "vulnerability disclosure policy 2025"
+    ],
+    "en:security.txt": [
+      "security.txt",
+      "security.txt file",
+      "security.txt not configured",
+      "security.txt file example",
+      "security.txt rfc",
+      "security.txt examples",
+      "security.txt cloudflare",
+      "security.txt generator",
+      "security.txt location",
+      "security.txt standard"
+    ],
+    "en:spring ai": [
+      "spring airlines",
+      "spring ai",
+      "spring air mattress",
+      "spring air",
+      "spring air back supporter mattress",
+      "spring airlines japan",
+      "spring airlines review",
+      "spring airsoft guns",
+      "spring airsoft pistol",
+      "spring air copper mattress reviews"
+    ],
+    "en:spring ai rag": [
+      "spring ai rag",
+      "spring ai rag example",
+      "spring ai rag tutorial",
+      "spring ai rag dependency",
+      "spring ai rag example github",
+      "spring ai rag with ollama",
+      "spring ai rag maven",
+      "spring ai ragas",
+      "spring ai rag advisor",
+      "spring ai rag implementation"
+    ],
+    "en:spring ai mcp": [
+      "spring ai mcp",
+      "spring ai mcp server",
+      "spring ai mcp server example",
+      "spring ai mcp client",
+      "spring ai mcp security",
+      "spring ai mcp example",
+      "spring ai mcp tool",
+      "spring ai mcp gateway",
+      "spring ai mcp skills",
+      "spring ai mcp client example"
+    ],
+    "en:llm integration existing application": [],
+    "en:integrate llm into existing app": [],
+    "en:add ai to existing application": [],
+    "en:ai integration consultant": [
+      "ai integration consultant",
+      "ai integration consultant salary",
+      "ai integration consultant jobs",
+      "ai integration consulting services",
+      "ai integration consulting company",
+      "ai integration consulting firms",
+      "ai business integration consultant",
+      "integration consultant salary",
+      "ai consultant salary",
+      "ai business consultant salary"
+    ],
+    "en:rag architecture review": [],
+    "en:ai pilot": [
+      "ai copilot",
+      "ai pilots",
+      "ai pilot program",
+      "ai pilot microsoft",
+      "ai copilot microsoft",
+      "ai copilot free",
+      "ai copilot for car",
+      "ai pilots meaning",
+      "ai pilot plane",
+      "ai pilot msfs 2024"
+    ],
+    "en:human in the loop ai agents": [
+      "towards effective human in the loop assistive ai agents",
+      "what is human in the loop authorization for ai agents",
+      "examples of ai in the home",
+      "types of ai agents",
+      "types of ai agents with examples",
+      "artificial intelligence agents examples"
+    ],
+    "en:spring boot ai integration": [
+      "spring boot ai integration",
+      "spring boot ai integration example",
+      "java spring boot ai integration"
+    ],
+    "en:enterprise ai integration": [
+      "enterprise ai integration",
+      "enterprise ai integration services",
+      "enterprise architect ai integration",
+      "github enterprise ai integration",
+      "quickbooks enterprise ai integration",
+      "enterprise ai strategy implementation and integration",
+      "sparx enterprise architect ai integration",
+      "enterprise ai strategy implementation and integration mit",
+      "enterprise ai definition",
+      "enterprise ai meaning"
+    ],
+    "de:spring boot upgrade": [
+      "spring boot upgrade guide",
+      "spring boot upgrade from 3 to 4",
+      "spring boot upgrade",
+      "spring boot upgrade from 3.5 to 4",
+      "spring boot upgrade to 4",
+      "spring boot upgrade from 2 to 3",
+      "spring boot upgrade from 3.4 to 3.5",
+      "spring boot upgrade skill",
+      "spring boot upgrade tomcat version",
+      "spring boot upgrade to 3.5"
+    ],
+    "de:spring boot aktualisieren": [],
+    "de:spring boot 4": [
+      "spring boot 4",
+      "spring boot 4.2",
+      "spring boot 4.1.2",
+      "spring boot 4.2.0",
+      "spring boot 4.1.3",
+      "spring boot 4.1",
+      "spring boot 4 migration guide",
+      "spring boot 4.2 release date",
+      "spring boot 4.1.1",
+      "spring boot 4.1.2 release date"
+    ],
+    "de:spring boot 4 migration": [
+      "spring boot 4 migration guide",
+      "spring boot 4 migration",
+      "spring boot 4 migration skill",
+      "spring boot 4 migration openrewrite",
+      "spring boot 4 migration jackson",
+      "spring boot 4 migration guide jackson",
+      "spring boot 4 migration tool",
+      "spring boot 4 migration from 3",
+      "spring boot 4 migration recipe",
+      "spring boot 4 migration kafka"
+    ],
+    "de:spring boot sicherheitslücke": [
+      "spring boot sicherheitslücke"
+    ],
+    "de:spring boot cve": [
+      "spring boot cve",
+      "spring boot cves",
+      "spring boot cve 2026",
+      "spring boot cve list",
+      "spring boot cvedetails",
+      "spring boot tomcat cve",
+      "spring boot 4 cve",
+      "java spring boot cve",
+      "spring boot 3.5 cve",
+      "spring boot 3 cve"
+    ],
+    "de:spring boot support ende": [],
+    "de:spring boot end of life": [
+      "spring boot end of life",
+      "spring boot end of life support",
+      "spring boot end of life versions",
+      "spring boot end of life 3.5",
+      "spring boot end of life 3",
+      "spring boot 2.7 end of life",
+      "spring boot 4 end of life",
+      "spring boot 2 end of life",
+      "spring boot 3.4 end of life",
+      "spring boot 4.1 end of life"
+    ],
+    "de:java 17 migration": [
+      "java 17 migration",
+      "java 17 migration guide",
+      "java 17 migration mulesoft",
+      "java 17 migration issues",
+      "java 17 migration javax to jakarta",
+      "java migration 17 to 21",
+      "java 17 to 21 migration guide",
+      "java 17 to 25 migration guide",
+      "java 11 to 17 migration",
+      "java 17 to 25 migration"
+    ],
+    "de:java 21 migration": [
+      "java 21 migration guide",
+      "java 21 migration",
+      "java 21 migration openrewrite",
+      "java migration 21 to 25",
+      "java 17 21 migration",
+      "java 21 to 25 migration guide",
+      "java 17 to 21 migration guide",
+      "java 11 to 21 migration",
+      "java 17 to java 21 migration issues",
+      "java 8 to java 21 migration issues"
+    ],
+    "de:jakarta migration": [
+      "jakarta migration",
+      "jakarta migration tool",
+      "jakarta migration jar",
+      "jakarta migration guide",
+      "migrationology jakarta",
+      "javax jakarta migration",
+      "jakarta ee migration tool",
+      "tomcat jakarta migration tool",
+      "jakarta ee migration",
+      "openrewrite jakarta migration"
+    ],
+    "de:openrewrite spring boot": [
+      "openrewrite spring boot 4.1",
+      "openrewrite spring boot",
+      "openrewrite spring boot 3.5",
+      "openrewrite spring boot 3 to 4",
+      "openrewrite spring boot 3",
+      "openrewrite spring boot 2 to 3",
+      "openrewrite spring boot 4 recipe",
+      "openrewrite spring boot 4 migration",
+      "openrewrite spring boot 3.4",
+      "openrewrite spring boot 4 upgrade"
+    ],
+    "de:spring boot beratung": [],
+    "de:sbom erstellen": [
+      "sbom erstellen",
+      "sbom automatisch erstellen",
+      "sbom manuell erstellen"
+    ],
+    "de:sbom was ist": [
+      "sbom was ist das",
+      "was ist sbom software bill of materials"
+    ],
+    "de:cyclonedx sbom": [
+      "cyclonedx sbom",
+      "cyclonedx sbom example",
+      "cyclonedx sbom viewer",
+      "cyclonedx sbom format",
+      "cyclonedx sbom generator",
+      "cyclonedx sbom validator",
+      "cyclonedx sbom schema",
+      "cyclonedx sbom tool",
+      "cyclonedx sbom specification",
+      "cyclonedx sbom generation"
+    ],
+    "de:cyber resilience act": [
+      "cyber resilience act",
+      "cyber resilience act deutsch",
+      "cyber resilience act (cra)",
+      "cyber resilience act deutsch pdf",
+      "cyber resilience act wer ist betroffen",
+      "cyber resilience act eur lex",
+      "cyber resilience act zusammenfassung",
+      "cyber resilience act eu",
+      "cyber resilience act pdf",
+      "cyber resilience act (cra) deutsch"
+    ],
+    "de:cyber resilience act anforderungen": [
+      "cyber resilience act anforderungen"
+    ],
+    "de:cra sbom": [
+      "cra sbom",
+      "cra sbom pflicht",
+      "cra sbom requirements",
+      "cra sbom example",
+      "cra sbom format",
+      "cra sbom deadline",
+      "cra sbom tools",
+      "cra sbom bsi",
+      "cra sbom beispiel",
+      "sbom cra meaning"
+    ],
+    "de:ki integration bestehende anwendung": [],
+    "de:ki in bestehende software integrieren": [],
+    "de:llm integration unternehmen": [],
+    "de:spring ai": [
+      "spring air",
+      "spring airlines",
+      "spring ai",
+      "spring air gmbh",
+      "spring air hifi",
+      "spring airlines erfahrungen",
+      "spring ai mcp",
+      "spring air duft",
+      "spring airlines japan",
+      "spring ai agents"
+    ],
+    "de:rag implementieren": [
+      "rag implementieren"
+    ],
+    "de:ai integration beratung": [],
+    "de:vulnerability disclosure policy": [
+      "vulnerability disclosure policy",
+      "vulnerability disclosure policy vdp",
+      "vulnerability disclosure policy template",
+      "vulnerability disclosure policy pdf",
+      "vulnerability disclosure policy bug bounty",
+      "vulnerability disclosure policy deutsch",
+      "vulnerability disclosure policy cra",
+      "vulnerability disclosure policy example",
+      "vulnerability disclosure policy reward",
+      "vulnerability disclosure policy nasa"
+    ]
+  },
+  "commercialSeeds": {
+    "en:spring boot upgrade consultant": [],
+    "en:spring boot migration service": [],
+    "en:spring boot security audit": [
+      "spring boot security audit"
+    ],
+    "en:spring boot vulnerability remediation": [],
+    "en:java upgrade service": [
+      "java update service",
+      "java update service name",
+      "is it important to update java",
+      "how to update java 8"
+    ],
+    "en:sbom consulting": [],
+    "en:cra readiness": [
+      "cra readiness assessment",
+      "cra readiness",
+      "cra readiness check",
+      "eu cra readiness",
+      "cra tax document readiness"
+    ],
+    "en:cyber resilience act consultant": [
+      "cyber resilience act consultant",
+      "cyber resilience examples",
+      "what is cyber resilience",
+      "cyber resilience jobs",
+      "cyber risk consultant salary"
+    ],
+    "en:ai integration existing app": [],
+    "en:spring ai consultant": [
+      "spring ai advisors",
+      "spring ai advisor order",
+      "spring ai advisor chain",
+      "spring ai advisor api",
+      "spring ai advisor context",
+      "spring ai advisor vector store",
+      "spring ai advisor example",
+      "spring.ai.advisor.vector.store dependency"
+    ],
+    "en:llm integration consulting": [],
+    "en:rag implementation service": [
+      "rag implementation services"
+    ],
+    "en:cve remediation service": [],
+    "en:java modernization consultant": [],
+    "en:spring boot production readiness": [
+      "spring boot production ready features",
+      "why spring boot is production ready",
+      "spring boot production ready endpoints",
+      "spring boot production ready project",
+      "spring boot 4 production ready",
+      "spring boot actuator production ready features"
+    ],
+    "de:spring boot migration": [
+      "spring boot migration guide",
+      "spring boot migration guide 3 to 4",
+      "spring boot migration",
+      "spring boot migration from 3 to 4",
+      "spring boot migration guide 4",
+      "spring boot migration 4",
+      "spring boot migration 3.4 to 3.5",
+      "spring boot migration 3.5 to 4",
+      "spring boot migration skill",
+      "spring boot migration from 2 to 3"
+    ],
+    "de:spring boot update": [
+      "spring boot update",
+      "spring boot update 3 to 4",
+      "spring boot entity update",
+      "spring boot update guide",
+      "spring boot update configuration properties runtime",
+      "how to update tomcat version in spring boot",
+      "spring boot update dependencies",
+      "spring boot update 3.5 to 4",
+      "spring boot update calendar",
+      "spring boot update 4"
+    ],
+    "de:spring boot sicherheitsupdate": [],
+    "de:java update beratung": [],
+    "de:software modernisierung beratung": [],
+    "de:sbom beratung": [],
+    "de:cra beratung": [
+      "cra beratung"
+    ],
+    "de:cyber resilience act beratung": [
+      "cyber resilience act beratung"
+    ],
+    "de:ki integration": [
+      "ki integrationsmanager",
+      "ki integration home assistant",
+      "ki integration weiterbildung",
+      "ki integration jobs",
+      "ki integration in unternehmen",
+      "ki integrationsmanager ihk",
+      "ki integration und prozessautomatisierung",
+      "ki integration outlook",
+      "ki integration manager",
+      "ki integration whatsapp"
+    ],
+    "de:ki beratung unternehmen": [
+      "ki beratung unternehmen",
+      "ki beratung für unternehmen",
+      "ki beratung für kleine unternehmen",
+      "ki beratung salzburg für unternehmen"
+    ],
+    "de:llm integration": [
+      "llm integration",
+      "llm integration in python",
+      "llm integration patterns",
+      "llm integration meaning",
+      "llm integration with spring boot",
+      "llm integration interview questions",
+      "llm integration engineer",
+      "llm integration home assistant",
+      "llm integration architecture",
+      "llm integration jobs"
+    ],
+    "de:rag beratung": [
+      "rag beratung"
+    ],
+    "de:ai integration": [
+      "ai integration expert",
+      "ai integration",
+      "ai integration engineer",
+      "ai integration expert leaders of ai",
+      "ai integration jobs",
+      "ai integration vreden",
+      "ai integration home assistant",
+      "ai integration expert fresenius",
+      "ai integration manager",
+      "ai integration platform"
+    ],
+    "de:spring boot beratung": [],
+    "de:java beratung": []
+  }
+}
