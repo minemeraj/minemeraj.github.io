@@ -121,6 +121,12 @@ and citation work.
   referrals such as `chatgpt.com`, `claude.ai`, `perplexity.ai` and `copilot.microsoft.com`.
 - Cloudflare AI Crawl Control: available in the zone dashboard; review crawler
   activity after traffic accumulates.
+- Cloudflare Analytics Engine: dataset `shahriarrobbani_events` via Worker
+  binding `ANALYTICS`; records search queries, Markdown requests, contact
+  outcomes and 404s. Query examples: `docs/analytics-engine.md`.
+- Scheduled SEO maintenance: `.github/workflows/seo-maintenance.yml` runs weekly
+  with existing IndexNow and Linkinator actions. First manual run submitted 58
+  IndexNow URLs and checked 213 internal links with no broken links.
 - Cloudflare AEO Visibility Dashboard: not available in this account yet
   (early access). Recheck the zone Overview tab.
 - Google Search Console generative AI performance report: wait for impressions
