@@ -94,6 +94,19 @@ Add one row per prompt, engine and run date. Keep failed or zero-mention runs.
 | 2026-12-25 | 19 | | | | | | | |
 | 2026-12-25 | 20 | | | | | | | |
 
+## First external baseline
+
+HubSpot AI Search Grader (free one-time check, 2026-12-25, Germany, Software
+Engineering Consulting):
+
+- ChatGPT-backed view: **27/100** overall; Brand Recognition 1/20, Market Score
+  3/10, Presence Quality 3/20, Brand Sentiment 20/40, Share of Voice 0/10.
+- Google-backed view: **30/100** overall; Brand Recognition 2/20, Market Score
+  3/10, Presence Quality 5/20, Brand Sentiment 20/40, Share of Voice 0/10.
+
+This is a third-party estimate, not a ranking guarantee. Recheck after content
+and citation work.
+
 ## Technical baseline
 
 - Google Search Console: domain property verified; sitemap-0.xml submitted with
