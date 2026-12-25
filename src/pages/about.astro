@@ -1,5 +1,6 @@
 ---
 import ImageMod from "@/components/ImageMod.astro";
+import CopyMarkdown from "@/components/CopyMarkdown.astro";
 import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
@@ -8,12 +9,14 @@ import {
   siteIdentity,
   webPageSchema,
 } from "@/lib/schema";
+import { markdownPathFor } from "@/lib/utils/markdown";
 import { markdownify } from "@/lib/utils/textConverter";
 import { render } from "astro:content";
 
 const aboutIndex = await getListPage("about", "-index");
 const { Content } = await render(aboutIndex);
 const { title, description, meta_title, image } = aboutIndex.data;
+const markdownHref = markdownPathFor(Astro.url.pathname);
 
 const buildDrafts = process.argv.includes("--buildDrafts");
 if (!buildDrafts && aboutIndex.data.draft) {
@@ -71,7 +74,18 @@ const schema = [
               />
             )
           }
-          <h1 set:html={markdownify(title)} class="h3 mb-6" />
+          <div class="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row">
+            <h1 set:html={markdownify(title)} class="h3 mb-0" />
+            {
+              markdownHref && (
+                <CopyMarkdown
+                  href={markdownHref}
+                  locale="en"
+                  className="shrink-0"
+                />
+              )
+            }
+          </div>
           <div class="content">
             <Content />
           </div>

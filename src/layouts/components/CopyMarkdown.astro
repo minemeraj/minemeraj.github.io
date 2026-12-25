@@ -1,0 +1,220 @@
+---
+import { IoCheckmarkOutline, IoCopyOutline, IoDocumentTextOutline } from "react-icons/io5";
+import { ui, type Locale } from "@/i18n/ui";
+import { markdownPathFor } from "@/lib/utils/markdown";
+
+interface Props {
+  href?: string;
+  locale?: Locale;
+  className?: string;
+}
+
+const { href, locale = "en", className = "" } = Astro.props;
+const markdownHref = href ?? markdownPathFor(Astro.url.pathname);
+const t = ui[locale].markdown;
+---
+
+{
+  markdownHref && (
+    <div
+      class:list={[
+        "copy-markdown not-prose inline-flex items-stretch overflow-hidden rounded-lg border border-border bg-body text-text-dark shadow-sm dark:border-darkmode-border dark:bg-darkmode-body dark:text-darkmode-text-light",
+        className,
+      ]}
+    >
+      <button
+        type="button"
+        class="copy-markdown-button inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold transition hover:bg-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary dark:hover:bg-darkmode-light dark:focus-visible:ring-darkmode-primary"
+        data-copy-markdown
+        data-markdown-url={markdownHref}
+        data-label-copy={t.copy}
+        data-label-copying={t.copying}
+        data-label-copied={t.copied}
+        data-label-failed={t.failed}
+        data-state="idle"
+      >
+        <IoCopyOutline
+          className="h-4 w-4 shrink-0"
+          data-copy-icon="copy"
+          aria-hidden="true"
+        />
+        <IoCheckmarkOutline
+          className="hidden h-4 w-4 shrink-0"
+          data-copy-icon="check"
+          aria-hidden="true"
+        />
+        <span data-copy-label>{t.copy}</span>
+        <span
+          class="sr-only"
+          role="status"
+          aria-live="polite"
+          data-copy-status
+        />
+      </button>
+      <a
+        href={markdownHref}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center border-l border-border px-2.5 py-2 text-text-light transition hover:bg-light hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary dark:border-darkmode-border dark:text-darkmode-text-light dark:hover:bg-darkmode-light dark:hover:text-darkmode-primary dark:focus-visible:ring-darkmode-primary"
+        aria-label={t.view}
+        title={t.view}
+      >
+        <IoDocumentTextOutline className="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+  )
+}
+
+<script>
+  const copyText = async (text: string) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch {
+        // Fall through to the legacy copy path when clipboard permission is denied.
+      }
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.top = "0";
+    textarea.style.left = "-9999px";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const legacyCopy = (
+      document as unknown as {
+        execCommand?: (commandId: string) => boolean;
+      }
+    ).execCommand;
+    const copied = legacyCopy ? legacyCopy.call(document, "copy") : false;
+    textarea.remove();
+    if (!copied) throw new Error("Clipboard copy failed");
+  };
+
+  const buttonState = (button: HTMLButtonElement) => ({
+    copy: button.dataset.labelCopy || "Copy as Markdown",
+    copying: button.dataset.labelCopying || "Copying…",
+    copied: button.dataset.labelCopied || "Copied",
+    failed: button.dataset.labelFailed || "Copy failed",
+  });
+
+  const setState = (
+    button: HTMLButtonElement,
+    state: "idle" | "loading" | "copied" | "error",
+  ) => {
+    const labels = buttonState(button);
+    const label = button.querySelector<HTMLElement>("[data-copy-label]");
+    const status = button.querySelector<HTMLElement>("[data-copy-status]");
+    const copyIcon = button.querySelector<HTMLElement>('[data-copy-icon="copy"]');
+    const checkIcon = button.querySelector<HTMLElement>('[data-copy-icon="check"]');
+
+    const text =
+      state === "loading"
+        ? labels.copying
+        : state === "copied"
+          ? labels.copied
+          : state === "error"
+            ? labels.failed
+            : labels.copy;
+
+    button.dataset.state = state;
+    button.disabled = state === "loading";
+    button.setAttribute("aria-busy", state === "loading" ? "true" : "false");
+    if (label) label.textContent = text;
+    if (status) {
+      status.textContent =
+        state === "copied" || state === "error" ? text : "";
+    }
+    copyIcon?.classList.toggle("hidden", state === "copied");
+    checkIcon?.classList.toggle("hidden", state !== "copied");
+  };
+
+  const resetTimers = new WeakMap<HTMLButtonElement, number>();
+  const markdownText = new Map<string, string>();
+  const markdownRequests = new Map<string, Promise<string>>();
+
+  const loadMarkdown = (url: string) => {
+    const cached = markdownText.get(url);
+    if (cached !== undefined) return Promise.resolve(cached);
+
+    const existing = markdownRequests.get(url);
+    if (existing) return existing;
+
+    const request = fetch(url, {
+      headers: {
+        Accept: "text/markdown, text/plain;q=0.9, */*;q=0.1",
+      },
+      credentials: "same-origin",
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Markdown request failed with ${response.status}`);
+        }
+        const markdown = await response.text();
+        if (!markdown.trim()) throw new Error("Markdown response was empty");
+        markdownText.set(url, markdown);
+        return markdown;
+      })
+      .finally(() => {
+        markdownRequests.delete(url);
+      });
+
+    markdownRequests.set(url, request);
+    return request;
+  };
+
+  const preloadFromTarget = (target: EventTarget | null) => {
+    const button = target instanceof Element
+      ? target.closest<HTMLButtonElement>("[data-copy-markdown]")
+      : null;
+    const url = button?.dataset.markdownUrl;
+    if (url) loadMarkdown(url).catch(() => {});
+  };
+
+  document.addEventListener("pointerenter", (event) => {
+    preloadFromTarget(event.target);
+  }, true);
+  document.addEventListener("pointerdown", (event) => {
+    preloadFromTarget(event.target);
+  }, true);
+  document.addEventListener("focusin", (event) => {
+    preloadFromTarget(event.target);
+  }, true);
+
+  const resetLater = (button: HTMLButtonElement, delay: number) => {
+    const current = resetTimers.get(button);
+    if (current) window.clearTimeout(current);
+    const timer = window.setTimeout(() => {
+      resetTimers.delete(button);
+      setState(button, "idle");
+    }, delay);
+    resetTimers.set(button, timer);
+  };
+
+  document.addEventListener("click", async (event) => {
+    const target = event.target instanceof Element
+      ? event.target.closest("[data-copy-markdown]")
+      : null;
+    if (!(target instanceof HTMLButtonElement)) return;
+    if (target.dataset.state === "loading") return;
+
+    const url = target.dataset.markdownUrl;
+    if (!url) return;
+
+    setState(target, "loading");
+    try {
+      const cached = markdownText.get(url);
+      const markdown = cached ?? (await loadMarkdown(url));
+      await copyText(markdown);
+      setState(target, "copied");
+      resetLater(target, 2200);
+    } catch (error) {
+      console.error("Copy as Markdown failed:", error);
+      setState(target, "error");
+      resetLater(target, 3000);
+    }
+  });
+</script>

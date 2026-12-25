@@ -165,7 +165,7 @@ Generated during `pnpm build`:
 - `/sitemap-index.xml` and `/sitemap-0.xml`
 - `/robots.txt` with absolute sitemap URL and crawl signals
 - `/llms.txt`, `/llms-full.txt`, `/de/llms.txt`, `/de/llms-full.txt`
-- Per-page Markdown and `/search-index.json`
+- Per-page Markdown alternates, a Copy as Markdown button, and `/search-index.json`
 - `/.well-known/agent-skills/index.json` with SHA-256 digests of rendered skill templates from `src/content/agent-skills/`
 - `/.well-known/ai-catalog.json` and `/.well-known/api-catalog`
 

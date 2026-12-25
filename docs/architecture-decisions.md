@@ -60,7 +60,8 @@ Date: 2026-12-24
 ## Verification Record
 
 - `pnpm check`: 0 errors, 0 warnings, 0 hints.
-- Production build with `SITE_URL=https://shahriarrobbani.com`: passed; 113 HTML pages, 56 Markdown alternates, 58 sitemap URLs (29 EN/29 DE), 56 search entries (28 DE).
+- Production build with `SITE_URL=https://shahriarrobbani.com`: passed; 113 HTML pages, 58 Markdown alternates (29 DE), 58 sitemap URLs (29 EN/29 DE), 58 search entries (29 DE).
+- Copy as Markdown button appears on all 58 indexable EN/DE pages; every linked Markdown URL exists. Excluded from tags and paginated archives.
 - Generated-output audit: no `The Weekend Projects`/`theweekendprojects`/Formspree/`YOUR_FORM_ID` strings; no dead internal links; all image references exist.
 - Worker local tests: German Markdown negotiation, search, contact 200 EN/DE with mock provider, invalid email 400, wrong origin 403, GET 405, honeypot suppressed delivery.
 - Live Cloudflare checks on 2026-12-24/25: apex and selected routes return 200; `www` returns 301 to apex; Markdown negotiation returns `text/markdown` with `Vary: Accept`; HTML keeps `text/html`; search returns JSON; discovery files return expected MIME types.

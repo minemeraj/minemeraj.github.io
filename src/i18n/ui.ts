@@ -49,6 +49,7 @@ export const ui = {
     categoryLabels: {
       "software-supply-chain-security": "Software Supply Chain Security",
       "software-supply-chain": "Software Supply Chain Security",
+      "java--spring-boot": "Java & Spring Boot",
       "java-spring-boot": "Java & Spring Boot",
       "spring-boot": "Java & Spring Boot",
       "developer-tools": "Developer Tools",
@@ -88,6 +89,13 @@ export const ui = {
       tags: "Tags",
       share: "Share",
       relatedPosts: "Related articles",
+    },
+    markdown: {
+      copy: "Copy as Markdown",
+      copying: "Copying…",
+      copied: "Copied",
+      failed: "Copy failed",
+      view: "View Markdown",
     },
     pagination: {
       previous: "Previous",
@@ -164,6 +172,7 @@ export const ui = {
     categoryLabels: {
       "software-supply-chain-security": "Software-Lieferkettensicherheit",
       "software-supply-chain": "Software-Lieferkettensicherheit",
+      "java--spring-boot": "Java & Spring Boot",
       "java-spring-boot": "Java & Spring Boot",
       "spring-boot": "Java & Spring Boot",
       "developer-tools": "Entwickler-Tools",
@@ -211,6 +220,13 @@ export const ui = {
       tags: "Tags",
       share: "Teilen",
       relatedPosts: "Ähnliche Artikel",
+    },
+    markdown: {
+      copy: "Als Markdown kopieren",
+      copying: "Wird kopiert…",
+      copied: "Kopiert",
+      failed: "Kopieren fehlgeschlagen",
+      view: "Markdown ansehen",
     },
     pagination: {
       previous: "Zurück",

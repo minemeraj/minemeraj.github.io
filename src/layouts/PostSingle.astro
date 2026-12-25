@@ -1,5 +1,6 @@
 ---
 import BlogCard from "@/components/BlogCard.astro";
+import CopyMarkdown from "@/components/CopyMarkdown.astro";
 import Share from "@/components/Share.astro";
 import config from "@/config/config.json";
 import { ui, type Locale } from "@/i18n/ui";
@@ -7,6 +8,7 @@ import { categoryLabel, tagLabel } from "@/i18n/labels";
 import Disqus from "@/helpers/Disqus";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
+import { markdownPathFor } from "@/lib/utils/markdown";
 import similarItems from "@/lib/utils/similarItems";
 import { humanize, markdownify, slugify } from "@/lib/utils/textConverter";
 import { localizeUrl } from "@/lib/utils/url";
@@ -38,6 +40,7 @@ const avatar =
     : config.metadata.author_avatar;
 const aboutHref = localizeUrl("/about", locale);
 const consultingHref = localizeUrl("/consulting", locale);
+const markdownHref = markdownPathFor(Astro.url.pathname);
 ---
 
 <section class="section pt-7">
@@ -57,7 +60,18 @@ const consultingHref = localizeUrl("/consulting", locale);
             </div>
           )
         }
-        <h1 set:html={markdownify(title)} class="h2 mb-4" />
+        <div class="mb-4 flex flex-col items-start justify-between gap-4 sm:flex-row">
+          <h1 set:html={markdownify(title)} class="h2 mb-0" />
+          {
+            markdownHref && (
+              <CopyMarkdown
+                href={markdownHref}
+                locale={locale}
+                className="shrink-0"
+              />
+            )
+          }
+        </div>
         <ul class="mb-4">
           <li class="mr-4 inline-block">
             <a href={aboutHref} rel="author">

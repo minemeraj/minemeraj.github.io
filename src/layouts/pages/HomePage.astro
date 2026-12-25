@@ -1,9 +1,11 @@
 ---
 import BlogCard from "@/components/BlogCard.astro";
+import CopyMarkdown from "@/components/CopyMarkdown.astro";
 import Base from "@/layouts/Base.astro";
 import { expertiseContent, homeContent, projectContent } from "@/data/siteContent";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { webPageSchema } from "@/lib/schema";
+import { markdownPathFor } from "@/lib/utils/markdown";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 import { localizeUrl } from "@/lib/utils/url";
 import type { Locale } from "@/i18n/ui";
@@ -19,6 +21,7 @@ const project = projectContent[locale];
 const collection = locale === "de" ? "blogDe" : "blog";
 const latestPosts = sortByDate(await getSinglePage(collection)).slice(0, 3);
 const path = locale === "de" ? "/de" : "/";
+const markdownHref = markdownPathFor(Astro.url.pathname);
 const schema = [
   webPageSchema({
     type: "WebPage",
@@ -68,6 +71,15 @@ const schema = [
             >
               {t.articlesCta} →
             </a>
+            {
+              markdownHref && (
+                <CopyMarkdown
+                  href={markdownHref}
+                  locale={locale}
+                  className="self-center"
+                />
+              )
+            }
           </div>
         </div>
       </div>

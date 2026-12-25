@@ -20,7 +20,7 @@ const categoryGuides: Record<
     description:
       "Praxisnahe Artikel zu SBOMs, CycloneDX, OWASP Dependency-Track, Schwachstellenreaktion, CRA-Vorbereitung und praktischen Workflows für Software-Lieferkettensicherheit.",
   },
-  "java-spring-boot": {
+  "java--spring-boot": {
     title: "Java & Spring Boot",
     metaTitle: "Java- und Spring-Boot-Artikel",
     description:
@@ -73,7 +73,7 @@ const schema = [
   noindex={!guide}
   schema={schema}
 >
-  <PageHeader title={title} />
+  <PageHeader title={title} showMarkdown={Boolean(guide)} />
   <section class="section-sm">
     <div class="container">
       <div class="row justify-center">

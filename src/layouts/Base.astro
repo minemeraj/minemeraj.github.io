@@ -7,6 +7,7 @@ import {
   webSiteSchema,
   type JsonLd,
 } from "@/lib/schema";
+import { markdownPathFor } from "@/lib/utils/markdown";
 import {
   localePath,
   stripBase,
@@ -66,7 +67,7 @@ const meta = localeMeta[locale];
 const origin = siteOrigin;
 const currentPath = stripBase(Astro.url.pathname);
 const neutralPath = stripLocale(currentPath);
-const isPaginated = /^\/(?:de\/)?blog\/page(?:\/|$)/.test(currentPath);
+const markdownHref = markdownPathFor(Astro.url.pathname);
 const canonicalUrl = toAbsoluteUrl(origin, currentPath);
 const canonicalHref = canonical || canonicalUrl;
 const englishHref = toAbsoluteUrl(origin, localePath(neutralPath, "en"));
@@ -205,15 +206,11 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": grap
       href={withBase(locale === "de" ? "/de/llms.txt" : "/llms.txt")}
     />
     {
-      !noindex && !isPaginated && (
+      !noindex && markdownHref && (
         <link
           rel="alternate"
           type="text/markdown"
-          href={withBase(
-            stripBase(Astro.url.pathname) === "/"
-              ? "/index.md"
-              : `${stripBase(Astro.url.pathname)}.md`,
-          )}
+          href={markdownHref}
         />
       )
     }
