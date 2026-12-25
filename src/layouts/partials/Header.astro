@@ -90,7 +90,7 @@ const utilityLinkClass =
     <!-- /navbar toggler -->
     <ul
       id="nav-menu"
-      class="navbar-nav order-3 hidden w-full pb-6 lg:order-1 lg:flex lg:w-auto lg:flex-nowrap lg:items-center lg:space-x-1 lg:pb-0 xl:space-x-2"
+      class="navbar-nav order-3 hidden w-full pb-6 lg:order-1 lg:flex lg:w-auto lg:flex-nowrap lg:items-center lg:space-x-2 lg:pb-0"
     >
       {
         main.map((menu) => (
@@ -144,7 +144,7 @@ const utilityLinkClass =
           </>
         ))
       }
-      <li class="mt-3 lg:hidden">
+      <li class="mt-3 sm:hidden">
         <a class="btn btn-outline-primary w-full" href={languageHref}>
           {t.common.switchLanguage}
         </a>
@@ -166,11 +166,11 @@ const utilityLinkClass =
         )
       }
     </ul>
-    <div class="order-1 ml-auto flex shrink-0 items-center gap-0 whitespace-nowrap sm:gap-1 md:order-2 lg:order-2 lg:ml-auto">
+    <div class="order-1 ml-auto flex shrink-0 items-center gap-2 whitespace-nowrap md:order-2 lg:order-2 lg:ml-auto">
       {
         settings.search && (
           <button
-            class="mr-4 inline-flex h-11 min-w-11 items-center justify-center border-r border-border pr-4 text-xl text-text-dark transition hover:text-primary dark:border-darkmode-border dark:text-white dark:hover:text-darkmode-primary lg:mr-5 lg:pr-5"
+            class="mr-0 inline-flex h-11 min-w-11 items-center justify-center border-r border-border pr-2 text-xl text-text-dark transition hover:text-primary sm:mr-2 sm:pr-3 dark:border-darkmode-border dark:text-white dark:hover:text-darkmode-primary lg:mr-5 lg:pr-5"
             type="button"
             aria-label={t.common.search}
             aria-haspopup="dialog"
@@ -183,7 +183,7 @@ const utilityLinkClass =
       <a
         href={languageHref}
         aria-label={t.common.switchLanguageAria}
-        class={`${utilityLinkClass} hidden text-sm font-semibold lg:inline-flex`}
+        class={`${utilityLinkClass} hidden text-sm font-semibold sm:inline-flex`}
       >
         {t.common.switchLanguage}
       </a>

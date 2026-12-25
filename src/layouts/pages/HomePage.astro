@@ -116,9 +116,9 @@ const schema = [
               </div>
               <div>
                 <p class="mb-4 text-lg">{area.summary}</p>
-                <ul class="mb-5 grid gap-x-6 gap-y-2 text-base sm:grid-cols-2">
+                <ul class="mb-5 grid gap-x-6 gap-y-2 text-base lg:grid-cols-2">
                   {area.problems.slice(0, 4).map((problem) => (
-                    <li class="flex gap-2">
+                    <li class="flex min-w-0 gap-2">
                       <span
                         aria-hidden="true"
                         class="mt-0.5 text-text-light dark:text-darkmode-text-light"
@@ -208,7 +208,7 @@ const schema = [
           <div class="row">
             {latestPosts.map((post) => (
               <div class="mb-12 md:col-6 lg:col-4">
-                <BlogCard data={post} locale={locale} />
+                <BlogCard data={post} locale={locale} headingLevel={3} />
               </div>
             ))}
           </div>

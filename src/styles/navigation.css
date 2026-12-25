@@ -18,6 +18,14 @@
   @apply text-center lg:text-left;
 }
 
+@media (max-width: 1023px) {
+  .navbar-nav:not(.hidden) {
+    max-height: calc(100dvh - var(--header-height) - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 .nav-link {
   @apply text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary block min-h-11 min-w-11 cursor-pointer p-3 text-center font-semibold transition lg:inline-flex lg:items-center lg:justify-center lg:px-2 lg:py-2;
 }

@@ -20,7 +20,7 @@ h5,
 h6 {
   @apply font-secondary font-bold leading-tight text-text-dark dark:text-darkmode-text-dark;
   hyphens: auto;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 h1,
@@ -30,27 +30,27 @@ h1,
 
 h2,
 .h2 {
-  @apply text-h2-sm md:text-h2;
+  @apply text-[1.875rem] md:text-h2;
 }
 
 h3,
 .h3 {
-  @apply text-h3-sm md:text-h3;
+  @apply text-[1.4375rem] md:text-h3;
 }
 
 h4,
 .h4 {
-  @apply text-h4;
+  @apply text-[1.25rem] md:text-h4;
 }
 
 h5,
 .h5 {
-  @apply text-h5;
+  @apply text-[1.125rem] md:text-h5;
 }
 
 h6,
 .h6 {
-  @apply text-h6;
+  @apply text-[1rem] md:text-h6;
 }
 
 b,
@@ -75,6 +75,13 @@ blockquote > p {
 
 button {
   @apply cursor-pointer;
+}
+
+a,
+button,
+summary,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 ::selection {

@@ -207,7 +207,7 @@ const markdownHref = markdownPathFor(Astro.url.pathname);
           <div class="row">
             {similarPosts.map((post) => (
               <div class="mb-12 md:col-6 lg:col-4">
-                <BlogCard data={post} locale={locale} />
+                <BlogCard data={post} locale={locale} headingLevel={3} />
               </div>
             ))}
           </div>

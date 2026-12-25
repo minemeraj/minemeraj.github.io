@@ -563,3 +563,65 @@ Deep browser pass across 28 EN/DE routes at 320, 390, 768, 1024, and 1440px
   Impeccable `detect` on home, consulting, projects, expertise, contact, and
   article at 1440 and 390 reports 0 hard findings after the final pass.
   Taste `copy-lint` reports 0 FAIL and 2 WARN (stat strip on consulting EN/DE).
+
+## Skills re-audit and device-width pass (2026-12-25)
+
+Rechecked built pages against UI/UX Pro Max UX rules, Impeccable `detect`,
+Taste `consistency` quick, and browser measurements and screenshots in light
+and dark mode at phone, tablet, laptop, desktop, and ultrawide widths.
+
+### Fixed in this pass
+
+- **Container gutters and max width.** `tailwind-bootstrap-grid` emits an
+  unlayered `.container` that overrode the components-layer rule. Result:
+  12px gutters at every width and breakpoint max-widths of 640/768/1024/1280/
+  1536px. Impeccable flagged body text bleeding to the viewport edge at 768
+  and 1024. One unlayered container rule in `main.css` now sets gutters of
+  12px under 360px, 16px default, 24px from 640px, 32px from 1024px, with a
+  1320px cap.
+- **Mobile heading hierarchy.** Mobile H1 (40px) sat above H2 (35.8px), and
+  article H1 (36px) sat above H2 (35.8px). Mobile scale is now H2 30px, H3
+  23px, H4 20px, H5 18px, H6 16px, including article prose headings. Desktop
+  scale is unchanged.
+- **Header controls.** Nav-link gap at 1024-1152px and utility gap at 1280px
+  raised from 4px to 8px. Language switch stays in the bar from 640px up and
+  in the menu below 640px. Header stays one 76px row from 320 to 1440px.
+- **Short landscape menu.** Mobile menu scrolls on short viewports with
+  `max-height: calc(100dvh - var(--header-height) - 1rem)` and `overflow-y:
+  auto`. At 640x360 the last link is reachable by scrolling the menu.
+- **Long German words.** Home problem lists use one column below `lg` and
+  `min-w-0`; headings use `overflow-wrap: anywhere`; German topic cards use
+  inline-block title links. Cleared 768-900px list overflow and 320/1024px
+  topic heading spill.
+- **Touch targets and spacing.** Footer links and tag pills have `min-w-11`;
+  links, buttons, and summaries use `touch-action: manipulation`.
+- **Inline code.** Tailwind Typography's backtick pseudo-elements are removed.
+- **Heading order.** `BlogCard` takes a `headingLevel`: listing pages use
+  `h2`; cards under an existing section `h2` use `h3`. All built pages have
+  zero skipped heading levels.
+- **Text measure.** Blog index intro capped at `max-w-2xl`; consulting limits
+  text capped at `max-w-[60ch]`.
+
+### Verification
+
+- `pnpm check`: 0 errors, 0 warnings, 0 hints. Production build: 72 pages.
+- Browser audit across 14 widths (320-1920) and key EN/DE pages: no page
+  overflow, header wrap or overlap, undersized targets, under-8px header gaps,
+  clipped text, broken images, or small body text. The related-posts Bootstrap
+  row keeps its 12px negative gutter; it does not widen the page.
+- Impeccable `detect` at 320, 390, 768, 1024, and 1440 on home, blog, German
+  topics, German home/contact, topics, courses, migration article, consulting,
+  projects, expertise, and contact: 0 hard findings.
+- Search modal checked at 320, 390, and 1024: lazy index, 15 results, arrow
+  selection, body scroll lock, focus restore.
+
+### Remaining advisory findings
+
+- Taste strict house rules still flag the text-led consultancy design:
+  `no-visual`, `text-only`, `button-styles`, `off-grid`, `nav-family`,
+  `section-gaps`, and `fold-cut`. These need real project/product imagery or
+  a broader redesign, not a bug fix; no stock or invented visuals were added.
+- The home proof card can peek below the fold at 390x844. It is kept as the
+  evidence cue after the hero CTA.
+- Pricing, Impressum data, AI placement, and booking link still need owner
+  input.

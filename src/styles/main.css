@@ -20,3 +20,31 @@
   @import "./buttons.css";
   @import "./search.css";
 }
+
+/* tailwind-bootstrap-grid emits an unlayered .container that overrides the
+   components-layer rule. Keep one fluid container with real gutters and a
+   1320px cap on large screens. */
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (max-width: 359px) {
+  .container {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 2rem;
+  }
+}

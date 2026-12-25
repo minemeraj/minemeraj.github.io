@@ -7,11 +7,6 @@
   @apply py-14 xl:py-16;
 }
 
-/* container */
-.container {
-  @apply mx-auto w-full max-w-[1320px] px-6 lg:px-8;
-}
-
 /* skip link */
 .skip-link {
   @apply bg-primary dark:bg-darkmode-primary dark:text-text-dark fixed left-4 top-4 z-[60] -translate-y-24 rounded-lg px-4 py-3 font-semibold text-white opacity-0 transition focus:translate-y-0 focus:opacity-100;
@@ -225,7 +220,7 @@
 }
 
 .tag-link {
-  @apply inline-flex min-h-11 items-center rounded-lg bg-light px-3 text-sm font-medium text-text-dark transition hover:bg-primary hover:text-white dark:bg-darkmode-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-primary dark:hover:text-text-dark;
+  @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg bg-light px-3 text-sm font-medium text-text-dark transition hover:bg-primary hover:text-white dark:bg-darkmode-light dark:text-darkmode-text-dark dark:hover:bg-darkmode-primary dark:hover:text-text-dark;
 }
 
 .form-input[aria-invalid="true"] {
@@ -258,8 +253,8 @@
   @apply prose max-w-none break-words;
   overflow-wrap: anywhere;
   @apply prose-headings:mb-[.3em] prose-headings:mt-[.7em] prose-headings:scroll-mt-24 prose-headings:text-text-dark dark:prose-headings:text-darkmode-text-dark;
-  @apply prose-h2:text-h2-sm md:prose-h2:text-h2;
-  @apply prose-h3:text-h3-sm md:prose-h3:text-h3;
+  @apply prose-h2:text-[1.875rem] md:prose-h2:text-h2;
+  @apply prose-h3:text-[1.4375rem] md:prose-h3:text-h3;
   @apply prose-p:text-base prose-p:leading-relaxed prose-p:text-text dark:prose-p:text-darkmode-text;
   @apply prose-a:text-text prose-a:[&.btn]:no-underline dark:prose-a:text-darkmode-text;
   @apply prose-img:max-w-full prose-img:rounded;
@@ -308,6 +303,12 @@
 
 .content > blockquote:first-child p > strong:first-child {
   @apply font-secondary font-bold text-text-dark dark:text-darkmode-text-dark;
+}
+
+/* Tailwind Typography wraps inline code in backticks; remove them. */
+.content code::before,
+.content code::after {
+  content: none !important;
 }
 
 /* Mermaid diagrams: render as responsive SVG inside the article column. */

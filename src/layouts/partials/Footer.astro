@@ -30,7 +30,7 @@ const copyright = locale === "de" ? t.site.copyright : config.params.copyright;
               footer.map((menu) => (
                 <li>
                   <a
-                    class="text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary inline-flex min-h-11 items-center text-sm font-medium transition"
+                    class="text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary inline-flex min-h-11 min-w-11 items-center text-sm font-medium transition"
                     href={localizeUrl(menu.url, locale)}
                   >
                     {menu.name}

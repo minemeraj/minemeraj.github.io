@@ -12,10 +12,15 @@ const {
   summary_length,
   blog_folder,
 }: { summary_length: number; blog_folder: string } = config.settings;
-const { data, locale = "en" } = Astro.props as { data: any; locale?: Locale };
+const {
+  data,
+  locale = "en",
+  headingLevel = 2,
+} = Astro.props as { data: any; locale?: Locale; headingLevel?: 2 | 3 };
 const { title, image, date, author, categories } = data.data;
 const t = ui[locale];
 const postHref = localizeUrl(`/${blog_folder}/${data.id}`, locale);
+const Heading = headingLevel === 3 ? "h3" : "h2";
 ---
 
 <article class="flex h-full flex-col">
@@ -32,14 +37,14 @@ const postHref = localizeUrl(`/${blog_folder}/${data.id}`, locale);
       />
     )
   }
-  <h3 class="h4 mb-2">
+  <Heading class="h4 mb-2">
     <a
-      class="decoration-2 underline-offset-4 transition hover:text-primary hover:underline dark:hover:text-darkmode-primary"
+      class="inline-block min-h-11 decoration-2 underline-offset-4 transition hover:text-primary hover:underline dark:hover:text-darkmode-primary"
       href={postHref}
     >
       {title}
     </a>
-  </h3>
+  </Heading>
   <ul
     class="article-meta mb-3 flex flex-wrap items-center gap-x-4 text-sm text-text-light dark:text-darkmode-text-light"
   >
