@@ -1,0 +1,60 @@
+{
+  "accessed": "2026-12-25",
+  "source": "Google Trends Explore, web search, past 12 months, weekly resolution",
+  "method": "Each row is a separate five-term comparison. Means are the arithmetic mean of the 53 weekly index values shown by Google Trends. Every row includes the anchor term 'code review' so rows for the same region are roughly comparable. Values are relative search-interest indices, not search volumes.",
+  "caveats": [
+    "Some terms are ambiguous (for example 'code review' includes learning and job queries; 'cloud kosten' includes cloud storage queries).",
+    "Values below 1 are easily rounded to 0 and should be read as 'very low relative interest', not proof of zero demand.",
+    "Google Trends normalizes each five-term comparison. Use the anchor term to compare rows, not raw values across unrelated comparisons."
+  ],
+  "comparisons": [
+    {
+      "region": "US",
+      "hl": "en-US",
+      "terms": ["code review", "ai coding", "ai code review", "mcp server", "llm integration"],
+      "means": [35.5, 11.3, 5.3, 8.4, 0.8]
+    },
+    {
+      "region": "US",
+      "hl": "en-US",
+      "terms": ["code review", "software security", "sbom", "cyber resilience act", "vulnerability management"],
+      "means": [35.5, 9.6, 0.6, 0, 1.7]
+    },
+    {
+      "region": "US",
+      "hl": "en-US",
+      "terms": ["code review", "devops", "developer productivity", "platform engineering", "software architecture"],
+      "means": [35.5, 11.8, 0.5, 3.2, 2.5]
+    },
+    {
+      "region": "US",
+      "hl": "en-US",
+      "terms": ["code review", "technical debt", "legacy modernization", "cloud cost optimization", "software testing"],
+      "means": [35.5, 0.7, 0.1, 0.2, 6.4]
+    },
+    {
+      "region": "DE",
+      "hl": "de",
+      "terms": ["code review", "ki programmierung", "ki coding agent", "software modernisierung", "technische schulden"],
+      "means": [29.4, 0.1, 0, 0, 0]
+    },
+    {
+      "region": "DE",
+      "hl": "de",
+      "terms": ["code review", "software sicherheit", "sbom", "schwachstellenmanagement", "cyber resilience act"],
+      "means": [29.4, 0.4, 1.6, 0, 1.4]
+    },
+    {
+      "region": "DE",
+      "hl": "de",
+      "terms": ["code review", "mcp server", "llm integration", "ki code review", "spring ai mcp"],
+      "means": [29.4, 9.9, 0.6, 0, 0]
+    },
+    {
+      "region": "DE",
+      "hl": "de",
+      "terms": ["code review", "cloud kosten", "devops", "software testing", "kubernetes"],
+      "means": [29.4, 3.2, 10.5, 3.2, 14.8]
+    }
+  ]
+}
