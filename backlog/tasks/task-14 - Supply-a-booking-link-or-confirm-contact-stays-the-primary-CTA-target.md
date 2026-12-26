@@ -4,7 +4,7 @@ title: Supply a booking link or confirm /contact stays the primary CTA target
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:40'
-updated_date: '2026-12-26 21:25'
+updated_date: '2026-12-26 21:29'
 labels:
   - owner
   - cta
@@ -36,4 +36,6 @@ The primary CTA is `Book a free 30-minute build-file check` / `Kostenlosen 30-Mi
 
 <!-- SECTION:NOTES:BEGIN -->
 Owner decisions (2026-12-26): add a calendar booking link for a free meeting; update all primary CTAs to point to booking; change CTA text to `Book a free 30-minute call` (German wording to confirm); keep `/contact` for general inquiries. No booking URL/provider supplied yet. Reference pattern inspected: perfinex.de uses Calendly inline embed on `/meeting` with CTA `Book My Free Call`. Next: owner creates Cal.com/Calendly/Google booking link; then implement external link or `/meeting` page.
+
+Owner chose Calendly (2026-12-26). Calendly signup page opened in browser; account/event creation needs owner login. Waiting for public 30-minute event URL. Then implement CTA text 'Book a free 30-minute call' / DE wording and update all primary CTAs; keep /contact for general inquiries.
 <!-- SECTION:NOTES:END -->
