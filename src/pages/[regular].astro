@@ -6,6 +6,7 @@ import {
   webPageSchema,
 } from "@/lib/schema";
 import PageHeader from "@/partials/PageHeader.astro";
+import ImpressumDetails from "@/components/ImpressumDetails.astro";
 import { render } from "astro:content";
 
 // get static paths for all pages
@@ -60,4 +61,5 @@ const schema = [
       </div>
     </div>
   </section>
+  {page.id === "impressum" && <ImpressumDetails />}
 </Base>

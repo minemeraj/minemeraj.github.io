@@ -1,0 +1,59 @@
+---
+import { Buffer } from "node:buffer";
+
+const details = {
+  name: "Shahriar Robbani",
+  street: "Schweilbacher Str. 101",
+  city: "52146 Würselen",
+  email: "contact@shahriarrobbani.com",
+  phone: "+49 1590 5817629",
+};
+
+const payload = Buffer.from(JSON.stringify(details), "utf8").toString("base64");
+
+const script = `(function () {
+  var payload = "${payload}";
+  function render() {
+    var fields;
+    try {
+      var bytes = Uint8Array.from(atob(payload), function (c) {
+        return c.charCodeAt(0);
+      });
+      fields = JSON.parse(new TextDecoder().decode(bytes));
+    } catch (error) {
+      console.error("Impressum details failed to load", error);
+      return;
+    }
+    document.querySelectorAll("[data-impressum]").forEach(function (el) {
+      var key = el.getAttribute("data-impressum");
+      var value = fields[key];
+      if (!value) return;
+      if (key === "email") {
+        var mail = document.createElement("a");
+        mail.href = "mailto:" + value;
+        mail.textContent = value;
+        el.replaceChildren(mail);
+      } else if (key === "phone") {
+        var phone = document.createElement("a");
+        phone.href = "tel:" + value.replace(/[^+0-9]/g, "");
+        phone.textContent = value;
+        el.replaceChildren(phone);
+      } else {
+        el.textContent = value;
+      }
+    });
+  }
+  window.__impressumRender = render;
+  if (!window.__impressumBound) {
+    window.__impressumBound = true;
+    document.addEventListener("astro:page-load", function () {
+      if (typeof window.__impressumRender === "function") {
+        window.__impressumRender();
+      }
+    });
+  }
+  render();
+})();`;
+---
+
+<script is:inline data-astro-rerun set:html={script}></script>
