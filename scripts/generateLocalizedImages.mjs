@@ -240,12 +240,6 @@ function localizeSvg(source, mapping) {
 const deDir = path.join(imagesDir, "de");
 fs.mkdirSync(deDir, { recursive: true });
 
-const avatarSource = fs.readFileSync(
-  path.join(imagesDir, "avatar-shahriar.svg"),
-  "utf8",
-);
-fs.writeFileSync(path.join(deDir, "avatar-shahriar.svg"), avatarSource, "utf8");
-
 for (const [file, mapping] of Object.entries(translationsByFile)) {
   const sourcePath = path.join(imagesDir, file);
   const source = fs.readFileSync(sourcePath, "utf8");
