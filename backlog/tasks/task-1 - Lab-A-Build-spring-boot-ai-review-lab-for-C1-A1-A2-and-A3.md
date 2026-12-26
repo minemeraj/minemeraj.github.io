@@ -4,13 +4,15 @@ title: 'Lab A: Build spring-boot-ai-review-lab for C1, A1, A2, and A3'
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:35'
+updated_date: '2026-12-26 11:55'
 labels:
   - lab
   - evidence
   - spring-boot
   - ai-review
 milestone: m-0
-dependencies: []
+dependencies:
+  - TASK-4
 documentation:
   - doc-4
   - doc-5
@@ -22,6 +24,8 @@ ordinal: 1000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+Build order #4 under epic TASK-30. Start only after flagship demo TASK-4 completes.
+
 Build the shared evidence lab for C1, A1, A2, and A3 from doc-4 (Niche Article Roadmap 2027).
 
 Repository: `shahriarspace/spring-boot-ai-review-lab` (new).

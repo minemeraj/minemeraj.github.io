@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:39'
-updated_date: '2026-12-26 11:40'
+updated_date: '2026-12-26 11:54'
 labels:
   - article
   - en
@@ -19,7 +19,7 @@ dependencies:
 documentation:
   - doc-4
   - doc-1
-priority: low
+priority: high
 type: docs
 ordinal: 12000
 ---
@@ -27,7 +27,7 @@ ordinal: 12000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Roadmap: doc-4 (Niche Article Roadmap 2027), brief C2, priority P3. Workflow: doc-1 (Article Workflow).
+Roadmap: doc-4 (Niche Article Roadmap 2027), brief C2. Flagship build order #1 under epic TASK-27. Workflow: doc-1 (Article Workflow).
 
 - Working slug: `ai-spring-boot-2-7-modernization-characterization-tests`
 - German title: "Characterization-Tests vor der KI-gestützten Modernisierung von Spring Boot 2.7"
@@ -68,7 +68,7 @@ Roadmap: doc-4 (Niche Article Roadmap 2027), brief C2, priority P3. Workflow: do
   `/blog/spring-boot-4-migration-checklist`, `/consulting`.
 - Kill criterion: if the Spring Boot 2.7 lab cannot build reproducibly in CI or
   the characterization tests cannot detect a behavior change, keep it as draft.
-- Effort: high. Priority: third.
+- Effort: high. Priority: flagship #1 under epic TASK-27.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

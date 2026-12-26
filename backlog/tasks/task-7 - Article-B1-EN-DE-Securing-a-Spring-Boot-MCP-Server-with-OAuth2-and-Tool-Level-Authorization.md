@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:39'
-updated_date: '2026-12-26 11:39'
+updated_date: '2026-12-26 11:54'
 labels:
   - article
   - en
@@ -27,7 +27,7 @@ ordinal: 7000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Roadmap: doc-4 (Niche Article Roadmap 2027), brief B1, priority P1. Workflow: doc-1 (Article Workflow).
+Roadmap: doc-4 (Niche Article Roadmap 2027), brief B1. AI Pilot build order #3 under epic TASK-29. Workflow: doc-1 (Article Workflow).
 
 - Working slug: `spring-boot-mcp-server-oauth2-tool-authorization`
 - German title: "Spring-Boot-MCP-Server mit OAuth2 und Tool-Autorisierung absichern"
@@ -74,7 +74,7 @@ Roadmap: doc-4 (Niche Article Roadmap 2027), brief B1, priority P1. Workflow: do
   `/blog/llm-integration-existing-spring-boot-application`, `/consulting`.
 - Kill criterion: if the pinned community module and a local issuer cannot pass
   the 401, 403, allowed-call, and Origin tests in CI, keep the article as draft.
-- Effort: high. Priority: first.
+- Effort: high. Build order #3 under epic TASK-29, after flagship #1 and CRA kit #2.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:39'
+updated_date: '2026-12-26 11:55'
 labels:
   - article
   - en
@@ -13,7 +14,8 @@ labels:
   - ai-governance
   - de-market
 milestone: m-0
-dependencies: []
+dependencies:
+  - TASK-4
 documentation:
   - doc-4
   - doc-1
@@ -25,6 +27,8 @@ ordinal: 8000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+Build order #4 under epic TASK-30. Start only after flagship demo TASK-4 completes. This article does not depend on Lab A artifacts, so the gate is direct.
+
 Roadmap: doc-4 (Niche Article Roadmap 2027), brief A4, priority P1. Workflow: doc-1 (Article Workflow).
 
 - Working slug: `ai-coding-tool-data-flow-review-germany`

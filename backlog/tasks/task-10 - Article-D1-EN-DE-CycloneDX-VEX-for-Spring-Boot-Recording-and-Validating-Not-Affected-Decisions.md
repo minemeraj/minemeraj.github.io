@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:39'
-updated_date: '2026-12-26 11:39'
+updated_date: '2026-12-26 11:54'
 labels:
   - article
   - en
@@ -27,7 +27,7 @@ ordinal: 10000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Roadmap: doc-4 (Niche Article Roadmap 2027), brief D1, priority P2. Workflow: doc-1 (Article Workflow).
+Roadmap: doc-4 (Niche Article Roadmap 2027), brief D1. CRA build order #2 under epic TASK-28. Workflow: doc-1 (Article Workflow).
 
 - Working slug: `cyclonedx-vex-spring-boot`
 - German title: "CycloneDX VEX für Spring Boot: Not-affected-Entscheidungen belegen und validieren"
@@ -72,7 +72,7 @@ Roadmap: doc-4 (Niche Article Roadmap 2027), brief D1, priority P2. Workflow: do
   `/blog/from-sbom-to-vulnerability-response`, `/consulting`.
 - Kill criterion: if the VEX document does not validate and the finding cannot
   be traced back to the SBOM and scan report, do not publish.
-- Effort: medium. Priority: second.
+- Effort: medium. Build order #2 under epic TASK-28.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
