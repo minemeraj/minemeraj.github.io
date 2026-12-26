@@ -1,6 +1,21 @@
+---
+id: doc-5
+title: Architecture and Design Decisions
+type: specification
+created_date: '2026-12-26 11:30'
+updated_date: '2026-12-26 11:42'
+tags:
+  - architecture
+  - decisions
+  - reference
+---
 # Architecture and Design Decisions
 
 Date: 2026-12-24
+
+> Backlog.md record: accepted decisions are indexed as `decision-1` through `decision-10`.
+> CLI 1.49.3 stores only title and status for decision files, so the sections below are the
+> full architecture decision context and consequences record.
 
 ## Brand and Identity
 

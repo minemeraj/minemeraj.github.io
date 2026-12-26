@@ -1,3 +1,14 @@
+---
+id: doc-7
+title: Article Audit and Remediation Report
+type: other
+created_date: '2026-12-26 11:30'
+updated_date: '2026-12-26 11:30'
+tags:
+  - audit
+  - articles
+  - history
+---
 # Article Audit and Remediation Report
 
 Date: 2026-12-24 (remediation completed 2026-12-25)
@@ -11,7 +22,7 @@ All 13 English articles in `src/content/blog/` and 13 German mirrors in
 - `.agents/skills/technical-writing/SKILL.md`
 - `.agents/skills/avoid-ai-writing/SKILL.md`
 
-Workflow reference: `docs/article-workflow.md`. Site adaptation: Astro renders
+Workflow reference: `doc-1` (Article Workflow). Site adaptation: Astro renders
 the H1 from frontmatter `title`; article Markdown must not contain H1. TL;DR is
 the first block of Markdown content; FAQs live in frontmatter `faqs` and render
 visibly after the body.
@@ -104,7 +115,7 @@ CRA pages render 12 syntax-highlighted code blocks in both languages.
 
 ## Added After This Audit (2026-12-25)
 
-Six new EN/DE article pairs were added from `docs/keyword-research.md`:
+Six new EN/DE article pairs were added from `doc-12` (Keyword and Query Research):
 
 - `spring-boot-4-migration-checklist`
 - `spring-boot-2-7-end-of-oss-support`
@@ -120,5 +131,5 @@ validated separately with the same structural rules.
 
 ## Next Step
 
-Use `docs/article-workflow.md` for new articles. Before publishing any future
+Use `doc-1` (Article Workflow) for new articles. Before publishing any future
 article, run the same structural checklist and `pnpm check` + production build.

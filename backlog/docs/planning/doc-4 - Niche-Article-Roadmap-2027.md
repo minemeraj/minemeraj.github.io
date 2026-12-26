@@ -1,9 +1,21 @@
+---
+id: doc-4
+title: Niche Article Roadmap 2027
+type: specification
+created_date: '2026-12-26 11:30'
+updated_date: '2026-12-26 11:30'
+tags:
+  - roadmap
+  - articles
+  - content
+  - research
+---
 # Niche Article Roadmap 2027
 
 Date: 2026-12-25
 Purpose: plan eight English and German article pairs based on
-`docs/software-engineering-demand-research.md` and
-`docs/keyword-research.md`.
+`doc-13` / `doc-14` (Software Engineering Search Demand and Pain Research) and
+`doc-12` (Keyword and Query Research; `backlog doc view doc-12`).
 
 The goal is not more tutorials. The goal is narrow, evidence-backed articles
 that solve one specific engineering or buying problem and are hard to copy
@@ -513,6 +525,6 @@ killed.
 
 ## Related research
 
-- `docs/software-engineering-demand-research.md`
-- `docs/keyword-research.md`
-- `docs/article-workflow.md`
+- `doc-13` / `doc-14` (Software Engineering Search Demand and Pain Research)
+- `doc-12` (Keyword and Query Research; `backlog doc view doc-12`)
+- `doc-1` (Article Workflow; `backlog doc view doc-1`)

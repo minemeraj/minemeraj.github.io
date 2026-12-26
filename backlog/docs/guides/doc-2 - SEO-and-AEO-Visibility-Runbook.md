@@ -1,3 +1,15 @@
+---
+id: doc-2
+title: SEO and AEO Visibility Runbook
+type: guide
+created_date: '2026-12-26 11:30'
+updated_date: '2026-12-26 11:30'
+tags:
+  - seo
+  - aeo
+  - runbook
+  - guide
+---
 # SEO and AEO Visibility Runbook
 
 Purpose: make sure published pages are discovered, crawled, indexed, and
@@ -6,7 +18,7 @@ sitemap entry or IndexNow response is not proof that a page appears in Google
 or Bing.
 
 Use this runbook after every article publication, 48 to 72 hours later, and
-weekly. Record findings in `docs/aeo-baseline.md` under a dated
+weekly. Record findings in `doc-11` (AEO Visibility Baseline) under a dated
 `## Indexing check: YYYY-MM-DD` heading.
 
 ## Cadence
@@ -208,7 +220,7 @@ indexed pages and observed referrals or mentions.
 2. Confirm Astro still uses `trailingSlash: "never"`.
 3. Redeploy the Worker.
 4. Verify no-slash is `200`, slash redirects to no-slash, and canonical matches.
-5. Record the incident in `docs/aeo-baseline.md`.
+5. Record the incident in `doc-11` (AEO Visibility Baseline).
 
 ### Brand search shows stale external profiles
 
@@ -217,7 +229,7 @@ is not a site bug and cannot be fixed in the repository.
 
 ## 8. Recording results
 
-Add a dated section to `docs/aeo-baseline.md`:
+Add a dated section to `doc-11` (AEO Visibility Baseline):
 
 ```markdown
 ## Indexing check: YYYY-MM-DD

@@ -1,3 +1,14 @@
+---
+id: doc-3
+title: Analytics Engine Events
+type: guide
+created_date: '2026-12-26 11:30'
+updated_date: '2026-12-26 11:30'
+tags:
+  - analytics
+  - cloudflare
+  - reference
+---
 # Analytics Engine Events
 
 The Worker uses Cloudflare's built-in Analytics Engine binding to record small,

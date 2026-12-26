@@ -1,3 +1,14 @@
+---
+id: doc-12
+title: Keyword and Query Research
+type: other
+created_date: '2026-12-26 11:31'
+updated_date: '2026-12-26 11:31'
+tags:
+  - research
+  - keywords
+  - seo
+---
 # Keyword and Query Research
 
 Date: 2026-12-25
@@ -11,7 +22,7 @@ Free tools used in browser sessions and public endpoints:
 
 - **Google Trends**: relative interest, past 12 months, worldwide / Germany / US.
 - **Google autocomplete**: 103 seed queries via Google Suggest, EN-US and DE-DE.
-  Raw results: `docs/keyword-research-google-suggest.json`.
+  Raw results: `backlog/docs/research/data/keyword-research-google-suggest.json`.
 - **Ahrefs Free Keyword Generator**: phrase-match keywords, KD labels, volume
   bands, and Questions view for US and Germany.
 - **Bing Webmaster Tools Keyword Research**: top-ranking URLs per query.
@@ -151,7 +162,7 @@ Country DE, accessed 2026-12-25:
 
 ## Autocomplete clusters
 
-Raw suggestions are saved in `docs/keyword-research-google-suggest.json`.
+Raw suggestions are saved in `backlog/docs/research/data/keyword-research-google-suggest.json`.
 High-signal queries grouped by intent:
 
 ### Spring Boot upgrade / migration / support

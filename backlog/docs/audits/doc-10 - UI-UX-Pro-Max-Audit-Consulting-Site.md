@@ -1,3 +1,14 @@
+---
+id: doc-10
+title: 'UI/UX Pro Max Audit: Consulting Site'
+type: other
+created_date: '2026-12-26 11:30'
+updated_date: '2026-12-26 11:30'
+tags:
+  - audit
+  - ui-ux
+  - history
+---
 # UI/UX Pro Max Audit: Consulting Site
 
 Date: 2026-12-25

@@ -210,4 +210,10 @@ Then check:
 
 Built on the MIT-licensed [Astroplate](https://github.com/zeon-studio/astroplate) template. The original template demo assets and The Weekend Projects branding have been replaced with personal Shahriar Robbani content, SVG covers, and bilingual pages.
 
-See `docs/configuration-audit.md`, `docs/architecture-decisions.md`, `docs/article-workflow.md`, `docs/article-audit.md`, `docs/seo-aeo-visibility-runbook.md`, `docs/aeo-baseline.md`, and `docs/analytics-engine.md` for more detail.
+Planning, audits, decisions, and research live in Backlog.md. Run
+`backlog doc list --plain`, then read with `backlog doc view <id> --plain`:
+`doc-6` configuration audit, `doc-5` architecture decisions, `doc-1` article
+workflow, `doc-7` article audit, `doc-2` SEO/AEO runbook, `doc-11` AEO
+baseline, `doc-3` analytics engine, `doc-4` 2027 article roadmap, `doc-12`
+keyword research, and `doc-13`/`doc-14` demand research. Raw research JSON
+lives under `backlog/docs/research/data/`.

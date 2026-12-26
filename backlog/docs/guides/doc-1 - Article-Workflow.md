@@ -1,3 +1,14 @@
+---
+id: doc-1
+title: Article Workflow
+type: guide
+created_date: '2026-12-26 11:30'
+updated_date: '2026-12-26 11:30'
+tags:
+  - articles
+  - workflow
+  - guide
+---
 # Technical Article Workflow
 
 Repeatable workflow for writing and updating English + German articles on this
@@ -108,10 +119,10 @@ This site uses Astro frontmatter for the visible H1 and FAQ section.
    - Commit/push only when checks pass.
    - Verify deployment and live URL.
 10. **Visibility check**
-   - Follow `docs/seo-aeo-visibility-runbook.md`.
+   - Follow `doc-2` (SEO and AEO Visibility Runbook; `backlog doc view doc-2`).
    - Check technical smoke items, resubmit sitemaps, run IndexNow, inspect Google
      Search Console and Bing Webmaster Tools, and record results in
-     `docs/aeo-baseline.md`.
+     `doc-11` (AEO Visibility Baseline; `backlog doc view doc-11`).
    - Do not call a page indexed until Search Console or Bing confirms it.
    - Recheck 48 to 72 hours after publish.
 

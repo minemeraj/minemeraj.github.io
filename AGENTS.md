@@ -40,7 +40,7 @@ articles, read `.agents/skills/seo-aeo-blog-writer/SKILL.md` and use this order:
 3. `.agents/skills/avoid-ai-writing/SKILL.md` — final prose pass for AI-writing
    tells. Optional `content-humanizer` only when voice/rhythm is still weak.
 
-Full repeatable workflow: `docs/article-workflow.md`.
+Full repeatable workflow: `doc-1` (run `backlog doc view doc-1 --plain`).
 
 Use them in this order:
 
@@ -74,7 +74,7 @@ deploy does not prove that a page appears in Google, Bing, or AI answers.
 
 Use this order:
 
-1. Read `docs/seo-aeo-visibility-runbook.md` before checking visibility.
+1. Read `doc-2` (`backlog doc view doc-2 --plain`) before checking visibility.
 2. After every production deploy with new or changed pages, run the technical
    smoke check. Verify sitemap count, `200` on no-slash URLs, slash-to-no-slash
    redirect, canonical URL, `robots.txt`, `llms.txt`, and sitemap files.
@@ -88,8 +88,9 @@ Use this order:
 5. Check again 48 to 72 hours after publish and weekly while the site is new.
    If a page is still not indexed after 72 hours, follow the failure playbook.
 6. Record factual results under `## Indexing check: YYYY-MM-DD` in
-   `docs/aeo-baseline.md`. Include sitemap counts, IndexNow status, Google and
-   Bing index states, live search presence, fixes, and next check date.
+   `doc-11` (`backlog doc update doc-11 --content ...`; never edit the markdown
+   file directly). Include sitemap counts, IndexNow status, Google and Bing
+   index states, live search presence, fixes, and next check date.
 
 Do not:
 
@@ -149,3 +150,27 @@ Examples for this project:
 - Use Tailwind CSS `@theme` tokens directly instead of a custom theme compiler.
 - Run an existing language-aware typo or text linter instead of writing one.
 <!-- END:no-reinvention-rules -->
+
+<!-- BACKLOG.MD GUIDELINES START -->
+<!-- backlog.md-instructions-version: 1.49.3 -->
+<CRITICAL_INSTRUCTION>
+
+## Backlog.md Workflow
+
+This project uses Backlog.md for task and project management.
+
+**For every user request in this project, run `backlog instructions overview` before answering or taking action.**
+
+Use the overview to decide whether to search, read, create, or update Backlog tasks.
+
+Before task lifecycle actions, read the matching detailed guide:
+- `backlog instructions task-creation` before creating or splitting tasks
+- `backlog instructions task-execution` before planning, changing status or assignee, adding a plan or implementation notes, or implementing task work
+- `backlog instructions task-finalization` before checking acceptance criteria, writing final summaries, or moving tasks to terminal statuses
+
+Use `backlog <command> --help` before running unfamiliar commands. Help shows options, fields, and examples.
+
+Do not edit Backlog task, draft, document, decision, or milestone markdown files directly. Use the `backlog` CLI so metadata, relationships, and history stay consistent.
+
+</CRITICAL_INSTRUCTION>
+<!-- BACKLOG.MD GUIDELINES END -->

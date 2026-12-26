@@ -1,3 +1,15 @@
+---
+id: doc-11
+title: AEO Visibility Baseline
+type: other
+created_date: '2026-12-26 11:30'
+updated_date: '2026-12-26 11:30'
+tags:
+  - seo
+  - aeo
+  - baseline
+  - measurement
+---
 # AEO Visibility Baseline
 
 Date started: 2026-12-25
@@ -123,7 +135,7 @@ and citation work.
   activity after traffic accumulates.
 - Cloudflare Analytics Engine: dataset `shahriarrobbani_events` via Worker
   binding `ANALYTICS`; records search queries, Markdown requests, contact
-  outcomes and 404s. Query examples: `docs/analytics-engine.md`.
+  outcomes and 404s. Query examples: `doc-3` (Analytics Engine Events).
 - Scheduled SEO maintenance: `.github/workflows/seo-maintenance.yml` runs weekly
   with existing IndexNow and Linkinator actions. First manual run submitted 58
   IndexNow URLs and checked 213 internal links with no broken links.

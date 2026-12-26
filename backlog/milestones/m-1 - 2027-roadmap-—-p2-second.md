@@ -1,0 +1,8 @@
+---
+id: m-1
+title: "2027 Roadmap — P2 Second"
+---
+
+## Description
+
+Second-priority 2027 articles and Lab C: A2, D1, A3. Deepens AI code review, CRA evidence, and agent context clusters and creates internal link paths.

@@ -54,7 +54,9 @@ Three-word personality: **honest, restrained, technical**.
 
 ## Evidence on Hand
 
-- `docs/ui-ux-audit-2026-12-25.md`: the audit that drove the current design pass.
+- `doc-8` and `doc-9` (`backlog doc view doc-8 --plain`,
+  `backlog doc view doc-9 --plain`): the audits that drove the current design
+  pass and their resolution.
 - `src/content/blog/` and `src/content/blog-de/`: paired technical articles with local SVG covers.
 - `src/layouts/pages/ProjectsPage.astro`: project evidence, live demo, source links, and stated limits.
 - `public/images/og-image.svg` and localized variants: generated social cards.
