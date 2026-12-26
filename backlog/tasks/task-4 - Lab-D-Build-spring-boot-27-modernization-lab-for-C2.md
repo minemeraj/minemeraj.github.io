@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:35'
-updated_date: '2026-12-26 13:01'
+updated_date: '2026-12-26 21:59'
 labels:
   - lab
   - evidence
@@ -17,6 +17,8 @@ labels:
   - legacy-modernization
 milestone: m-0
 dependencies: []
+references:
+  - 'https://github.com/shahriarspace/spring-boot-27-modernization-lab'
 documentation:
   - doc-4
   - doc-5
@@ -60,3 +62,9 @@ Rules:
 - [ ] #5 PR checklist and all required artifacts exist in repository/release evidence; CI evidence is linked from TASK-12 and TASK-27.1.
 - [ ] #6 No private credentials or synthetic-only violations exist; no fifth lab exists unless a documented scope decision is recorded.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Repository decision recorded (2026-12-26): owner confirmed and created `shahriarspace/spring-boot-27-modernization-lab` (public, default branch `main`). Base application: canonical Spring Petclinic at commit `276880edef4c3d1029865d19d6d28e982b9d4d01` (Spring Boot 2.7.3, Maven wrapper, existing tests, Apache-2.0 attribution retained). Keep Lab D as the only flagship lab; no fifth lab. Task remains To Do pending marketing gate and baseline implementation.
+<!-- SECTION:NOTES:END -->
