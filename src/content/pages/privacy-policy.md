@@ -13,6 +13,10 @@ If you use the contact form, you choose to send your name, email address, and me
 
 I do not sell your personal information.
 
+## Booking a call
+
+If you book a free 30-minute call, the booking button opens Calendly in a new tab. Calendly processes your name, email address, selected time, and any answers you provide to schedule the call and send confirmations. I receive the booking details through Calendly and use them only to prepare and conduct the call. Calendly's privacy notice applies: [https://calendly.com/privacy](https://calendly.com/privacy).
+
 ## Information stored in your browser
 
 The site stores your light or dark theme preference in your browser so the site looks the way you chose on your next visit. This is not sent to me.
@@ -37,4 +41,4 @@ You can ask me to correct or delete the personal information you sent through th
 
 I may update this policy when the site or its tools change. The date below shows the latest revision.
 
-_Last updated: 25 December 2026._
+_Last updated: 26 December 2026._

@@ -30,13 +30,13 @@ Independent software engineering and technology consulting for Java and Spring B
 - Static Astro site built on Astroplate patterns (layouts, components, Tailwind v4 theme tokens, theme generator, content collections, discovery and LLM generators) and deployed on Cloudflare Workers.
 - English pages live at the root; German pages mirror them under `/de`.
 - Navigation, UI labels, and page copy come from `src/config/config.json`, `src/i18n/ui.ts`, and `src/data/siteContent.ts`.
-- The contact form posts to `/api/contact`; there is no booking scheduler.
+- The contact form posts to `/api/contact`; booking is an external Calendly link, not an embedded scheduler.
 - Search uses the generated index in `.json/search.json`, fetched on first open.
 
 ## Capabilities and Constraints
 
 - No prices, package tiers, guarantees, certifications, client names, testimonials, or outcome metrics may be invented.
-- Pricing is a fixed price per application, agreed after the check; no price is displayed. Impressum data is in place; legal review remains open. The AI Pilot offer is confirmed and stays in the shared offers block; no dedicated AI page or campaign without a new owner decision. The booking-link target remains an owner decision. Do not invent values or add pages before those decisions.
+- Pricing is a fixed price per application, agreed after the check; no price is displayed. Impressum data is in place; legal review remains open. The AI Pilot offer is confirmed and stays in the shared offers block; no dedicated AI page or campaign without a new owner decision. Booking uses the external Calendly link `https://calendly.com/robbani/free-30-minute-call`; `/contact` stays for general inquiries. Do not invent values or add pages before those decisions.
 - Evidence is limited to what is published: the CRA demo (live URL, source repository, recorded 9 to 0 OSV result for a specific Log4j upgrade in an isolated scope), articles, and the projects page.
 - Bilingual parity is required: every page or section change must hold for both English and German.
 - No `The Weekend Projects` or `theweekendprojects.com` references anywhere.
@@ -49,7 +49,7 @@ Three-word personality: **honest, restrained, technical**.
 - Voice: first-person, plain, specific, no hype, no filler, no scare tactics.
 - Brand name: `Shahriar Robbani`. The site is the person, not a fabricated studio brand.
 - Evidence stays attached to its scope and date. The demo result is labeled as historical and not a security guarantee.
-- One conversion action everywhere: `Book a free 30-minute build-file check` (`Kostenlosen 30-Minuten-Check anfragen`), linking to `/contact` / `/de/contact`. Contact page heading stays `Contact` / `Kontakt`; article author link says `Consulting` / `Beratung`; course interest links stay course-specific.
+- One conversion action everywhere: `Book a free 30-minute call` (`Kostenloses 30-Minuten-Gespräch buchen`), linking in a new tab to `https://calendly.com/robbani/free-30-minute-call`. Contact page heading stays `Contact` / `Kontakt`; article author link says `Consulting` / `Beratung`; course interest links stay course-specific; `/contact` stays for general inquiries.
 - Articles must stay useful without a CTA; a CTA is added only where it fits honestly.
 
 ## Evidence on Hand

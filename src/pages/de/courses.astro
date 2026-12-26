@@ -177,8 +177,13 @@ const schema = [
           Jeder Kurs kann als fokussierter Workshop für Ihr Team angepasst
           werden – mit Ihrem Stack und Ihren echten Herausforderungen.
         </p>
-        <a class="btn btn-primary" href={localizeUrl("/contact", "de")}>
-          Kostenlosen 30-Minuten-Check anfragen
+        <a
+          class="btn btn-primary"
+          href={config.params.booking_url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Kostenloses 30-Minuten-Gespräch buchen
         </a>
       </div>
     </div>

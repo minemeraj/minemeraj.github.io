@@ -36,7 +36,7 @@ export const homeContent: Localized<HomeContent> = {
     heroTitle: "Spring Boot upgraded. Vulnerabilities fixed. With proof.",
     heroStandfirst:
       "Independent Java consultant. I upgrade Spring Boot applications whose free security support has ended, and fix known vulnerabilities with pull requests, tests and a before/after report.",
-    primaryCta: "Book a free 30-minute build-file check",
+    primaryCta: "Book a free 30-minute call",
     secondaryCta: "View My Work",
     articlesCta: "Read My Articles",
     heroFactLabel: "Public demo evidence",
@@ -68,7 +68,7 @@ export const homeContent: Localized<HomeContent> = {
     heroTitle: "Spring Boot aktualisiert. Schwachstellen behoben. Mit Nachweis.",
     heroStandfirst:
       "Unabhängiger Java-Berater. Ich aktualisiere Spring-Boot-Anwendungen, deren kostenloser Sicherheitssupport ausgelaufen ist, und behebe bekannte Schwachstellen mit Pull Requests, Tests und einem Vorher/Nachher-Bericht.",
-    primaryCta: "Kostenlosen 30-Minuten-Check anfragen",
+    primaryCta: "Kostenloses 30-Minuten-Gespräch buchen",
     secondaryCta: "Meine Arbeit ansehen",
     articlesCta: "Meine Artikel lesen",
     heroFactLabel: "Öffentliche Demo-Evidenz",
@@ -214,7 +214,7 @@ export const offersContent: Localized<OffersContent> = {
     moreServicesText:
       "Architecture reviews, AI integration assessments, vulnerability-management workflows and implementation reviews on request.",
     moreServicesLinkLabel: "View consulting",
-    primaryCta: "Book a free 30-minute build-file check",
+    primaryCta: "Book a free 30-minute call",
     availabilityNote:
       "I take on selected engagements alongside my full-time employment. I reply within 2 working days.",
     serviceSchemaName: "Spring Boot Upgrade & CVE Fix Sprint",
@@ -288,7 +288,7 @@ export const offersContent: Localized<OffersContent> = {
     moreServicesText:
       "Architektur-Reviews, Bewertungen von KI-Integrationen, Schwachstellenmanagement-Workflows und Reviews von Umsetzungen auf Anfrage.",
     moreServicesLinkLabel: "Beratung ansehen",
-    primaryCta: "Kostenlosen 30-Minuten-Check anfragen",
+    primaryCta: "Kostenloses 30-Minuten-Gespräch buchen",
     availabilityNote:
       "Ich übernehme ausgewählte Projekte neben meiner Festanstellung. Ich antworte innerhalb von 2 Werktagen.",
     serviceSchemaName: "Spring Boot Upgrade- & CVE-Fix-Sprint",
@@ -379,7 +379,7 @@ export const expertiseContent: Localized<ExpertiseContent> = {
     consultingTitle: "Need focused engineering help?",
     consultingText:
       "I offer selected consulting engagements around architecture reviews, AI integration assessments and vulnerability-management workflows.",
-    primaryCta: "Book a free 30-minute build-file check",
+    primaryCta: "Book a free 30-minute call",
     consultingCta: "View consulting",
   },
   de: {
@@ -442,7 +442,7 @@ export const expertiseContent: Localized<ExpertiseContent> = {
     consultingTitle: "Brauchen Sie fokussierte Engineering-Unterstützung?",
     consultingText:
       "Ich biete ausgewählte Beratungsengagements rund um Architektur-Reviews, Bewertungen von KI-Integrationen und Workflows für Schwachstellenmanagement an.",
-    primaryCta: "Kostenlosen 30-Minuten-Check anfragen",
+    primaryCta: "Kostenloses 30-Minuten-Gespräch buchen",
     consultingCta: "Beratung ansehen",
   },
 };

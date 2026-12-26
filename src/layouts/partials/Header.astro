@@ -158,7 +158,7 @@ const utilityLinkClass =
               target={
                 config.navigation_button.link.startsWith("http") ? "_blank" : "_self"
               }
-              rel={config.navigation_button.link.startsWith("http") ? "noopener" : ""}
+              rel={config.navigation_button.link.startsWith("http") ? "noopener noreferrer" : ""}
             >
               {navButtonLabel}
             </a>
@@ -196,7 +196,7 @@ const utilityLinkClass =
             target={
               config.navigation_button.link.startsWith("http") ? "_blank" : "_self"
             }
-            rel={config.navigation_button.link.startsWith("http") ? "noopener" : ""}
+            rel={config.navigation_button.link.startsWith("http") ? "noopener noreferrer" : ""}
           >
             {navButtonLabel}
           </a>

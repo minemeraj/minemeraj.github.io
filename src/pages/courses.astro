@@ -161,8 +161,13 @@ const schema = [
           Any course can be adapted into a focused workshop for your team, using
           your stack and your real challenges.
         </p>
-        <a class="btn btn-primary" href={withBase("/contact")}>
-          Book a free 30-minute build-file check
+        <a
+          class="btn btn-primary"
+          href={config.params.booking_url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Book a free 30-minute call
         </a>
       </div>
     </div>

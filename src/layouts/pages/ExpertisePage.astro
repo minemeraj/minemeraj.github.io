@@ -1,4 +1,5 @@
 ---
+import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import PageHeader from "@/partials/PageHeader.astro";
 import { expertiseContent } from "@/data/siteContent";
@@ -99,7 +100,12 @@ const schema = [
         <h2 class="h3 mb-4">{t.consultingTitle}</h2>
         <p class="lead mb-6">{t.consultingText}</p>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a class="btn btn-primary" href={localizeUrl("/contact", locale)}>
+          <a
+            class="btn btn-primary"
+            href={config.params.booking_url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {t.primaryCta}
           </a>
           <a class="text-link" href={localizeUrl("/consulting", locale)}>

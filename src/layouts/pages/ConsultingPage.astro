@@ -1,4 +1,5 @@
 ---
+import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import OffersSection from "@/components/OffersSection.astro";
 import PageHeader from "@/partials/PageHeader.astro";
@@ -9,7 +10,6 @@ import {
   faqSchema,
   webPageSchema,
 } from "@/lib/schema";
-import { localizeUrl } from "@/lib/utils/url";
 import type { Locale } from "@/i18n/ui";
 
 interface Props {
@@ -86,7 +86,12 @@ const schema = [
       <div class="max-w-3xl">
         <h2 class="h3 mb-4">{t.ctaTitle}</h2>
         <p class="lead mb-6">{t.ctaText}</p>
-        <a class="btn btn-primary" href={localizeUrl("/contact", locale)}>
+        <a
+          class="btn btn-primary"
+          href={config.params.booking_url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {offers.primaryCta}
         </a>
       </div>

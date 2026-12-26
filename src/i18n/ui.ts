@@ -45,7 +45,7 @@ export const ui = {
       { name: "Privacy Policy", url: "/privacy-policy" },
       { name: "Impressum", url: "/impressum" },
     ],
-    navButton: "Book a free 30-minute build-file check",
+    navButton: "Book a free 30-minute call",
     categoryLabels: {
       "software-supply-chain-security": "Software Supply Chain Security",
       "software-supply-chain": "Software Supply Chain Security",
@@ -173,7 +173,7 @@ export const ui = {
       { name: "Datenschutz", url: "/privacy-policy" },
       { name: "Impressum", url: "/impressum" },
     ],
-    navButton: "Kostenlosen 30-Minuten-Check anfragen",
+    navButton: "Kostenloses 30-Minuten-Gespräch buchen",
     categoryLabels: {
       "software-supply-chain-security": "Software-Lieferkettensicherheit",
       "software-supply-chain": "Software-Lieferkettensicherheit",

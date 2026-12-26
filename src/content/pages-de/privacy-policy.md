@@ -13,6 +13,10 @@ Wenn du das Kontaktformular nutzt, sendest du bewusst deinen Namen, deine E-Mail
 
 Ich verkaufe deine personenbezogenen Daten nicht.
 
+## Terminbuchung
+
+Wenn du einen kostenlosen 30-Minuten-Call buchst, öffnet der Buchungsbutton Calendly in einem neuen Tab. Calendly verarbeitet deinen Namen, deine E-Mail-Adresse, den gewählten Termin und deine Antworten, um den Call zu planen und Bestätigungen zu senden. Ich erhalte die Buchungsdaten über Calendly und nutze sie nur zur Vorbereitung und Durchführung des Calls. Es gilt die Datenschutzerklärung von Calendly: [https://calendly.com/privacy](https://calendly.com/privacy).
+
 ## Im Browser gespeicherte Informationen
 
 Die Website speichert deine Einstellung für helles oder dunkles Design in deinem Browser, damit die Website beim nächsten Besuch so aussieht, wie du sie gewählt hast. Diese Information wird nicht an mich gesendet.
@@ -37,4 +41,4 @@ Du kannst mich bitten, die personenbezogenen Daten zu berichtigen oder zu lösch
 
 Ich kann diese Erklärung aktualisieren, wenn sich die Website oder ihre Werkzeuge ändern. Das Datum unten zeigt den letzten Stand.
 
-_Zuletzt aktualisiert: 25. Dezember 2026._
+_Zuletzt aktualisiert: 26. Dezember 2026._
