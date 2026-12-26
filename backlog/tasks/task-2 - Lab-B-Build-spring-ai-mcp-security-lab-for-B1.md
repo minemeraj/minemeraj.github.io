@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:35'
-updated_date: '2026-12-26 11:54'
+updated_date: '2026-12-26 13:01'
 labels:
   - lab
   - evidence
@@ -14,13 +14,14 @@ labels:
   - spring-ai
   - ai-pilot
   - human-in-the-loop
-milestone: m-0
+milestone: m-2
 dependencies:
   - TASK-4
   - TASK-3
 documentation:
   - doc-4
   - doc-5
+  - doc-15
 priority: high
 type: feature
 ordinal: 2000

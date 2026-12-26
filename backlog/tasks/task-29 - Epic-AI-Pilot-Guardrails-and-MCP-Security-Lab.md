@@ -4,16 +4,19 @@ title: 'Epic: AI Pilot Guardrails and MCP Security Lab'
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:51'
+updated_date: '2026-12-26 13:03'
 labels:
   - epic
   - ai-pilot
   - mcp-security
   - human-in-the-loop
   - evidence
+milestone: m-2
 dependencies: []
 documentation:
   - doc-4
   - doc-5
+  - doc-15
 priority: medium
 type: feature
 ordinal: 29000

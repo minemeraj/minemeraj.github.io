@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:52'
-updated_date: '2026-12-26 11:55'
+updated_date: '2026-12-26 13:03'
 labels:
   - article
   - en
@@ -14,12 +14,14 @@ labels:
   - cra
   - reporting
   - tabletop
+milestone: m-1
 dependencies:
   - TASK-3
 documentation:
   - doc-4
   - doc-1
   - doc-5
+  - doc-15
 parent_task_id: TASK-28
 priority: medium
 type: docs

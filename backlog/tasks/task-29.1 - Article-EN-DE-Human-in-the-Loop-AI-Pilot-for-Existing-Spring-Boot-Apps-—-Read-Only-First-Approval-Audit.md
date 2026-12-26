@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:52'
-updated_date: '2026-12-26 11:55'
+updated_date: '2026-12-26 13:03'
 labels:
   - article
   - en
@@ -14,12 +14,14 @@ labels:
   - ai-pilot
   - mcp-security
   - human-in-the-loop
+milestone: m-2
 dependencies:
   - TASK-2
 documentation:
   - doc-4
   - doc-1
   - doc-5
+  - doc-15
 parent_task_id: TASK-29
 priority: high
 type: docs

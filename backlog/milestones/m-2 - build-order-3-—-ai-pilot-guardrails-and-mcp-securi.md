@@ -1,6 +1,6 @@
 ---
 id: m-2
-title: "2027 Roadmap — P3 Third"
+title: "Build order 3 — AI Pilot Guardrails and MCP Security Lab"
 ---
 
 ## Description

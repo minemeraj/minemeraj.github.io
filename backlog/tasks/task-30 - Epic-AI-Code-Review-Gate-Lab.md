@@ -4,16 +4,18 @@ title: 'Epic: AI Code Review Gate Lab'
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:51'
-updated_date: '2026-12-26 11:55'
+updated_date: '2026-12-26 13:03'
 labels:
   - epic
   - ai-review
   - lab-a
   - evidence
+milestone: m-5
 dependencies: []
 documentation:
   - doc-4
   - doc-5
+  - doc-15
 priority: medium
 type: feature
 ordinal: 30000

@@ -6,19 +6,20 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:39'
-updated_date: '2026-12-26 11:55'
+updated_date: '2026-12-26 13:02'
 labels:
   - article
   - en
   - de
   - ai-governance
   - de-market
-milestone: m-0
+milestone: m-5
 dependencies:
   - TASK-4
 documentation:
   - doc-4
   - doc-1
+  - doc-15
 priority: high
 type: docs
 ordinal: 8000

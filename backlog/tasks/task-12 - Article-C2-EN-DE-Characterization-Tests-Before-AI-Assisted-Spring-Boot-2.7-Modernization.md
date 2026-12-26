@@ -6,19 +6,20 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:39'
-updated_date: '2026-12-26 11:54'
+updated_date: '2026-12-26 13:02'
 labels:
   - article
   - en
   - de
   - legacy-modernization
   - spring-boot
-milestone: m-2
+milestone: m-0
 dependencies:
   - TASK-4
 documentation:
   - doc-4
   - doc-1
+  - doc-15
 priority: high
 type: docs
 ordinal: 12000

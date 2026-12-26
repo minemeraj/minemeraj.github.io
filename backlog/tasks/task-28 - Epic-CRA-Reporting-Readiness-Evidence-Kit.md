@@ -4,16 +4,19 @@ title: 'Epic: CRA Reporting-Readiness Evidence Kit'
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:51'
+updated_date: '2026-12-26 13:03'
 labels:
   - epic
   - cra
   - vex
   - evidence
   - readiness
+milestone: m-1
 dependencies: []
 documentation:
   - doc-4
   - doc-5
+  - doc-15
 priority: high
 type: feature
 ordinal: 28000

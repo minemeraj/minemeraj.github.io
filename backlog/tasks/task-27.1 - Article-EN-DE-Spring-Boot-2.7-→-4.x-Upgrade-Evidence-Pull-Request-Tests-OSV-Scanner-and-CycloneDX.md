@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-26 11:52'
-updated_date: '2026-12-26 11:55'
+updated_date: '2026-12-26 13:02'
 labels:
   - article
   - en
@@ -15,6 +15,7 @@ labels:
   - upgrade
   - cve
   - case-study
+milestone: m-0
 dependencies:
   - TASK-4
 references:
@@ -23,6 +24,7 @@ documentation:
   - doc-4
   - doc-1
   - doc-5
+  - doc-15
 parent_task_id: TASK-27
 priority: high
 type: docs

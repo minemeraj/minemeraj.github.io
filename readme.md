@@ -215,5 +215,6 @@ Planning, audits, decisions, and research live in Backlog.md. Run
 `doc-6` configuration audit, `doc-5` architecture decisions, `doc-1` article
 workflow, `doc-7` article audit, `doc-2` SEO/AEO runbook, `doc-11` AEO
 baseline, `doc-3` analytics engine, `doc-4` 2027 article roadmap, `doc-12`
-keyword research, and `doc-13`/`doc-14` demand research. Raw research JSON
-lives under `backlog/docs/research/data/`.
+keyword research, `doc-13`/`doc-14` demand research, and `doc-15` proof-lab
+build order and 90-day execution plan. Raw research JSON lives under
+`backlog/docs/research/data/`.
