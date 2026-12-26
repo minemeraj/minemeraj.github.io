@@ -36,7 +36,7 @@ Independent software engineering and technology consulting for Java and Spring B
 ## Capabilities and Constraints
 
 - No prices, package tiers, guarantees, certifications, client names, testimonials, or outcome metrics may be invented.
-- Pricing, Impressum data, AI placement, and booking-link preferences are unresolved. Do not add them until the owner supplies them.
+- Pricing is a fixed price per application, agreed after the check; no price is displayed. Impressum data is in place; legal review remains open. AI placement and the booking-link target remain owner decisions. Do not invent values or add pages before those decisions.
 - Evidence is limited to what is published: the CRA demo (live URL, source repository, recorded 9 to 0 OSV result for a specific Log4j upgrade in an isolated scope), articles, and the projects page.
 - Bilingual parity is required: every page or section change must hold for both English and German.
 - No `The Weekend Projects` or `theweekendprojects.com` references anywhere.
@@ -49,7 +49,7 @@ Three-word personality: **honest, restrained, technical**.
 - Voice: first-person, plain, specific, no hype, no filler, no scare tactics.
 - Brand name: `Shahriar Robbani`. The site is the person, not a fabricated studio brand.
 - Evidence stays attached to its scope and date. The demo result is labeled as historical and not a security guarantee.
-- One conversion action everywhere: `Discuss a project` (`Projekt besprechen`), linking to `/contact`.
+- One conversion action everywhere: `Book a free 30-minute build-file check` (`Kostenlosen 30-Minuten-Check anfragen`), linking to `/contact` / `/de/contact`. Contact page heading stays `Contact` / `Kontakt`; article author link says `Consulting` / `Beratung`; course interest links stay course-specific.
 - Articles must stay useful without a CTA; a CTA is added only where it fits honestly.
 
 ## Evidence on Hand

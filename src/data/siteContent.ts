@@ -379,7 +379,7 @@ export const expertiseContent: Localized<ExpertiseContent> = {
     consultingTitle: "Need focused engineering help?",
     consultingText:
       "I offer selected consulting engagements around architecture reviews, AI integration assessments and vulnerability-management workflows.",
-    primaryCta: "Discuss a project",
+    primaryCta: "Book a free 30-minute build-file check",
     consultingCta: "View consulting",
   },
   de: {
@@ -442,7 +442,7 @@ export const expertiseContent: Localized<ExpertiseContent> = {
     consultingTitle: "Brauchen Sie fokussierte Engineering-Unterstützung?",
     consultingText:
       "Ich biete ausgewählte Beratungsengagements rund um Architektur-Reviews, Bewertungen von KI-Integrationen und Workflows für Schwachstellenmanagement an.",
-    primaryCta: "Projekt besprechen",
+    primaryCta: "Kostenlosen 30-Minuten-Check anfragen",
     consultingCta: "Beratung ansehen",
   },
 };
@@ -665,7 +665,7 @@ export const contactPageContent: Localized<{
     metaTitle: "Contact | Shahriar Robbani — Consulting & Collaboration",
     metaDescription:
       "Contact Shahriar Robbani about consulting inquiries, technical collaboration, speaking or workshops, or questions about published work.",
-    title: "Discuss a project",
+    title: "Contact",
     intro:
       "Use the form for consulting inquiries, technical collaboration, speaking or workshop requests, or questions about published work. Share your goal, context and timeline; I reply within 2 working days.",
     topicsLabel: "What is this about?",
@@ -705,7 +705,7 @@ export const contactPageContent: Localized<{
     metaTitle: "Kontakt | Shahriar Robbani — Beratung & Zusammenarbeit",
     metaDescription:
       "Kontakt zu Shahriar Robbani: Beratungsanfragen, technische Zusammenarbeit, Vorträge oder Workshops sowie Fragen zu veröffentlichten Arbeiten.",
-    title: "Projekt besprechen",
+    title: "Kontakt",
     intro:
       "Nutzen Sie das Formular für Beratungsanfragen, technische Zusammenarbeit, Vorträge oder Workshops oder Fragen zu veröffentlichten Arbeiten. Nennen Sie Ziel, Kontext und Zeitrahmen; ich antworte innerhalb von 2 Werktagen.",
     topicsLabel: "Worum geht es?",

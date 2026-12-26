@@ -91,7 +91,7 @@ The site reads like a technical journal run by a practicing consultant: white pa
 - Warm neutral surfaces and stone borders; rust is the only accent in light mode, amber in dark mode.
 - Serif headings, sans body; no uppercase kickers above headings.
 - Rules and editorial rows instead of floating rounded cards.
-- One primary action per page: `Discuss a project` / `Projekt besprechen`.
+- One primary action per page: `Book a free 30-minute build-file check` / `Kostenlosen 30-Minuten-Check anfragen`, linking to `/contact` / `/de/contact`. The contact page heading is `Contact` / `Kontakt`; the article author link is `Consulting` / `Beratung`.
 
 ## Colors
 
@@ -126,7 +126,7 @@ Tokens live in `src/config/theme.json` and compile to `src/styles/generated-them
 
 ## Components
 
-- **Buttons:** `.btn` is 44px minimum height, rounded `0.5rem`. `.btn-primary` is the single conversion action (`Discuss a project`). `.btn-outline-primary` is the secondary button (for example `View Live Demonstration`). Tertiary actions use `.text-link` at 44px minimum height.
+- **Buttons:** `.btn` is 44px minimum height, rounded `0.5rem`. `.btn-primary` is the single conversion action (`Book a free 30-minute build-file check` / `Kostenlosen 30-Minuten-Check anfragen`). `.btn-outline-primary` is the secondary button (for example `View Live Demonstration`). Tertiary actions use `.text-link` at 44px minimum height.
 - **Hero fact panel:** `.hero-fact` sits beside the hero copy as a quiet stone panel with a small label, one serif proof number, a scoped disclaimer, and a text link.
 - **Cards:** blog cards are editorial: cover, category, serif title, excerpt, and a clear read link. Do not nest cards inside cards.
 - **Page header:** `.page-title` with breadcrumbs. Markdown copy is opt-in and appears only on articles and category guides.
