@@ -32,7 +32,8 @@ The brand on this site is **Shahriar Robbani**. `theweekendprojects.com` is a se
 - Runtime: Node `22.23.5`, pnpm `11.17.0`
 - Hosting: Cloudflare Worker with static assets from `dist/` at `https://shahriarrobbani.com`
 - Canonical origin: `https://shahriarrobbani.com`; `www.shahriarrobbani.com` redirects to the apex
-- Legacy static hosting: GitHub Pages workflow remains in `.github/workflows/`
+- GitHub Pages: `https://minemeraj.github.io/`, deployed only from `main` by `.github/workflows/deploy-to-github-pages.yml`
+- **Single-branch deploy rule:** `main` is the only branch. Merge work into `main`, push `main`, then deploy. Cloudflare `pnpm run deploy:cf-workers` runs `scripts/guard-main.mjs` and refuses non-`main` branches, dirty trees, or unpushed `main` commits. GitHub Pages workflow jobs also run only for `refs/heads/main`.
 
 ```bash
 pnpm install

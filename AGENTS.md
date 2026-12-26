@@ -151,6 +151,22 @@ Examples for this project:
 - Run an existing language-aware typo or text linter instead of writing one.
 <!-- END:no-reinvention-rules -->
 
+<!-- BEGIN:main-only-deploy-rules -->
+
+# Deployment: main branch only
+
+`main` is the only long-lived branch and the only branch allowed to deploy.
+Do not deploy from feature branches or detached commits.
+
+1. Work on a short-lived branch only if needed, then merge it into `main`.
+2. Push `main` before deploying. GitHub Pages deploys only from `main`; the workflow skips other refs.
+3. Run Cloudflare deploys from a clean `main` checkout synced with `origin/main`:
+   `pnpm run deploy:cf-workers` (the deploy script refuses non-`main` branches and dirty trees).
+4. After every deploy, verify both live hosts: `https://shahriarrobbani.com` and `https://minemeraj.github.io/`.
+5. Never leave a deployable commit only on a side branch.
+
+<!-- END:main-only-deploy-rules -->
+
 <!-- BEGIN:backlog-cli-only-rules -->
 
 # Backlog.md: CLI only, never touch its Markdown files manually
