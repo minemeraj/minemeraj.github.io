@@ -1,8 +1,8 @@
 ---
-import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import PageHeader from "@/partials/PageHeader.astro";
 import { expertiseContent } from "@/data/siteContent";
+import { bookingUrl } from "@/lib/utils/booking";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { localizeUrl } from "@/lib/utils/url";
 import type { Locale } from "@/i18n/ui";
@@ -102,7 +102,7 @@ const schema = [
         <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
             class="btn btn-primary"
-            href={config.params.booking_url}
+            href={bookingUrl("expertise", locale)}
             target="_blank"
             rel="noopener noreferrer"
           >

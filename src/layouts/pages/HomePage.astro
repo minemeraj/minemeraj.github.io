@@ -1,12 +1,12 @@
 ---
 import BlogCard from "@/components/BlogCard.astro";
 import CopyMarkdown from "@/components/CopyMarkdown.astro";
-import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import OffersSection from "@/components/OffersSection.astro";
 import { expertiseContent, homeContent, offersContent, projectContent } from "@/data/siteContent";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import { webPageSchema } from "@/lib/schema";
+import { bookingUrl } from "@/lib/utils/booking";
 import { markdownPathFor } from "@/lib/utils/markdown";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 import { localizeUrl } from "@/lib/utils/url";
@@ -25,7 +25,7 @@ const collection = locale === "de" ? "blogDe" : "blog";
 const latestPosts = sortByDate(await getSinglePage(collection)).slice(0, 3);
 const path = locale === "de" ? "/de" : "/";
 const markdownHref = markdownPathFor(Astro.url.pathname);
-const bookingHref = config.params.booking_url;
+const bookingHref = bookingUrl("hero", locale);
 const projectsHref = localizeUrl("/projects", locale);
 const articlesHref = localizeUrl("/blog", locale);
 const projectArticleHref = localizeUrl(

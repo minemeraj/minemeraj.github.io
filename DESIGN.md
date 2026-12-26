@@ -91,7 +91,7 @@ The site reads like a technical journal run by a practicing consultant: white pa
 - Warm neutral surfaces and stone borders; rust is the only accent in light mode, amber in dark mode.
 - Serif headings, sans body; no uppercase kickers above headings.
 - Rules and editorial rows instead of floating rounded cards.
-- One primary action per page: `Book a free 30-minute call` / `Kostenloses 30-Minuten-Gespräch buchen`, linking in a new tab to `https://calendly.com/robbani/free-30-minute-call`. The contact page heading is `Contact` / `Kontakt`; the article author link is `Consulting` / `Beratung`; `/contact` remains for general inquiries.
+- One primary action per page: `Book a free 30-minute call` / `Kostenloses 30-Minuten-Gespräch buchen`, opening the first-party `/book` redirect in a new tab; `/book` logs an aggregate `booking_click` and redirects to Calendly. The contact page heading is `Contact` / `Kontakt`; the article author link is `Consulting` / `Beratung`; `/contact` remains for general inquiries.
 
 ## Colors
 
@@ -126,7 +126,7 @@ Tokens live in `src/config/theme.json` and compile to `src/styles/generated-them
 
 ## Components
 
-- **Buttons:** `.btn` is 44px minimum height, rounded `0.5rem`. `.btn-primary` is the single conversion action (`Book a free 30-minute call` / `Kostenloses 30-Minuten-Gespräch buchen`) and opens Calendly in a new tab. `.btn-outline-primary` is the secondary button (for example `View Live Demonstration`). Tertiary actions use `.text-link` at 44px minimum height.
+- **Buttons:** `.btn` is 44px minimum height, rounded `0.5rem`. `.btn-primary` is the single conversion action (`Book a free 30-minute call` / `Kostenloses 30-Minuten-Gespräch buchen`) and opens `/book` in a new tab; `/book` logs the click and redirects to Calendly. `.btn-outline-primary` is the secondary button (for example `View Live Demonstration`). Tertiary actions use `.text-link` at 44px minimum height.
 - **Hero fact panel:** `.hero-fact` sits beside the hero copy as a quiet stone panel with a small label, one serif proof number, a scoped disclaimer, and a text link.
 - **Cards:** blog cards are editorial: cover, category, serif title, excerpt, and a clear read link. Do not nest cards inside cards.
 - **Page header:** `.page-title` with breadcrumbs. Markdown copy is opt-in and appears only on articles and category guides.

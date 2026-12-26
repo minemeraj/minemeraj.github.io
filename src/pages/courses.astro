@@ -10,6 +10,7 @@ import {
   webPageSchema,
   type FaqItem,
 } from "@/lib/schema";
+import { bookingUrl } from "@/lib/utils/booking";
 import { withBase } from "@/lib/utils/url";
 
 const title = "Courses";
@@ -163,7 +164,7 @@ const schema = [
         </p>
         <a
           class="btn btn-primary"
-          href={config.params.booking_url}
+          href={bookingUrl("courses", "en")}
           target="_blank"
           rel="noopener noreferrer"
         >

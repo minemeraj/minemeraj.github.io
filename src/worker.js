@@ -426,6 +426,56 @@ async function serveMarkdown(request, env, mdPath, origin) {
   return finalize(response, { origin, vary: true, markdown: false });
 }
 
+const BOOKING_PATH = "/book";
+const BOOKING_SOURCES = new Set([
+  "hero",
+  "header",
+  "offers",
+  "consulting",
+  "expertise",
+  "courses",
+]);
+
+function handleBooking(request, url, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response(null, {
+      status: 405,
+      headers: { Allow: "GET, HEAD", "Cache-Control": "no-store" },
+    });
+  }
+
+  const requestedSource = url.searchParams.get("src") || "other";
+  const source = BOOKING_SOURCES.has(requestedSource) ? requestedSource : "other";
+  const locale = url.searchParams.get("lang") === "de" ? "de" : "en";
+  const target = new URL(
+    config.params.booking_destination || "https://calendly.com/robbani/free-30-minute-call",
+  );
+
+  target.searchParams.set("utm_source", "shahriarrobbani.com");
+  target.searchParams.set("utm_medium", "cta");
+  target.searchParams.set("utm_campaign", "free_30_min_call");
+  target.searchParams.set("utm_content", source);
+
+  writeEvent(env, {
+    event: "booking_click",
+    path: BOOKING_PATH,
+    source,
+    userAgent: request.headers.get("User-Agent") || "",
+    locale,
+    results: 1,
+    status: 302,
+  });
+
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: target.toString(),
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex",
+    },
+  });
+}
+
 const CONTACT_PATH = "/api/contact";
 const CONTACT_TOPICS = new Set([
   "consulting",
@@ -622,6 +672,10 @@ async function handleRequest(request, env) {
 
   if (pathname === CONTACT_PATH || pathname === `/de${CONTACT_PATH}`) {
     return handleContact(request, url, env);
+  }
+
+  if (pathname === BOOKING_PATH || pathname === `${BOOKING_PATH}/`) {
+    return handleBooking(request, url, env);
   }
 
   if (request.method !== "GET" && request.method !== "HEAD") {

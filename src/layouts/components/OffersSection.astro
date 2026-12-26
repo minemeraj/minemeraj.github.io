@@ -1,6 +1,6 @@
 ---
-import config from "@/config/config.json";
 import { offersContent } from "@/data/siteContent";
+import { bookingUrl } from "@/lib/utils/booking";
 import { localizeUrl } from "@/lib/utils/url";
 import type { Locale } from "@/i18n/ui";
 
@@ -13,7 +13,7 @@ const { locale = "en", showConsultingLink = true } = Astro.props;
 const t = offersContent[locale];
 const [primaryOffer, ...secondaryOffers] = t.offers;
 const support = t.supportStatus;
-const bookingHref = config.params.booking_url;
+const bookingHref = bookingUrl("offers", locale);
 const consultingHref = localizeUrl("/consulting", locale);
 ---
 

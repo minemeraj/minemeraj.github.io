@@ -15,7 +15,7 @@ I do not sell your personal information.
 
 ## Booking a call
 
-If you book a free 30-minute call, the booking button opens Calendly in a new tab. Calendly processes your name, email address, selected time, and any answers you provide to schedule the call and send confirmations. I receive the booking details through Calendly and use them only to prepare and conduct the call. Calendly's privacy notice applies: [https://calendly.com/privacy](https://calendly.com/privacy).
+If you book a free 30-minute call, the booking button opens a first-party redirect page that records an aggregate click event (source page, language, and browser user agent, without cookies, IP addresses, names, or email addresses) and then forwards you to Calendly in a new tab. Calendly processes your name, email address, selected time, and any answers you provide to schedule the call and send confirmations. I receive the booking details through Calendly and use them only to prepare and conduct the call. Calendly's privacy notice applies: [https://calendly.com/privacy](https://calendly.com/privacy).
 
 ## Information stored in your browser
 

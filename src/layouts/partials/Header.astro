@@ -3,6 +3,7 @@ import Logo from "@/components/Logo.astro";
 import ThemeSwitcher from "@/components/ThemeSwitcher.astro";
 import config from "@/config/config.json";
 import { ui, type Locale } from "@/i18n/ui";
+import { bookingUrl } from "@/lib/utils/booking";
 import {
   localizeUrl,
   stripBase,
@@ -33,6 +34,7 @@ const t = ui[locale];
 const main: NavigationLink[] = t.nav.map((item) => ({ ...item }));
 const { settings } = config;
 const navButtonLabel = t.navButton;
+const bookingHref = bookingUrl("header", locale);
 const { pathname } = Astro.url;
 const currentPath = stripBase(pathname);
 const neutralCurrentPath = stripLocale(currentPath);
@@ -154,11 +156,9 @@ const utilityLinkClass =
           <li class="mt-4 lg:hidden">
             <a
               class="btn btn-primary w-full"
-              href={localizeUrl(config.navigation_button.link, locale)}
-              target={
-                config.navigation_button.link.startsWith("http") ? "_blank" : "_self"
-              }
-              rel={config.navigation_button.link.startsWith("http") ? "noopener noreferrer" : ""}
+              href={bookingHref}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               {navButtonLabel}
             </a>
@@ -192,11 +192,9 @@ const utilityLinkClass =
         config.navigation_button.enable && (
           <a
             class="btn btn-primary btn-sm ml-2 hidden xl:inline-flex"
-            href={localizeUrl(config.navigation_button.link, locale)}
-            target={
-              config.navigation_button.link.startsWith("http") ? "_blank" : "_self"
-            }
-            rel={config.navigation_button.link.startsWith("http") ? "noopener noreferrer" : ""}
+            href={bookingHref}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {navButtonLabel}
           </a>

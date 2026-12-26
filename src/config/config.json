@@ -30,7 +30,8 @@
   },
 
   "params": {
-    "booking_url": "https://calendly.com/robbani/free-30-minute-call",
+    "booking_url": "/book",
+    "booking_destination": "https://calendly.com/robbani/free-30-minute-call",
     "contact_form_action": "/api/contact",
     "contact_form_subject": "New enquiry via shahriarrobbani.com",
     "copyright": "© 2026 Shahriar Robbani. All rights reserved."
@@ -39,7 +40,7 @@
   "navigation_button": {
     "enable": true,
     "label": "Book a free 30-minute call",
-    "link": "https://calendly.com/robbani/free-30-minute-call"
+    "link": "/book"
   },
 
   "google_tag_manager": {

@@ -1,5 +1,4 @@
 ---
-import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import OffersSection from "@/components/OffersSection.astro";
 import PageHeader from "@/partials/PageHeader.astro";
@@ -10,6 +9,7 @@ import {
   faqSchema,
   webPageSchema,
 } from "@/lib/schema";
+import { bookingUrl } from "@/lib/utils/booking";
 import type { Locale } from "@/i18n/ui";
 
 interface Props {
@@ -88,7 +88,7 @@ const schema = [
         <p class="lead mb-6">{t.ctaText}</p>
         <a
           class="btn btn-primary"
-          href={config.params.booking_url}
+          href={bookingUrl("consulting", locale)}
           target="_blank"
           rel="noopener noreferrer"
         >

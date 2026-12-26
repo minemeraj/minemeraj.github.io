@@ -3,7 +3,7 @@ id: doc-3
 title: Analytics Engine Events
 type: guide
 created_date: '2026-12-26 11:30'
-updated_date: '2026-12-26 11:30'
+updated_date: '2026-12-26 22:36'
 tags:
   - analytics
   - cloudflare
@@ -34,10 +34,10 @@ If the binding is missing, event writes are skipped and requests still work.
 | Column | Meaning |
 |---|---|
 | `index1` | Event name |
-| `blob1` | Event: `search`, `markdown`, `contact`, or `not_found` |
-| `blob2` | Request path |
+| `blob1` | Event: `search`, `markdown`, `contact`, `not_found`, or `booking_click` |
+| `blob2` | Request path (`/book` for booking clicks) |
 | `blob3` | Search query (search events only, capped at 256 characters) |
-| `blob4` | Source: `search-markdown`, `search-json`, `negotiated`, `direct-md`, `contact-html`, `contact-json`, `page` |
+| `blob4` | Source: `search-markdown`, `search-json`, `negotiated`, `direct-md`, `contact-html`, `contact-json`, `page`, or booking source (`hero`, `header`, `offers`, `consulting`, `expertise`, `courses`, `other`) |
 | `blob5` | User-Agent, capped at 256 characters |
 | `blob6` | Locale (`en`, `de`, or empty) |
 | `double1` | Result count, or `1`/`0` for success events |
@@ -54,6 +54,7 @@ queries are capped and stored without a visitor identifier.
 - `contact`: successful or failed delivery from the contact endpoint, without
   form contents.
 - `not_found`: page-path requests that return `404`.
+- `booking_click`: GET/HEAD requests to `/book?src=<source>&lang=<en|de>`; record source, locale, user agent, result `1`, and status `302`, then redirect to the Calendly booking URL with `utm_source`, `utm_medium`, `utm_campaign`, and `utm_content` parameters. No cookies or PII. Calendly counts confirmed bookings; the Worker counts clicks only.
 
 ## Example SQL
 
@@ -97,6 +98,19 @@ ORDER BY requests DESC
 LIMIT 25;
 ```
 
+## Conversion example
+
+```sql
+SELECT blob4 AS source, blob6 AS locale, count() AS booking_clicks
+FROM shahriarrobbani_events
+WHERE blob1 = 'booking_click'
+GROUP BY source, locale
+ORDER BY booking_clicks DESC
+LIMIT 25;
+```
+
+Contact conversions use `blob1 = 'contact'` and `double1 = 1` for accepted deliveries.
+
 ## Scheduled SEO maintenance
 
 `.github/workflows/seo-maintenance.yml` runs weekly and can be started manually:
@@ -110,3 +124,4 @@ LIMIT 25;
 
 Both actions are pinned by commit. The IndexNow key is public and already hosted
 at the site root.
+

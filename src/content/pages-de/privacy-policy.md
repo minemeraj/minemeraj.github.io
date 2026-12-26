@@ -15,7 +15,7 @@ Ich verkaufe deine personenbezogenen Daten nicht.
 
 ## Terminbuchung
 
-Wenn du einen kostenlosen 30-Minuten-Call buchst, öffnet der Buchungsbutton Calendly in einem neuen Tab. Calendly verarbeitet deinen Namen, deine E-Mail-Adresse, den gewählten Termin und deine Antworten, um den Call zu planen und Bestätigungen zu senden. Ich erhalte die Buchungsdaten über Calendly und nutze sie nur zur Vorbereitung und Durchführung des Calls. Es gilt die Datenschutzerklärung von Calendly: [https://calendly.com/privacy](https://calendly.com/privacy).
+Wenn du einen kostenlosen 30-Minuten-Call buchst, öffnet der Buchungsbutton eine First-Party-Weiterleitung. Sie erfasst ein aggregiertes Klick-Ereignis (Quellseite, Sprache und Browser-User-Agent, ohne Cookies, IP-Adressen, Namen oder E-Mail-Adressen) und leitet dich dann in einem neuen Tab zu Calendly weiter. Calendly verarbeitet deinen Namen, deine E-Mail-Adresse, den gewählten Termin und deine Antworten, um den Call zu planen und Bestätigungen zu senden. Ich erhalte die Buchungsdaten über Calendly und nutze sie nur zur Vorbereitung und Durchführung des Calls. Es gilt die Datenschutzerklärung von Calendly: [https://calendly.com/privacy](https://calendly.com/privacy).
 
 ## Im Browser gespeicherte Informationen
 
