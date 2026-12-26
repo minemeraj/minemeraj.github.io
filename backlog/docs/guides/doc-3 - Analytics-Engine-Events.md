@@ -3,7 +3,7 @@ id: doc-3
 title: Analytics Engine Events
 type: guide
 created_date: '2026-12-26 11:30'
-updated_date: '2026-12-26 22:36'
+updated_date: '2026-12-26 22:40'
 tags:
   - analytics
   - cloudflare
@@ -54,7 +54,7 @@ queries are capped and stored without a visitor identifier.
 - `contact`: successful or failed delivery from the contact endpoint, without
   form contents.
 - `not_found`: page-path requests that return `404`.
-- `booking_click`: GET/HEAD requests to `/book?src=<source>&lang=<en|de>`; record source, locale, user agent, result `1`, and status `302`, then redirect to the Calendly booking URL with `utm_source`, `utm_medium`, `utm_campaign`, and `utm_content` parameters. No cookies or PII. Calendly counts confirmed bookings; the Worker counts clicks only.
+- `booking_click`: GET/HEAD requests to `/book?src=<source>&lang=<en|de>`; record source, locale, user agent, result `1`, and status `302`, then redirect to the Calendly booking URL with `utm_source`, `utm_medium`, `utm_campaign`, and `utm_content` parameters. No cookies or PII. Calendly counts confirmed bookings; the Worker counts clicks only. On GitHub Pages, the static `/book` fallback page redirects with the same UTM parameters but cannot log to Analytics Engine.
 
 ## Example SQL
 
@@ -124,4 +124,5 @@ Contact conversions use `blob1 = 'contact'` and `double1 = 1` for accepted deliv
 
 Both actions are pinned by commit. The IndexNow key is public and already hosted
 at the site root.
+
 

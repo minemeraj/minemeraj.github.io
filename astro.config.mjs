@@ -32,6 +32,7 @@ function sitemapFilter(page) {
     neutral.startsWith("/tags/") ||
     neutral === "/categories" ||
     neutral === "/authors" ||
+    neutral === "/book" ||
     neutral === "/404" ||
     neutral.startsWith("/404/") ||
     neutral === "/blog/page" ||

@@ -1,0 +1,49 @@
+---
+import config from "@/config/config.json";
+
+const destination = config.params.booking_destination;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <link rel="canonical" href={destination} />
+    <title>Redirecting to booking…</title>
+  </head>
+  <body data-booking-destination={destination}>
+    <p>
+      Redirecting to <a href={destination}>booking</a>…
+    </p>
+    <script is:inline>
+      (() => {
+        const allowed = new Set([
+          "hero",
+          "header",
+          "offers",
+          "consulting",
+          "expertise",
+          "courses",
+        ]);
+        const raw = document.body.dataset.bookingDestination || "";
+        let target;
+        try {
+          target = new URL(raw);
+        } catch {
+          return;
+        }
+        const params = new URLSearchParams(window.location.search);
+        const requestedSource = params.get("src") || "other";
+        const source = allowed.has(requestedSource) ? requestedSource : "other";
+        target.searchParams.set("utm_source", "shahriarrobbani.com");
+        target.searchParams.set("utm_medium", "cta");
+        target.searchParams.set("utm_campaign", "free_30_min_call");
+        target.searchParams.set("utm_content", source);
+        window.location.replace(target.toString());
+      })();
+    </script>
+  </body>
+</html>
