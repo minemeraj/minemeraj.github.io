@@ -36,7 +36,7 @@ Independent software engineering and technology consulting for Java and Spring B
 ## Capabilities and Constraints
 
 - No prices, package tiers, guarantees, certifications, client names, testimonials, or outcome metrics may be invented.
-- Pricing is a fixed price per application, agreed after the check; no price is displayed. Impressum data is in place; legal review remains open. AI placement and the booking-link target remain owner decisions. Do not invent values or add pages before those decisions.
+- Pricing is a fixed price per application, agreed after the check; no price is displayed. Impressum data is in place; legal review remains open. The AI Pilot offer is confirmed and stays in the shared offers block; no dedicated AI page or campaign without a new owner decision. The booking-link target remains an owner decision. Do not invent values or add pages before those decisions.
 - Evidence is limited to what is published: the CRA demo (live URL, source repository, recorded 9 to 0 OSV result for a specific Log4j upgrade in an isolated scope), articles, and the projects page.
 - Bilingual parity is required: every page or section change must hold for both English and German.
 - No `The Weekend Projects` or `theweekendprojects.com` references anywhere.
