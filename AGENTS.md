@@ -151,6 +151,26 @@ Examples for this project:
 - Run an existing language-aware typo or text linter instead of writing one.
 <!-- END:no-reinvention-rules -->
 
+<!-- BEGIN:backlog-cli-only-rules -->
+
+# Backlog.md: CLI only, never touch its Markdown files manually
+
+Never open, read, grep, create, edit, or overwrite files under `backlog/`
+with normal file tools or shell redirection. Always use the `backlog` CLI:
+
+- Discover: `backlog doc list --plain`, `backlog task list --plain`, `backlog search "..." --plain`
+- Read: `backlog doc view <id> --plain`, `backlog task view <id> --plain`
+- Update: `backlog task ...`, `backlog doc create|update ...`, `backlog milestone ...`
+- Use `--json` only when a script needs stable fields.
+
+Never use `read`, `grep`, `cat`, `Get-Content`, `edit`, `write`, `Set-Content`,
+`git show`, `git checkout`, or redirection on Backlog markdown files.
+Manual reads waste tokens; the CLI returns only the needed fields and keeps
+ids, links, ordinals, and timestamps consistent.
+Git stage/commit of CLI-generated changes is allowed.
+
+<!-- END:backlog-cli-only-rules -->
+
 <!-- BACKLOG.MD GUIDELINES START -->
 <!-- backlog.md-instructions-version: 1.49.3 -->
 <CRITICAL_INSTRUCTION>
