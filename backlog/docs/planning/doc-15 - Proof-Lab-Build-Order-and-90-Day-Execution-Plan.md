@@ -3,7 +3,7 @@ id: doc-15
 title: Proof Lab Build Order and 90-Day Execution Plan
 type: specification
 created_date: '2026-12-26 12:56'
-updated_date: '2026-12-26 12:56'
+updated_date: '2026-12-26 15:28'
 tags:
   - planning
   - execution
@@ -24,9 +24,29 @@ Backlog epics:
 - `TASK-29` — AI Pilot Guardrails and MCP Security Lab
 - `TASK-30` — AI Code Review Gate Lab
 
+## 0. Marketing-first correction (2026-12-26)
+
+Owner wants marketing validation before a large lab. Proof build order stays, but starts only after the marketing gate.
+
+### Marketing gate (before Phase 1)
+
+Goal: validate demand for the free 30-minute build-file check with 60 German companies in three batches of 20.
+
+Rules:
+- Public sources only: GitHub API or public company repos, company sites, official job-board APIs or owner-supplied pages.
+- Never send messages, log in, or contact anyone. No guessed emails, bought lists, private persons, home addresses, or personal profiles.
+- Business data only, with source link and date seen; delete on request. Mark unverified fields "unverified".
+- Show each batch of 20 before continuing.
+- Drafts for owner review only: LinkedIn note (max 300 chars), follow-up, one-page free-check outline. German, Sie-form, verified signals only.
+- Cite spring.io as-of date for support facts; omit if unverified. No price, no zero-vulnerability promise.
+
+Batch 1 is in `doc-16`. Owner reviews batch 1 before batch 2.
+
+Exit: 60 companies researched or a recorded reason for fewer; owner approves sheet and drafts and decides contact list, public route, and timing vs flagship baseline. The agent does not send. No large lab build before that decision; default is research batches only.
+
 ## 1. Decision
 
-Stop adding surface area to the site. Build proof for the offers that are already live, in this order:
+Stop adding surface area to the site. Validate demand through marketing outreach before building a large lab. After the marketing gate, build proof for the offers that are already live, in this order:
 
 1. **Flagship Spring Boot Upgrade + CVE Fix Demo** — proof for the main paid offer.
 2. **CRA Reporting-Readiness Evidence Kit** — deepen the existing public CRA proof.
@@ -372,7 +392,7 @@ Entry condition: Gate 1 is complete; `TASK-1` and `TASK-8` dependencies on `TASK
 
 ## 10. 90-day target timeline
 
-Assumption: one operator working alongside full-time employment; adjust windows after the first CI cycle. Do not skip gates to protect a date.
+Assumption: one operator working alongside full-time employment; adjust windows after the first CI cycle. Do not skip gates to protect a date. The marketing gate in section 0 runs before the build windows below.
 
 | Window | Build track | Operations and owner track | Exit |
 |---|---|---|---|
@@ -451,15 +471,21 @@ Dependencies already recorded in Backlog:
 - Quarterly re-verification: target 2027-03-26 (`TASK-21`).
 - Keyword/Trends recheck: January/February 2027 (`TASK-22`).
 
-## 15. First ten actions in order
+## 15. First actions in order
 
 1. Owner supplies real Impressum data and completes legal review (`TASK-13`).
-2. Complete post-deploy SEO/AEO check against Worker version `d6eb88fb-250d-4ba1-982e-0207b5c45ba3` and record it in `doc-11` (`TASK-18`); schedule the 48–72 hour recheck (`TASK-19`).
-3. Review and merge `setup-backlog-md` into `main` after verification.
-4. Open `TASK-4`, record the plan in the task, and decide Lab D vs exception repo from a documented scope review.
-5. Pin target versions from primary sources and push the Spring Boot 2.7 baseline with characterization tests; get GitHub Actions green.
-6. Add one real vulnerable dependency; capture OSV-Scanner and CycloneDX before-state evidence.
-7. Upgrade through the supported path to Boot 4.x on Java 21; fix the finding; capture OSV-Scanner, CycloneDX, tests, and remaining risks.
-8. Build the C2 agent-attempt and human-reviewed branches; record all CI evidence and link it to `TASK-12` and `TASK-27.1`.
-9. Publish C2 and the upgrade case study in EN/DE; link existing 2.7, 4.x, and OpenRewrite articles; decide `TASK-27.2` go/no-go at Gate 1.
-10. Start `TASK-3` for the CRA reporting-readiness kit only after Gate 1; keep the lead magnet, visuals, and AI pages deferred unless explicitly approved.
+2. Complete post-deploy SEO/AEO check against Worker version `d6eb88fb-250d-4ba1-982e-0207b5c45ba3` in `doc-11` (`TASK-18`); schedule `TASK-19`.
+3. Review `doc-16` batch 1 sheet and `doc-17` drafts; approve, correct, or reject before batch 2.
+4. Research batches 2 and 3 of 20 each; show each batch first.
+5. Owner decides contact list, public business route, and timing vs flagship baseline. The agent does not send.
+6. Merge `setup-backlog-md` into `main` after review.
+7. After the marketing decision: open `TASK-4`, record the plan, decide Lab D vs exception repo from a documented scope review.
+8. Pin versions from primary sources; push the Spring Boot 2.7 baseline with characterization tests; get GitHub Actions green.
+9. Add one real vulnerable dependency; capture OSV-Scanner and CycloneDX before-state evidence.
+10. Upgrade to Boot 4.x on Java 21; fix the finding; capture OSV-Scanner, CycloneDX, tests, remaining risks.
+11. Build C2 agent-attempt and human-reviewed branches; record CI evidence and link `TASK-12` and `TASK-27.1`.
+12. Publish C2 and the case study EN/DE; link existing 2.7, 4.x, OpenRewrite articles; decide `TASK-27.2` at Gate 1.
+13. Start `TASK-3` only after Gate 1; keep lead magnet, visuals, and AI pages deferred unless approved.
+
+
+
