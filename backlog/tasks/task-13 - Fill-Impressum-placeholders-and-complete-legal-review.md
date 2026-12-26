@@ -4,7 +4,7 @@ title: Fill Impressum placeholders and complete legal review
 status: In Progress
 assignee: []
 created_date: '2026-12-26 11:40'
-updated_date: '2026-12-26 20:08'
+updated_date: '2026-12-26 20:11'
 labels:
   - owner
   - legal
@@ -37,11 +37,11 @@ Source files: `src/content/pages/impressum.md` and `src/content/pages-de/impress
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Owner supplies every required Impressum field for both English and German pages.
-- [ ] #2 All five placeholder tokens are removed from both pages, including repeated fields in the responsibility section.
+- [x] #1 Owner supplies every required Impressum field for both English and German pages.
+- [x] #2 All five placeholder tokens are removed from both pages, including repeated fields in the responsibility section.
 - [ ] #3 The final wording has documented legal review before the task is closed.
-- [ ] #4 English and German pages render matching details and pass pnpm check and production build.
-- [ ] #5 Post-deploy smoke check verifies both live pages after the update.
+- [x] #4 English and German pages render matching details and pass pnpm check and production build.
+- [x] #5 Post-deploy smoke check verifies both live pages after the update.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -60,4 +60,9 @@ Impressum updated in EN and DE using owner-provided data from the Kurzisms Impre
 Contact details (name, street, city, email, phone) are rendered client-side from a base64 payload in `src/layouts/components/ImpressumDetails.astro`; static HTML contains no placeholder tokens and no plain street, postal code, email, or phone. Component is loaded on `/impressum` and `/de/impressum` and handles Astro ClientRouter navigation.
 Verification: `pnpm check` 0 errors/warnings/hints. Production build passed. Browser check on both routes confirmed all fields render; email and phone are `mailto:`/`tel:` links. SPA navigation from home to `/impressum` also renders the fields.
 Legal review by owner/lawyer is still open; task remains In Progress. Not deployed yet.
+
+Deployed to production with wrangler on 2026-12-26. Worker Version ID `7f811e8e-4b2e-4002-b5bf-25c3295d4c4f`.
+Live smoke: `/impressum`, `/de/impressum`, `/`, `/de`, `/consulting`, `/de/consulting`, `/contact`, `/de/contact`, `/sitemap-0.xml` (74 locs), `/llms.txt` all 200.
+Live Impressum HTML: 8 `data-impressum` spans, no placeholder tokens, no plain PII, payload present with 5 fields. Live browser check: both pages render address/contact, email `mailto:`, phone `tel:`; no console errors.
+Legal review remains open; AC #3 unchecked.
 <!-- SECTION:NOTES:END -->
